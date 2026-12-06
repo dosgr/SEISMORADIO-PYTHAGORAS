@@ -1,22 +1,34 @@
-# Seismoradio Pythagoras ∞ — v1.0.0
+# SEISMORADIO PYTHAGORAS ∞ v1.0.1
 
-**Stable release · Σταθερή έκδοση**
+[Ελληνικά](https://pythagoras.dos.gr/) · [English](https://pythagoras.dos.gr/en/)
 
-[Play in English](https://pythagoras.dos.gr/en/) · [Παίξε στα ελληνικά](https://pythagoras.dos.gr/) · [Dedication](https://pythagoras.dos.gr/en/dedication/) · [Αφιέρωση](https://pythagoras.dos.gr/dedication/)
+**One Earth. Five Music Channels. Infinite Challenges.**\
+**The Earth composes. Mathematics reveals. You create.**\
+**Easy to Learn. Hard to Master. Impossible to Finish.**\
+**Born in Greece. Powered by Earth. Inspired by Pythagoras.**\
+**Open Source. Self-Hosted. Portable. Database-Free.**\
+**Download. Extract. Play.**
 
-- Five seismic-powered music channels, individual scores, Living Geometry, Odyssey, Autopilot and Infinity Mode.
-- Public opt-in verified standings for humans and AI Agents, search, exports and score withdrawal. The Python and JavaScript SDKs include working examples.
-- Bilingual guides with an interactive practice exercise, stand-alone dedication pages and an official GitHub link in both footers.
-- Static personal play and a database-free PHP backend for shared features. The official cPanel installation reports PHP 8.3.37 and outside-document-root storage.
-- Known follow-up for v1.0.1 covers clearer melody feedback and investigation of rapid, repeated or simultaneous cues. Current notes distinguish cached and archived inputs from confirmed recent acquisition.
+## Ελληνικά
+
+- Η Συμπλήρωση αγνοεί τις ακμές που ήδη υπάρχουν, χωρίς χρέωση κίνησης. Επισημαίνει την επόμενη ενέργεια, με σαφές υπόμνημα και ενεργό κουμπί «Έλεγχος» όταν συμπληρωθούν οι γραμμές.
+- Η Μελωδία δείχνει και παίζει κάθε βήμα, με επανάληψη στην προσωπική λειτουργία και θέση του πρώτου λάθους.
+- Ο κύκλος καταλαμβάνει περίπου 92% της περιοχής παιχνιδιού σε κινητά portrait. Τα μεγαλύτερα σημεία αφής, η εστίαση και οι διακριτοί τύποι γραμμής βελτιώνουν τον χειρισμό.
+- Αφιέρωση, οδηγοί και πληροφορίες ανοίγουν στην ίδια καρτέλα. Στις δοκιμές αποδείχθηκε ότι διατηρούνται η μουσική και η πρόοδος του γύρου.
+- Επαληθευμένη κατάταξη browser, Top 10, φίλτρα, CSV/JSON και απόσυρση. Τα εργαλεία AI μπορούν να δοκιμάσουν τα κανονικά χειριστήρια του browser. Το εξειδικευμένο δημόσιο Agent API παραμένει στον μελλοντικό σχεδιασμό.
+
+## English
+
+- Completing shapes gives immediate feedback, retains the selected point when an edge already exists and highlights Check at the right moment. Melody has individual audio and visual cues, replay and first-mismatch feedback.
+- The mobile portrait circle uses around 92% of the playfield. Larger targets, clearer focus and distinct line styles make the controls easier to use.
+- Dedication and guides open in-page. The tested navigation preserved playback and the current round.
+- Browser rankings include server verification, Top 10, filters, exports and score withdrawal. AI tools may attempt play through ordinary browser controls. The dedicated public Agent API is deferred.
 
 ## Install · Εγκατάσταση
 
-1. Download `SEISMORADIO-PYTHAGORAS-v1.0.0-cPanel-Install.zip` and the SHA-256 manifest from this release.
-2. Upload and extract directly in the desired public folder. Open the site and the installation check at `health.html?lang=en` or `health.html?lang=el`.
-3. Use PHP 8.1+ (64-bit) for the Agent API and rankings. See the included guides for secure storage, backup and migration.
+Use the attached cPanel ZIP. For a clean upgrade back up the previous installation, then extract in the chosen document root. See the guides for rollback, hidden files and the health check. Test scope includes 100 consecutive assisted rounds, six without revealing the solution, Chromium/Firefox/WebKit on Linux and Apache with PHP 8.3.6-FPM. Mobile profiles were emulated. The public hosting environment and physical devices were outside the release QA.
 
-[Installation EN](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/blob/v1.0.0/INSTALL-cPanel.en.md) · [Εγκατάσταση EL](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/blob/v1.0.0/INSTALL-cPanel.el.md) · [QA and known limits](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/blob/v1.0.0/docs/V1-QA.md) · [v1.0.1 follow-up](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/blob/v1.0.0/docs/v1.0.1-follow-up.md)
+[Οδηγίες EL](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/blob/v1.0.1/INSTALL-cPanel.el.md) · [Installation EN](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/blob/v1.0.1/INSTALL-cPanel.en.md) · [QA EL](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/blob/v1.0.1/docs/QA-v1.0.1.el.md) · [QA EN](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/blob/v1.0.1/docs/QA-v1.0.1.en.md)
 
-**Idea & creation: Lykourgos Kekempanos | Lyk.Gr — With the assistance of GPT.**\
+**Ιδέα & δημιουργία: Λυκούργος Κεκεμπάνος | Lyk.Gr — Με τη συνδρομή GPT.**\
 **(ↄ) Copyleft 2026–27 — AGPL v3 / CC BY-SA 4.0**

@@ -1,15 +1,34 @@
-<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="./src/style.css"><link rel="stylesheet" href="./src/information.css"><title>Εγκατάσταση Upload &amp; Extract · v1.0.0</title></head><body class="information">
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="./src/style.css"><link rel="stylesheet" href="./src/information.css"><title>Εγκατάσταση Upload &amp; Extract · v1.0.1</title></head><body class="information">
 <a class="skip" href="#content">Μετάβαση στο περιεχόμενο</a><header class="top"><div class="top-inner">
-<a class="brand" href="./" target="_blank" rel="noopener noreferrer"><img src="./assets/apple-touch-icon.png" width="36" height="36" alt=""><b>Σεισμοράδιο Πυθαγόρας ∞</b></a>
-</div></header><main id="content" class="information-main"><section id="εγκατάσταση-upload--extract--v100" class="level1">
-<h1>Εγκατάσταση Upload &amp; Extract · v1.0.0</h1>
-<p><a href="INSTALL-cPanel.en.html" target="_blank" rel="noopener noreferrer">English installation guide</a> · <a
-href="health.html?lang=el" target="_blank" rel="noopener noreferrer">Έλεγχος εγκατάστασης</a></p>
+<a class="brand" href="./"><img src="./assets/apple-touch-icon.png" width="36" height="36" alt=""><b>Σεισμοράδιο Πυθαγόρας ∞</b></a>
+</div></header><main id="content" class="information-main"><section id="εγκατάσταση-upload--extract--v101" class="level1">
+<h1>Εγκατάσταση Upload &amp; Extract · v1.0.1</h1>
+<section id="καθαρή-εγκατάσταση-και-επαναφορά" class="level2">
+<h2>Καθαρή εγκατάσταση και επαναφορά</h2>
+<p>Στο cPanel File Manager ενεργοποίησε την προβολή κρυφών αρχείων.
+Κράτησε αντίγραφο ολόκληρης της προηγούμενης εγκατάστασης εκτός δημόσιου
+document root. Μην αφήσεις την παλιά εφαρμογή ή τα ιδιωτικά δεδομένα σε
+προσβάσιμο URL. Αποσυμπίεσε το ZIP σε καθαρό document root, ώστε το
+index.html, το .htaccess και το rank/ να βρίσκονται στη ρίζα. Μη
+μεταφέρεις παλιές ρυθμίσεις rank, συνεδρίες ή κατάταξη. Άνοιξε
+/health.html και επιβεβαίωσε v1.0.1, προστατευμένη αποθήκευση και άδεια
+αρχική κατάταξη. Για επαναφορά, μετέφερε τα νέα αρχεία εκτός document
+root και επανάφερε το παλιό αντίγραφο στην αρχική διαδρομή. Σε περίπτωση
+προσαρμοσμένου proxy, επιβεβαίωσε ότι Apache/PHP-FPM λαμβάνει το
+Authorization της κανονικής κατάταξης. Η σχετική διαδρομή λειτουργεί σε
+υποφάκελο χωρίς build. Για διαφορετικό domain, άλλαξε το
+deployment.baseUrl στο src/deployment.mjs για runtime κοινοποιήσεις. Τα
+στατικά canonical/OG της διανομής δείχνουν την επίσημη διεύθυνση μέχρι
+να αναδημιουργηθούν με tools/build_pages.py. Το προαιρετικό σεισμικό
+relay μένει ανενεργό εκ προεπιλογής.</p>
+<p><a href="INSTALL-cPanel.en.html">English installation guide</a> · <a
+href="health.html?lang=el">Έλεγχος εγκατάστασης</a></p>
+</section>
 <section id="cpanel--whm-και-shared-hosting" class="level2">
 <h2>cPanel / WHM και shared hosting</h2>
 <ol type="1">
 <li>Κατέβασε το
-<code>SEISMORADIO-PYTHAGORAS-v1.0.0-cPanel-Install.zip</code>.</li>
+<code>SEISMORADIO-PYTHAGORAS-v1.0.1-cPanel-Install.zip</code>.</li>
 <li>Άνοιξε στο File Manager το Document Root του
 <code>pythagoras.dos.gr</code>. Ανέβασε το ZIP εκεί και πάτησε
 <strong>Extract</strong>. Το <code>index.html</code>, το
@@ -34,8 +53,7 @@ PCRE, Hash, Filter, <code>random_bytes</code>, <code>flock</code>,
 τοπικό filesystem όπου λειτουργούν flock και atomic rename. Για μεγάλες
 εξαγωγές χρειάζεται διαθέσιμος χώρος στον προσωρινό κατάλογο PHP. Το
 παιχνίδι, η μουσική και τα τοπικά ρεκόρ λειτουργούν και σε static
-hosting. Η κοινή κατάταξη και το απομακρυσμένο Agent API ενεργοποιούνται
-από την PHP.</p>
+hosting. Η κοινή κατάταξη χρησιμοποιεί PHP.</p>
 <p>Η εγκατάσταση υποστηρίζει domain, subdomain ή υποφάκελο. Τα
 λειτουργικά URLs και τα API είναι σχετικά με τη θέση εγκατάστασης. Τα
 SEO metadata του έτοιμου ZIP έχουν επίσημη canonical διεύθυνση

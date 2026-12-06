@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import {createState,generatePhrase} from '../src/phrase-score.mjs';
-import {channels,difficulties,extract,grade,levelOf,makePuzzle,modes,structure} from '../src/voyage/model.mjs';
+import {createState,generatePhrase} from '../../src/phrase-score.mjs';
+import {channels,difficulties,extract,grade,levelOf,makePuzzle,modes,structure} from '../../src/voyage/model.mjs';
 import {profiles} from './archive.mjs';
 
 export const capabilities={version:'0.1.0',track:'structured',actor:'external-agent',source:'historical-miniSEED',

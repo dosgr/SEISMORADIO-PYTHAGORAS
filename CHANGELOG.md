@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.0.1
+
+[Δοκιμές EL](docs/QA-v1.0.1.el.md) · [QA EN](docs/QA-v1.0.1.en.md) · [Release notes](RELEASE-NOTES.md)
+
+
+- Complete rejects duplicate and existing edges without using a move. Shows the next action and highlights Check.
+- Melody plays and displays every step individually, with replay and mismatch feedback.
+- Bilingual same-page reading sections preserve active audio, local progress and standalone links.
+- Normal browser ranking supports self-declared human, AI-assisted and agent participation. Structured agent sessions are deferred.
+- Clean storage namespace and optional seismic relay disabled by default.
+
+
 ## v1.0.0
 - Official GitHub repository, stable release, active footer link in both languages and documented production follow-up.
 

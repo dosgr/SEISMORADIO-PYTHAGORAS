@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import {readFile} from 'node:fs/promises';
-import {parse} from '../vendor/seismo-mseed.js';
-import {analyze,select,sha} from '../src/seismic.js';
+import {parse} from '../../vendor/seismo-mseed.js';
+import {analyze,select,sha} from '../../src/seismic.js';
 
 export const profiles=['priority','greece','global'];
-const file=name=>readFile(new URL('../data/'+name,import.meta.url));
+const file=name=>readFile(new URL('../../data/'+name,import.meta.url));
 export async function snapshots() {
   const catalog=JSON.parse(await file('stations.json'));
   const manifest=JSON.parse(await file('archive/fixture-manifest.json'));

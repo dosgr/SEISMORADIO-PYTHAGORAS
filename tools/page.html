@@ -9,10 +9,11 @@
   <div class="top-inner">
     <a class="brand" href="#listen" aria-label="{{brand}}" data-label="brand"><img src="@BASE@assets/apple-touch-icon.png" width="36" height="36" alt=""><b data-copy="brand">{{brand}}</b></a>
     <nav class="tabs" aria-label="{{brand}}" data-label="brand"><a id="top-guide" href="@BASE@docs/GUIDE-EL.html" data-copy="howPlay">{{howPlay}}</a><a href="#verification" data-copy="verification">{{verification}}</a><a id="top-rank" href="@BASE@leaderboard.html" data-copy="a1Rank">{{a1Rank}}</a><a id="agent-link" href="@BASE@docs/AGENTS-EL.html" data-copy="pyAgents">{{pyAgents}}</a></nav>
-    <div class="header-actions"><a class="dedication-button" id="dedication-link" href="@BASE@@DEDICATION@"><span aria-hidden="true">❤️</span> <span data-copy="dedication">{{dedication}}</span></a><nav class="language" data-label="language" aria-label="{{language}}"><a id="language-el" data-same-tab lang="el" hreflang="el" href="@BASE@">EL</a><a id="language-en" data-same-tab lang="en" hreflang="en" href="@BASE@en/">EN</a></nav></div>
+    <div class="header-actions"><a class="dedication-button" id="dedication-link" aria-expanded="false" aria-controls="inline-information" href="@BASE@@DEDICATION@"><span aria-hidden="true">❤️</span> <span data-copy="dedication">{{dedication}}</span></a><nav class="language" data-label="language" aria-label="{{language}}"><a id="language-el" data-same-tab lang="el" hreflang="el" href="@BASE@">EL</a><a id="language-en" data-same-tab lang="en" hreflang="en" href="@BASE@en/">EN</a></nav></div>
   </div>
 </header>
 <main id="listen">
+<section id="inline-information" class="inline-information information-main" aria-label="{{inlineInfo}}" hidden><div class="inline-body"></div></section>
   <section class="intro">
     <div><p class="slogan" data-copy="slogan">{{slogan}}</p><h1 data-copy="subtitle">{{subtitle}}</h1><p data-copy="hero">{{hero}}</p></div>
     <span class="record-status" id="data-badge"><i></i><span id="data-state" aria-live="polite">{{waitingData}}</span></span>
@@ -35,11 +36,12 @@
             <div id="a1-setup">
               <div id="a1-welcome">
                 <label for="a1-name" data-copy="a1Name">{{a1Name}}</label><input id="a1-name" maxlength="96" autocomplete="nickname">
-                <label for="a1-type" data-copy="a1Type">{{a1Type}}</label><select id="a1-type"><option value="human" data-copy="a1Human">{{a1Human}}</option><option value="agent">AI Agent</option><option value="autopilot" data-copy="autoMode">{{autoMode}}</option></select>
+                <label for="a1-type" data-copy="selfDeclaredType">{{selfDeclaredType}}</label><select id="a1-type"><option value="human" data-copy="a1Human">{{a1Human}}</option><option value="ai-assisted" data-copy="aiAssisted">{{aiAssisted}}</option><option value="agent">AI Agent</option></select>
                 <label><input type="checkbox" id="a1-notes"><span data-copy="a1Notes">{{a1Notes}}</span></label>
               </div>
             </div>
             <p id="a1-track"></p><p id="a1-task" role="status"></p><p id="a1-score"></p>
+            <div id="a1-legend" hidden><p data-copy="completeLegend">{{completeLegend}}</p><div class="edge-key"><span data-copy="givenEdges">{{givenEdges}}</span><span data-copy="chosenEdges">{{chosenEdges}}</span></div></div>
             <div id="a1-board" hidden><svg id="a1-lines" aria-hidden="true" viewBox="0 0 94 94"></svg><div id="a1-points"></div></div>
             <div id="a1-route"></div>
             <div id="a1-actions" class="py-actions"></div>
@@ -134,7 +136,7 @@
       <details id="recordings"><summary><span aria-hidden="true" class="reading-icon">≈</span><span data-copy="seismicTitle">{{seismicTitle}}</span></summary><div class="reading-body"><p data-copy="seismicBody">{{seismicBody}}</p></div></details>
       <details id="verification"><summary><span aria-hidden="true" class="reading-icon">✓</span><span data-copy="verification">{{verification}}</span></summary><div class="reading-body"><p data-copy="proofText">{{proofText}}</p>
       <div class="proof"><button type="button" id="export" data-copy="export">{{export}}</button><label class="file-label"><span data-copy="verifyFile">{{verifyFile}}</span><input id="verify" type="file" accept="application/json,.json"></label></div><p id="proof-status" role="status"></p></div></details>
-      <details id="agents"><summary><span aria-hidden="true" class="reading-icon">✦</span><span data-copy="pyAgents">{{pyAgents}}</span></summary><div class="reading-body"><p data-copy="agentBody">{{agentBody}}</p><a class="reading-link" id="card-agents" href="@BASE@docs/AGENTS-EL.html" data-copy="pyAgents">{{pyAgents}}</a> <a class="reading-link" href="@BASE@rank/openapi.json">OpenAPI</a></div></details>
+      <details id="agents"><summary><span aria-hidden="true" class="reading-icon">✦</span><span data-copy="pyAgents">{{pyAgents}}</span></summary><div class="reading-body"><p data-copy="agentBody">{{agentBody}}</p><a class="reading-link" id="card-agents" href="@BASE@docs/AGENTS-EL.html" data-copy="pyAgents">{{pyAgents}}</a> <a class="reading-link" id="future-link" href="@BASE@docs/FUTURE-EL.html" data-copy="future101">{{future101}}</a></div></details>
       <details id="sources"><summary><span aria-hidden="true" class="reading-icon">↗</span><span data-copy="sources">{{sources}}</span></summary><div class="reading-body"><ul><li><a href="https://eida.gein.noa.gr/">NOA / EIDA</a> · <a href="https://doi.org/10.7914/SN/HL">HL</a> · <a href="https://doi.org/10.7914/SN/HT">HT</a></li><li><a href="https://service.earthscope.org/fdsnws/">EarthScope</a> · <a href="https://doi.org/10.7914/SN/IU">GSN / IU</a></li><li><a href="https://doi.org/10.15778/RESIF.CL">EPOS France / CL</a> · <a href="https://orfeus-eu.org/data/eida/">ORFEUS / EIDA</a></li><li><a href="https://doi.org/10.14470/TR560404">GEOFON / GFZ</a> · <a href="https://doi.org/10.7914/SN/CI">SCEDC / Caltech</a></li></ul><a class="reading-link" href="@BASE@docs/RESEARCH-EL.html" data-copy="a1Research">{{a1Research}}</a></div></details>
       <details id="privacy"><summary><span aria-hidden="true" class="reading-icon">◇</span><span data-copy="privacy">{{privacy}}</span></summary><div class="reading-body"><p data-copy="privacyText">{{privacyText}}</p><p data-copy="rightsBody">{{rightsBody}}</p></div></details>
     </div>
@@ -164,7 +166,7 @@
 <footer>
   <div class="footer-inner">
     <div><a class="brand" href="#listen" aria-label="{{brand}}" data-label="brand"><img src="@BASE@assets/apple-touch-icon.png" width="34" height="34" alt=""><b data-copy="brand">{{brand}}</b></a><p data-copy="developed">{{developed}}</p><p><span data-copy="by">{{by}}</span> <a href="https://dos.gr/">dOs.Gr</a></p></div>
-    <div class="foot-links"><a id="foot-health" href="@BASE@health.html" data-copy="rankHealth">{{rankHealth}}</a><a id="foot-guide" href="@BASE@docs/GUIDE-EL.html" data-copy="howPlay">{{howPlay}}</a><a id="foot-rank" href="@BASE@leaderboard.html" data-copy="a1Rank">{{a1Rank}}</a><a id="foot-top" href="@BASE@leaderboard.html#top" data-copy="a1Top">{{a1Top}}</a><a id="foot-export" href="@BASE@leaderboard.html#downloads" data-copy="a1Download">{{a1Download}}</a><a id="foot-agent" href="@BASE@docs/AGENTS-EL.html" data-copy="pyAgents">{{pyAgents}}</a><a href="#sources" data-copy="sources">{{sources}}</a><a href="#donate" id="footer-donate" data-copy="donate">{{donate}}</a><a href="@BASE@rank/openapi.json">OpenAPI</a><a href="@BASE@docs/RESEARCH-EL.html" data-copy="a1Research">{{a1Research}}</a><a href="#privacy" data-copy="privacy">{{privacy}}</a><a href="@BASE@@README@" id="docs-link" data-copy="docs">{{docs}}</a><a href="@BASE@docs/GALLERY.html" data-copy="pyGallery">{{pyGallery}}</a><a href="@BASE@CHANGELOG.md" data-copy="changes">{{changes}}</a><a href="@BASE@docs/SEISMORADIO-PYTHAGORAS-source.zip" data-copy="code" download>{{code}}</a><a href="@BASE@docs/ASSETS.md" data-copy="licenses">{{licenses}}</a><a href="@BASE@LICENSE">AGPL v3</a><a href="@BASE@docs/LICENSE-CONTENT">CC BY-SA 4.0</a><a href="https://dos.gr/" data-copy="contact">{{contact}}</a><span>v1.0.0</span></div>
+    <div class="foot-links"><a id="foot-health" href="@BASE@health.html" data-copy="rankHealth">{{rankHealth}}</a><a id="foot-guide" href="@BASE@docs/GUIDE-EL.html" data-copy="howPlay">{{howPlay}}</a><a id="foot-rank" href="@BASE@leaderboard.html" data-copy="a1Rank">{{a1Rank}}</a><a id="foot-top" href="@BASE@leaderboard.html#top" data-copy="a1Top">{{a1Top}}</a><a id="foot-export" href="@BASE@leaderboard.html#downloads" data-copy="a1Download">{{a1Download}}</a><a id="foot-agent" href="@BASE@docs/AGENTS-EL.html" data-copy="pyAgents">{{pyAgents}}</a><a href="#sources" data-copy="sources">{{sources}}</a><a href="#donate" id="footer-donate" data-copy="donate">{{donate}}</a><a href="@BASE@docs/RESEARCH-EL.html" data-copy="a1Research">{{a1Research}}</a><a href="#privacy" data-copy="privacy">{{privacy}}</a><a href="@BASE@@README@" id="docs-link" data-copy="docs">{{docs}}</a><a href="@BASE@docs/GALLERY.html" data-copy="pyGallery">{{pyGallery}}</a><a href="@BASE@CHANGELOG.md" data-copy="changes">{{changes}}</a><a href="@BASE@docs/SEISMORADIO-PYTHAGORAS-source.zip" data-copy="code" download>{{code}}</a><a href="@BASE@docs/ASSETS.md" data-copy="licenses">{{licenses}}</a><a href="@BASE@LICENSE">AGPL v3</a><a href="@BASE@docs/LICENSE-CONTENT">CC BY-SA 4.0</a><a href="https://dos.gr/" data-copy="contact">{{contact}}</a><span>v1.0.1</span></div>
     <p id="rank-status" role="status" hidden></p>
     <section class="footer-credits">
       <p><span data-copy="creatorCredit">{{creatorCredit}}</span> | <a href="https://lyk.gr/">Lyk.Gr</a></p>
@@ -176,6 +178,6 @@
   </div>
 </footer>
 <script src="@BASE@src/support-config.js"></script>
-<script type="module" src="@BASE@src/app.js?v=1.0.0"></script>
+<script type="module" src="@BASE@src/app.js?v=1.0.1"></script>
 <script type="module" src="@BASE@src/rank-health.mjs"></script>
 </body></html>

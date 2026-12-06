@@ -89,8 +89,12 @@ function fromProvider(signal,provider) {
   }));
 }
 
+let relayEnabled=false;
 async function relay(signal) {
-  const recent=await json('../api/latest.json',timeout(signal,5000));
+  if(!relayEnabled)return;
+  const response=await fetch(accessor('../api/latest.json'),{signal:timeout(signal,5000),cache:'no-store'});
+  if(response.status===404||response.status===410){relayEnabled=false;return;}
+  const recent=JSON.parse(new TextDecoder().decode(await boundedBytes(response,2_000_000)));
   if (!Array.isArray(recent.records)||recent.records.length>40) throw Error('relay-shape');
   await Promise.all(recent.records.map(async input=>{
     const row=catalog.find(candidate=>candidate.id===input.id&&candidate.provider===input.provider);
@@ -185,7 +189,7 @@ async function begin(message) {
 }
 
 onmessage=({data})=>{
-  if (data.name==='begin') begin(data);
+  if (data.name==='begin') {relayEnabled=data.relayEnabled===true;begin(data);}
   if (data.name==='mode') {
     mode=data.mode;
     // Reconnect on mode changes so a Greek-only subscription requests Greek selectors.

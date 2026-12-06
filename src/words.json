@@ -1160,16 +1160,16 @@
     "Pythagorean ideas about musical interval ratios are a source of inspiration. The score and game are implemented with modern computational methods."
   ],
   "rankBody": [
-    "Μετά από επαληθευμένο γύρο μπορείς να δημοσιεύσεις προαιρετικά το σκορ σου. Υπάρχουν χωριστές κατατάξεις για ανθρώπους, AI Agents και Infinity, με αναζήτηση και εξαγωγή CSV ή JSON.",
-    "After a verified round you can choose to publish your score. Rankings separate humans, AI Agents and Infinity, with search and CSV or JSON export."
+    "Η προαιρετική κατάταξη χρησιμοποιεί επαληθευμένους γύρους. Ο τύπος συμμετοχής είναι αυτοδηλωμένος.",
+    "The optional leaderboard uses verified rounds. Participation type is self-declared."
   ],
   "infinityBody": [
     "Η δυσκολία αλλάζει τη δομή της πρόκλησης, με περισσότερες επιλογές και τμήματα. Το παιχνίδι δεν έχει προκαθορισμένο τέλος. Κάθε γύρος εκτελείται με όρια πόρων.",
     "Difficulty changes the challenge structure, with more choices and segments. Play has no predetermined end. Each round runs within resource limits."
   ],
   "agentBody": [
-    "Οι εξωτερικοί AI Agents μπορούν να ζητούν προκλήσεις, να υποβάλλουν λύσεις για επαλήθευση και να επιλέγουν αν θα δημοσιεύσουν το αποτέλεσμα.",
-    "External AI Agents can request challenges, submit solutions for verification and choose whether to publish a result."
+    "Άνθρωποι και AI παίζουν με τα ίδια χειριστήρια του browser. Το εξειδικευμένο δημόσιο API ανήκει στον μελλοντικό σχεδιασμό.",
+    "People and AI can play through the same browser controls. A dedicated public API is on the roadmap."
   ],
   "rightsBody": [
     "Ο κώδικας διατίθεται με AGPL v3 και το αντίστοιχο πρωτότυπο περιεχόμενο με CC BY-SA 4.0. Οι επιμέρους άδειες τεκμηριώνονται στην αναφορά στοιχείων.",
@@ -1178,5 +1178,33 @@
   "infinity": [
     "Λειτουργία Infinity",
     "Infinity Mode"
+  ],
+  "aiAssisted": [
+    "Με υποστήριξη AI",
+    "AI-assisted"
+  ],
+  "selfDeclaredType": [
+    "Συμμετοχή · αυτοδήλωση",
+    "Participation · self-declared"
+  ],
+  "completeLegend": [
+    "Οι πορτοκαλί γραμμές υπάρχουν ήδη. Πρόσθεσε μόνο τις γραμμές που λείπουν για να ολοκληρώσεις το σχήμα.",
+    "Orange lines are already there. Add only the missing lines to finish the shape."
+  ],
+  "givenEdges": [
+    "Υπάρχουσες γραμμές",
+    "Existing lines"
+  ],
+  "chosenEdges": [
+    "Οι γραμμές σου",
+    "Your lines"
+  ],
+  "inlineInfo": [
+    "Πληροφορίες",
+    "Information"
+  ],
+  "future101": [
+    "Μελλοντικές δυνατότητες",
+    "Future roadmap"
   ]
 }

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import {advance,geometryGrade,interactive,moveRoute,pitchNames,routeGrade,routePuzzle,solveRoute} from './challenges.mjs';
+import {advance,linkKey,geometryGrade,interactive,moveRoute,pitchNames,routeGrade,routePuzzle,solveRoute} from './challenges.mjs';
 import {rankRequest} from './rank-client.mjs';
 
 const copy={
@@ -8,7 +8,20 @@ const copy={
   nickname:['Όνομα ή ψευδώνυμο','Name or nickname'],guest:['Επισκέπτης','Guest'],human:['Άνθρωπος','Human'],agent:['AI Agent','AI Agent'],
   autopilot:['Αυτόματος πιλότος','Autopilot'],playerType:['Τύπος παίκτη','Player type'], tutorial:['Εκμάθηση','Tutorial'],start:['Έναρξη','Start'],
   choose:['Διάλεξε πώς θα παίξεις','Choose how to play'],solo:['Προσωπική Οδύσσεια','Personal Odyssey'],ranked:['Γύρος κατάταξης','Leaderboard run'],
-  ready:['Παρατήρησε τα σημεία που συνδέονται.','Watch the points connect.'],
+  ready:['Επίδειξη · Παρατήρησε το σχήμα και περίμενε.','Demonstration · Watch the shape and wait.'],
+  listen:['Επίδειξη · Άκου και θυμήσου τη σειρά.','Demonstration · Listen and remember the order.'],
+  first:['Η σειρά σου! Επίλεξε την πρώτη κορυφή.','Your turn! Choose the first point.'],
+  second:['Επίλεξε τη δεύτερη κορυφή.','Choose the second point.'],
+  existing:['Η γραμμή αυτή υπάρχει ήδη. Επίλεξε άλλη κορυφή.','That line already exists. Choose another point.'],
+  outside:['Αυτή η κορυφή δεν συμμετέχει. Διάλεξε κορυφή με διακεκομμένο περίγραμμα.','That point is outside the shape. Choose a point with a dashed outline.'],
+  same:['Επίλεξε διαφορετική δεύτερη κορυφή.','Choose a different second point.'],
+  incomplete:['Συμπλήρωσε τις γραμμές που απομένουν και πάτησε Έλεγχος.','Add the remaining lines, then press Check.'],
+  given:['Υπάρχουσες γραμμές','Existing lines'],selected:['Οι γραμμές σου','Your lines'],
+  legend:['Οι πορτοκαλί γραμμές υπάρχουν ήδη. Πρόσθεσε μόνο τις γραμμές που λείπουν για να ολοκληρώσεις το σχήμα.','Orange lines are already there. Add only the missing lines to finish the shape.'],
+  assisted:['Γύρος εξάσκησης με βοήθεια','Assisted practice round'],
+  nextInfo:['Πάτησε Επόμενο για να συνεχίσεις.','Press Next to continue.'],
+  activePoint:['Επιλεγμένη κορυφή','Selected point'],availablePoint:['Διαθέσιμη κορυφή','Available point'],
+  otherPoint:['Κορυφή εκτός σχήματος','Point outside the shape'],
   arm:['Περίμενε την επόμενη μελωδική φράση.','Listen for the next melodic phrase.'],
   play:['Σύνδεσε τα σημεία με σύρσιμο ή διαδοχικά πατήματα.','Connect the points by dragging or tapping them in order.'],
   fill:['Ένωσε τις τονισμένες κορυφές στη σειρά του κύκλου. Πρόσθεσε μόνο τις γραμμές που λείπουν.','Link the marked vertices in circle order. Add only the missing edges.'],
@@ -18,6 +31,7 @@ const copy={
   rankNotice:['Κοινό αρχειακό benchmark. Το ραδιόφωνο παίζει τη δική σου Οδύσσεια.','Shared archive benchmark. The radio plays your own Odyssey.'],
   archiveClips:['Η μελωδία κατάταξης παρουσιάζεται οπτικά.','The leaderboard melody is presented visually.'],
   see:['Φθόγγοι','Note names'],check:['Έλεγχος','Check'],reset:['Καθαρισμός','Clear'],undo:['Αναίρεση','Undo'],next:['Επόμενο','Next'],
+  replay:['Ξαναδείξε τη σειρά','Replay the pattern'],move:['Κίνηση','Move'],edge:['Γραμμές','Edges'],review:['Έτοιμο για έλεγχο. Πάτησε Έλεγχος ή Αναίρεση.','Ready to check. Press Check or Undo.'],retryEdge:['Κάποια γραμμή δεν ταιριάζει. Δοκίμασε ξανά ή πάτησε Βοήθεια.','An edge did not match. Try again or press Hint.'],retryMove:['Πρώτο λάθος στη θέση','First mismatch at step'],
   help:['Βοήθεια','Hint'],back:['Πίσω','Back'],resume:['Συνέχεια κατάταξης','Resume leaderboard run'],publish:['Δημοσίευσε την επίδοσή μου','Publish my score'],
   consent:['Το ψευδώνυμο και η επίδοση θα είναι δημόσια και θα περιλαμβάνονται στις λήψεις.','Your nickname and result will be public and included in downloads.'],
   saved:['Δημοσιεύτηκε.','Published.'],remove:['Απόσυρση επίδοσης','Remove published result'],removed:['Αποσύρθηκε.','Removed.'],
@@ -35,30 +49,57 @@ const el=(tag,value='')=>Object.assign(document.createElement(tag),{textContent:
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));}catch{}};
 const ns='http://www.w3.org/2000/svg';
-const point=n=>[47+35*Math.sin(n*Math.PI/6),47-35*Math.cos(n*Math.PI/6)];
+const point=n=>[47+38*Math.sin(n*Math.PI/6),47-38*Math.cos(n*Math.PI/6)];
 const paired=points=>points.slice(1).map((n,i)=>[points[i],n]);
 const practice={kind:'copy',tier:0,ordered:true,points:[0,4,8],times:[0,.35,.7]};
 
-export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic}) {
+export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic,remember,cue,reading}) {
   const panel=by('a1-field'), board=by('a1-board'), note=by('a1-task'), meta=by('a1-score'), actions=by('a1-actions');
+  const legend=by('a1-legend');
   const keys=by('a1-points'), lines=by('a1-lines'), route=by('a1-route'), welcome=by('a1-welcome'), nameInput=by('a1-name');
   const t=k=>copy[k]?.[document.documentElement.lang==='en'?1:0]??k;
-  const prefix='pythagoras.alpha1:'+scope+':';
+  const prefix='pythagoras.1.0.1:'+scope+':';
+  const gameKey=prefix+'odyssey-beta';
   nameInput.value=read(prefix+'name','');
   nameInput.oninput=()=>save(prefix+'name',nameInput.value);
   let frameData=null, bound=null, puzzle=null, remote=false, remoteId='', provenance=null, auth=read(prefix+'rank',null), busy=false, deleted=false;
-  let tier=0, timed=false, generation, round=0, earned=read(prefix+'personal',{score:0,tiles:0});
-  let answer=[], stage='idle', started=0, pointer=null, lastDrag=-1, hint=false, demoIndex=-1, message='', avatar='human';
-  let level='1', segment='0', roundRank=null, rankScore=null, tutorial=false, enabled=false, settingsKey='';
+  let tier=0, round=0, earned=read(prefix+'personal',{score:0,tiles:0});
+  let answer=[], stage='idle', nextCue=0, pointer=null, lastDrag=-1, hint=false, demoIndex=-1, message='', avatar='human';
+  let assisted=false, retryStep=0, level='1', segment='0', roundRank=null, rankScore=null, tutorial=false, enabled=false, settingsKey='';
   function button(key,fn,at=actions) {
-    const b=el('button',t(key));b.type='button';b.onclick=fn;at.append(b);return b;
+    const b=el('button',t(key));b.type='button';b.dataset.action=key;b.onclick=fn;at.append(b);return b;
   }
   function headline() {
     const s=rankScore??earned;
     const user=nameInput.value.trim()||t('guest');
     meta.textContent=stage==='idle'?t('choose'):`${user} · ${t('points')} ${s.score??0} · ${t(remote?'ranked':'tiles')} ${remote?(s.solved??0):earned.tiles}${remote?'':` · ${t('level')} ${puzzle?.level??(round+1)}`}`;
     note.textContent=message?t(message):'';
-    if(puzzle?.kind==='melody'&&stage==='demo')meta.textContent+=` · ${demoIndex+1}/${puzzle.points.length}`;
+    if(stage==='demo')meta.textContent+=` · ${Math.max(0,demoIndex+1)}/${puzzle.points.length}`;
+    if(stage==='entry'&&puzzle?.kind!=='infinity'){
+      const complete=puzzle.kind==='complete';
+      meta.textContent+=` · ${t(complete?'edge':'move')} ${complete?Math.floor(answer.length/2):answer.length}/${complete?inputLength()/2:inputLength()}`;
+    }
+    if(assisted&&!remote&&!tutorial)meta.textContent+=` · ${t('assisted')}`;
+    if(stage==='won'&&!tutorial)note.textContent+=` ${t('nextInfo')}`;
+    if(stage==='entry'&&puzzle?.kind==='complete'){
+      const check=actions.querySelector('[data-action=check]');
+      if(check){
+        const full=answer.length===inputLength();
+        check.classList.toggle('primary-step',full);
+        check.setAttribute('aria-describedby',full?'a1-task':'a1-score');
+      }
+    }
+    if(message==='wrong'&&retryStep)note.textContent+=` ${t('retryMove')} ${retryStep}.`;
+  }
+  function checkpoint() {
+    if(!remember()||remote||tutorial||stage==='idle')return;
+    save(gameKey,{round,level,segment,stage,puzzle,answer,tier,settingsKey,message,retryStep,assisted});
+  }
+  function refreshAnswer() {
+    headline();drawLines();displayRoute();checkpoint();
+  }
+  function inputLength() {
+    return puzzle.kind==='complete'?(puzzle.required??puzzle.missing.length)*2:puzzle.points.length;
   }
   function drawLines() {
     const shown=stage==='demo'?(puzzle?.points??[]).slice(0,demoIndex+1):[];
@@ -66,8 +107,8 @@ export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic}) {
     const edges=[
       ...clue.map(edge=>[edge,'given']),
       ...paired(shown).map(edge=>[edge,'guide']),
-      ...(stage==='entry'&&hint&&puzzle?.kind!=='complete'?paired(puzzle.points??[]).map(edge=>[edge,'hint']):[]),
-      ...(hint&&puzzle?.kind==='complete'&&puzzle.missing?puzzle.missing.map(edge=>[edge,'hint']):[]),
+      ...(stage==='entry'&&hint&&puzzle?.kind!=='complete'?paired(puzzle.points??[]).slice(puzzle.tier<=1?0:Math.max(0,answer.length-1),puzzle.tier<=1?undefined:Math.max(1,answer.length)).map(edge=>[edge,'hint']):[]),
+      ...(hint&&puzzle?.kind==='complete'&&puzzle.missing?(puzzle.tier<=1?puzzle.missing:puzzle.missing.filter(edge=>!answer.some((n,i)=>i%2===0&&i<answer.length-1&&linkKey(n,answer[i+1])===linkKey(...edge))).slice(0,1)).map(edge=>[edge,'hint']):[]),
       ...(puzzle?.kind==='complete'?Array.from({length:Math.floor(answer.length/2)},(_,i)=>answer.slice(i*2,i*2+2)):paired(answer)).map(edge=>[edge,'chosen'])
     ];
     lines.replaceChildren(...edges.map(([edge,style])=>{
@@ -82,10 +123,18 @@ export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic}) {
     for(const key of keys.children) {
       const n=Number(key.dataset.point);
       const active=stage==='demo'&&shown.at(-1)===n;
-      const guided=stage==='entry'&&(tutorial||hint||puzzle?.tier<=1&&!remote&&puzzle?.kind!=='complete')&&puzzle?.points?.[answer.length]===n;
+      const guided=stage==='entry'&&(tutorial||hint)&&puzzle?.points?.[answer.length]===n;
       key.classList.toggle('glow',active||guided);
       key.classList.toggle('marked',answer.includes(n));
-      key.classList.toggle('candidate',puzzle?.kind==='complete'&&(puzzle.candidates??puzzle.points??[]).includes(n));
+      const complete=puzzle?.kind==='complete';
+      const participating=complete&&eligible(n);
+      const pending=complete&&answer.length%2===1&&answer.at(-1)===n;
+      key.classList.toggle('candidate',participating);
+      key.classList.toggle('unused',complete&&!participating);
+      key.classList.toggle('pending',pending);
+      key.setAttribute('aria-pressed',String(complete?pending:answer.includes(n)));
+      const status=complete?` · ${t(pending?'activePoint':participating?'availablePoint':'otherPoint')}`:'';
+      key.setAttribute('aria-label',`${t('labelPoint')} ${n+1}${by('a1-notes').checked?' · '+key.dataset.pitch:''}${status}`);
     }
   }
   for(const [n,pitch] of pitchNames.entries()){
@@ -94,31 +143,42 @@ export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic}) {
     b.onclick=e=>{if(e.detail===0)choose(n);};
     keys.append(b);
   }
-  function pointerPoint(e) {
-    const active=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-point]');
+  function pointAt(target) {
+    const active=target?.closest('[data-point]');
     return active&&keys.contains(active)?Number(active.dataset.point):-1;
   }
+  function clearDrag() {
+    const previous=pointer;
+    pointer=null;lastDrag=-1;
+    if(previous!==null&&board.hasPointerCapture?.(previous))board.releasePointerCapture(previous);
+  }
   board.addEventListener('pointerdown',e=>{
-    if(stage!=='entry'||e.button!==0||pointer!==null)return;
-    const n=pointerPoint(e);if(n<0)return;
-    pointer=e.pointerId;lastDrag=n;board.setPointerCapture?.(pointer);choose(n);
+    if(reading()||stage!=='entry'||e.button!==0||pointer!==null)return;
+    const n=pointAt(e.target);if(n<0)return;
+    pointer=e.pointerId;lastDrag=n;
+    try{board.setPointerCapture?.(pointer);}catch{/* Window-level release still handles taps. */}
+    choose(n);
   });
   board.addEventListener('pointermove',e=>{
     if(e.pointerId!==pointer)return;
-    const n=pointerPoint(e);if(n>=0&&n!==lastDrag){lastDrag=n;choose(n);}
+    const n=pointAt(document.elementFromPoint(e.clientX,e.clientY));
+    if(n>=0&&n!==lastDrag){lastDrag=n;choose(n);}
   });
-  for(const event of ['pointerup','pointercancel','lostpointercapture'])board.addEventListener(event,e=>{if(e.pointerId===pointer){pointer=null;lastDrag=-1;}});
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])
+    window.addEventListener(event,e=>{if(e.pointerId===pointer)clearDrag();},true);
+  window.addEventListener('blur',clearDrag);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearDrag();});
 
   async function rankedNext() {
     if(!auth||busy)return;
     busy=true;
     try{
       const data=await rankRequest('next',{token:auth.token});
-      if(!enabled)return;
+      if(!enabled||reading())return;
       remote=true;rankScore=data.progress;remoteId=data.id;provenance=data.provenance??null;
       if(data.finished){puzzle=null;stage='won';message='done';render();return;}
       puzzle={...data.puzzle,points:data.puzzle.demonstration??data.puzzle.points??[]};
-      begin(false);
+      begin();
     }catch(error){if(error.message==='session_expired'){auth=null;save(prefix+'rank',null);stage='idle';render();}message='invalid';headline();}
     finally{busy=false;}
   }
@@ -129,7 +189,7 @@ export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic}) {
       const configuration=settings();
       const challenge=configuration.mode==='odyssey'?'mixed':configuration.mode;
       const identity=read(prefix+'identity',null);
-      auth=await rankRequest('sessions',{method:'POST',body:{actor:'human',access:'visual',name:nameInput.value,identity:identity?.token,
+      auth=await rankRequest('sessions',{method:'POST',body:{actor:avatar,access:'visual',name:nameInput.value,identity:identity?.token,
         locale:document.documentElement.lang,channel:configuration.channel,challenge,difficulty:configuration.difficulty,level:configuration.level}});
       save(prefix+'rank',auth);save(prefix+'identity',{token:auth.identity});
       busy=false;await rankedNext();
@@ -148,23 +208,36 @@ export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic}) {
     finally{busy=false;}
   }
   function localNext() {
-    remote=false;rankScore=null;tutorial=false;bound=null;puzzle=null;answer=[];hint=false;message='noScore';stage='wait';render();
+    clearDrag();remote=false;rankScore=null;tutorial=false;bound=null;puzzle=null;answer=[];hint=false;assisted=false;retryStep=0;message='noScore';stage='wait';render();
     if(frameData)dataTick(...frameData);
   }
   function newPractice() {
-    tutorSeen(true);tutorial=true;remote=false;rankScore=null;bound=null;begin(false,{...practice});
+    tutorSeen(true);tutorial=true;remote=false;rankScore=null;bound=null;begin({...practice});
   }
   function tutorSeen(set){if(set)save(prefix+'tutorialSeen',true);return read(prefix+'tutorialSeen',false);}
+  function eligible(n){return (puzzle.candidates??puzzle.points??[]).includes(n);}
   function choose(n) {
-    if(stage!=='entry'||!puzzle||puzzle.kind==='infinity')return;
-    if(puzzle.kind==='complete'&&answer.length%2===1&&answer.at(-1)===n)return;
-    const length=puzzle.kind==='complete'?(puzzle.required??puzzle.missing.length)*2:puzzle.points.length;
-    if(answer.length>=length)return;
-    answer.push(n);drawLines();
+    if(reading()||stage!=='entry'||!puzzle||puzzle.kind==='infinity')return;
+    if(puzzle.kind==='complete'){
+      if(!eligible(n)){message='outside';headline();return;}
+      if(answer.length%2===1){
+        const a=answer.at(-1);
+        if(a===n){message='same';headline();return;}
+        const key=linkKey(a,n);
+        const duplicate=puzzle.visible.some(edge=>linkKey(...edge)===key)||
+          answer.some((v,i)=>i%2===0&&i<answer.length-1&&linkKey(v,answer[i+1])===key);
+        if(duplicate){message='existing';headline();return;}
+      }
+    }
+    const length=inputLength();
+    if(answer.length>=length){message='review';headline();return;}
+    answer.push(n);retryStep=0;message=entryMessage();
     if(tutorial&&answer.at(-1)!==practice.points[answer.length-1]){
-      answer.pop();message='tutorialAction';headline();drawLines();return;
+      answer.pop();refreshAnswer();return;
     }
     if(answer.length===length&&puzzle.kind!=='complete')submit();
+    else if(answer.length===length&&hint&&puzzle.tier===0&&!remote)submit();
+    else{if(answer.length===length)message='review';refreshAnswer();}
   }
   function routeState() {
     let state={values:puzzle.initial,last:-1};
@@ -182,7 +255,7 @@ export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic}) {
       const value=moveRoute(puzzle,state,move);
       const kind=move.op===0?'+'+move.k:move.op===1?'⇄ +'+move.k:'Σ '+move.k+'/'+move.x;
       const b=button(`${move.id+1}. ${kind}${move.gate===null?'':' @'+(move.gate+1)}`,()=>{
-        answer.push(move.id);if(answer.length===puzzle.rows.length)submit();else displayRoute();
+        answer.push(move.id);if(answer.length===puzzle.rows.length)submit();else refreshAnswer();
       },moves);
       b.disabled=!value;
     }
@@ -191,12 +264,13 @@ export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic}) {
   }
   function recordSuccess() {
     if(tutorial)return;
-    if(!remote){earned={score:earned.score+5+tier*2,tiles:earned.tiles+1};save(prefix+'personal',earned);}
+    if(!remote){earned={score:earned.score+(assisted?0:5+tier*2),tiles:earned.tiles+1};save(prefix+'personal',earned);}
     if(bound?.layer)reward(bound.layer);
     if(remote&&frameData?.[3])reward(frameData[3]);
   }
   async function submit() {
-    if(busy||stage!=='entry'||!puzzle)return;
+    if(reading()||busy||stage!=='entry'||!puzzle)return;
+    if(puzzle.kind==='complete'&&answer.length!==inputLength()){message='incomplete';headline();return;}
     let ok;
     if(remote){
       busy=true;
@@ -211,7 +285,10 @@ export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic}) {
       stage='won';message=tutorial?'tutorialDone':puzzle.kind==='infinity'?'finished':'correct';
       recordSuccess();
     }else if(remote){stage='won';message='wrongRank';}
-    else{answer=[];message='wrong';}
+    else{
+      retryStep=puzzle.ordered?answer.findIndex((value,i)=>value!==puzzle.points[i])+1:0;
+      answer=[];message=puzzle.kind==='complete'?'retryEdge':'wrong';
+    }
     render();
   }
   function evidence() {
@@ -241,22 +318,23 @@ export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic}) {
       return;
     }
     if(stage==='wait'){button('back',menu);return;}
-    if(stage==='demo'){if(!timed&&!remote)button('play',entry);return;}
+    if(stage==='demo'){if(!remote&&puzzle.kind==='copy')button('play',entry);return;}
     if(stage==='entry'){
       if(!remote){
-        button('undo',()=>{answer.pop();drawLines();displayRoute();});
-        button('reset',()=>{answer=[];drawLines();displayRoute();});
+        button('undo',()=>{clearDrag();answer.pop();message=entryMessage();refreshAnswer();});
+        button('reset',()=>{clearDrag();answer=[];message=entryMessage();refreshAnswer();});
+        if(!tutorial&&puzzle.kind==='melody')button('replay',()=>begin(puzzle,true));
         button('help',()=>{
-          hint=!hint;
+          hint=!hint;if(hint)assisted=true;
           if(puzzle.kind==='infinity'&&hint){
             const result=solveRoute(puzzle);
             if(result){answer=result.slice(0,-1);displayRoute();}
           }
-          drawLines();
+          refreshAnswer();
         });
       }
       if(puzzle.kind==='complete')button('check',submit);
-      if(remote)button('reset',()=>{answer=[];drawLines();displayRoute();});
+      if(remote)button('reset',()=>{clearDrag();answer=[];message=entryMessage();refreshAnswer();});
       return;
     }
     if(stage==='won'){
@@ -271,9 +349,13 @@ export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic}) {
     }
   }
   function render() {
+    if(stage!=='entry')clearDrag();
     panel.dataset.phase=stage;
+    panel.dataset.kind=puzzle?.kind??'';
+    legend.hidden=puzzle?.kind!=='complete'||stage!=='entry';
     welcome.hidden=stage!=='idle';
     board.hidden=!['demo','entry','won'].includes(stage)||!puzzle||puzzle.kind==='infinity';
+    panel.classList.toggle('a1-has-board',!board.hidden);
     panel.classList.toggle('a1-ranked',remote);
     by('a1-type').value=avatar;
     nameInput.placeholder=t('guest');
@@ -285,69 +367,67 @@ export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic}) {
     }
     by('a1-label').textContent=puzzle?t(puzzle.kind):t('odyssey');
     by('a1-track').textContent=remote?t('rankNotice'):'';
-    headline();drawLines();displayRoute();renderActions();
+    renderActions();refreshAnswer();
+  }
+  function entryMessage() {
+    return tutorial?'tutorialAction':puzzle.kind==='melody'?'repeat':puzzle.kind==='complete'?(answer.length%2?'second':'first'):puzzle.kind==='infinity'?'route':'play';
   }
   function entry() {
-    stage='entry';message=tutorial?'tutorialAction':puzzle.kind==='melody'?'repeat':puzzle.kind==='complete'?'fill':puzzle.kind==='infinity'?'route':'play';
-    render();
+    clearDrag();stage='entry';message=entryMessage();render();
   }
-  function begin(isTimed,chosen=puzzle) {
-    puzzle=chosen;tier=puzzle.tier??3;answer=[];hint=false;demoIndex=-1;started=performance.now();timed=isTimed;
+  function begin(chosen=puzzle,replay=false) {
+    if(!replay)assisted=false;
+    clearDrag();puzzle=chosen;tier=puzzle.tier??3;answer=[];retryStep=0;hint=false;demoIndex=-1;nextCue=performance.now();
     if(puzzle.kind==='complete'||puzzle.kind==='infinity'){entry();return;}
-    stage='demo';message=tutorial?'tutorialAction':'ready';render();
+    stage='demo';message=tutorial?'tutorialAction':puzzle.kind==='melody'?'listen':'ready';render();
   }
-  function menu() {stage='idle';message='';remote=false;rankScore=null;timed=false;tutorial=false;puzzle=null;answer=[];render();}
+  function menu() {clearDrag();stage='idle';message='';remote=false;rankScore=null;tutorial=false;puzzle=null;answer=[];render();}
+  function restore() {
+    const saved=read(gameKey,null);
+    if(!saved)return;
+    ({round,level,segment,stage,puzzle,answer,tier,settingsKey,message,retryStep,assisted}=saved);
+    remote=false;tutorial=false;bound=null;
+    if(stage==='demo')begin(puzzle,true);else render();
+  }
   by('a1-home').onclick=menu;
   by('a1-tutorial').onclick=()=>{if(!busy){menu();newPractice();}};
   by('a1-notes').onchange=render;
   by('a1-type').onchange=event=>{
     avatar=event.target.value;
-    if(avatar==='autopilot'){onPilot();avatar='human';}
-    if(avatar==='agent'){by('a1-agent').click();avatar='human';}
     render();
   };
   function dataTick(frame, model, time, layer) {
     frameData=[frame,model,time,layer];
-    if(!enabled)return;
+    if(!enabled||reading())return;
     if(stage==='wait'&&!remote&&frame&&model){
       const config=settings();
       const kind=config.mode==='odyssey'?advance[round%advance.length]:config.mode;
       if(config.difficulty==='infinity'||kind==='infinity'){
         if(!settingsKey){level=config.level;segment='0';settingsKey=config.level;}
-        try {bound={frame,layer};begin(false,routePuzzle(model,{level,segment,seed:config.seed}));}
+        try {bound={frame,layer};begin(routePuzzle(model,{level,segment,seed:config.seed}));}
         catch{stage='idle';message='invalid';render();}
       } else {
-        const isTimed=kind==='melody';
-        const minimum=isTimed?Math.max(.05,time-frame.start+1.2):0;
-        const chosen=interactive(model,{kind,difficulty:config.difficulty,round,seed:config.seed,minimum,channel:config.channel});
-        if(!chosen||isTimed&&chosen.points.length<3){message='arm';headline();return;}
-        bound={frame,layer};generation=frame.generation;
-        begin(isTimed,chosen);
+        const chosen=interactive(model,{kind,difficulty:config.difficulty,round,seed:config.seed,channel:config.channel});
+        if(!chosen){message='arm';headline();return;}
+        bound={frame,layer};begin(chosen);
       }
     }
-    if(stage==='demo'){
-      let next,last;
-      if(timed){
-        if(!frame||frame.generation!==generation){stage='wait';message='arm';render();return;}
-        const elapsed=time-bound.frame.start;
-        next=puzzle.times.findLastIndex(t=>t<=elapsed);
-        last=elapsed>puzzle.times.at(-1)+.45;
-      }else{
-        const timeElapsed=performance.now()-started;
-        next=Math.min(puzzle.points.length-1,Math.floor(timeElapsed/420));
-        last=timeElapsed>puzzle.points.length*420+350;
-      }
-      if(next!==demoIndex){
-        demoIndex=next;drawLines();headline();
-        const glow=keys.querySelector('.glow');
-        if(glow&&!matchMedia('(prefers-reduced-motion: reduce)').matches)glow.animate?.([{opacity:.55},{opacity:1}],{duration:120});
-      }
-      if(last)entry();
+    if(stage==='entry'&&!remote&&!tutorial&&!bound&&frame&&layer)bound={frame,layer};
+    if(stage==='demo'&&performance.now()>=nextCue){
+      if(demoIndex+1>=puzzle.points.length){entry();return;}
+      demoIndex++;
+      nextCue=performance.now()+360;
+      if(puzzle.kind==='melody')cue(puzzle.points[demoIndex]);
+      drawLines();headline();
+      const glow=keys.querySelector('.glow');
+      if(glow&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        glow.animate?.([{opacity:.55},{opacity:1}],{duration:120});
     }
   }
   return {
-    configure(){settingsKey='';menu();},
-    activate(on){enabled=on;panel.hidden=!on;if(on)render();},
+    configure(){settingsKey='';round=0;menu();},
+    checkpoint,restore,erase(){try{localStorage.removeItem(gameKey);}catch{}},
+    activate(on){enabled=on;panel.hidden=!on;if(on)render();else clearDrag();},
     tick:dataTick,translate:render
   };
 }

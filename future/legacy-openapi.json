@@ -1,8 +1,8 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "SEISMORADIO PYTHAGORAS ∞ v1.0.0",
-    "version": "1.0.0"
+    "title": "SEISMORADIO PYTHAGORAS ∞ v1.0.1-beta.1",
+    "version": "1.0.1-beta.1"
   },
   "servers": [
     {
@@ -25,7 +25,7 @@
   "paths": {
     "/capabilities.php": {
       "get": {
-        "summary": "Discover v1.0.0 capabilities",
+        "summary": "Discover v1.0.1-beta.1 capabilities",
         "security": [],
         "responses": {
           "200": {

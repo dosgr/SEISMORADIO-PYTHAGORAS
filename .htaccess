@@ -5,7 +5,7 @@ AddType application/xml .xml
 AddType image/webp .webp
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options nosniff
-  <FilesMatch "\.(html|json|xml)$">
+  <FilesMatch "\.(html|json|xml|js|mjs|css)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>

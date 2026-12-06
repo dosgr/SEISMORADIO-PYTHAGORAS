@@ -1,6 +1,6 @@
-const root=document.querySelector('[data-guide-tutorial]');
-if(root){
-  const en=document.documentElement.lang==='en';
+export function mountGuide(root,lang=document.documentElement.lang){
+  if(!root)return;
+  const en=lang==='en';
   const word=(el,enText)=>en?enText:el;
   const route=[1,5,9];
   let step=0;
@@ -35,3 +35,5 @@ if(root){
     status.textContent=message;
   }
 }
+
+mountGuide(document.querySelector('[data-guide-tutorial]'));

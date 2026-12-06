@@ -1,93 +1,47 @@
-import {writeFile,mkdir} from 'node:fs/promises';
-import {performance} from 'node:perf_hooks';
 import assert from 'node:assert/strict';
-import {makeClient,solution} from '../agent/sdk.mjs';
-const port=process.env.QA_PORT??8788;
-const output=process.env.QA_OUTPUT??'./qa-results';
-await mkdir(output,{recursive:true});
-const base=process.env.QA_BASE??'http://127.0.0.1:'+port+'/pythagoras/alpha1/rank/';
-const p=makeClient(base), get=async(path,body,method='POST',client=p)=>(await client(path,{method,body})).json();
-const session=async settings=>get('sessions',settings);
-const scores=[];
-for(const [actor,challenge] of [['human','mixed'],['agent','mixed'],['human','infinity'],['agent','infinity']]){
-  for(let i=0;i<3;i++){
-    const name=i===0&&actor==='agent'&&challenge==='mixed'?'= QA agent':`QA ${actor==='human'?'Παίκτης':'Agent'} ${i+1}`;
-    const {token}=await session({actor,challenge,name,locale:'el'});
-    const api=makeClient(base,token);
-    for(let n=0;n<i+1;n++){
-      const c=await get('next',undefined,'GET',api);
-      if(actor==='human'&&challenge==='mixed'&&c.puzzle.kind==='complete'){
-        // Match a separate structured fixture's deterministic round without showing hidden edges in the visual path.
-        const twin=await session({actor:'agent',challenge:'mixed'}), twinClient=makeClient(base,twin.token);
-        const first=await get('next',undefined,'GET',twinClient);
-        await get('submit',{id:first.id,answer:solution(first.puzzle)},'POST',twinClient);
-        const c2=await get('next',undefined,'GET',twinClient);
-        await get('submit',{id:c.id,answer:solution(c2.puzzle)},'POST',api);
-        continue;
-      }
-      const answer=actor==='agent'||challenge==='infinity'?solution(c.puzzle):c.puzzle.demonstration;
-      const result=await get('submit',{id:c.id,answer,score:400000},'POST',api);
-      assert.ok(result.ok);
-      if(i===0&&n===0)await assert.rejects(get('submit',{id:c.id,answer},'POST',api),{status:409});
-    }
-    await assert.rejects(get('publish',{consent:false},'POST',api),{status:400});
-    scores.push((await get('publish',{consent:true},'POST',api)).row);
-  }
+import {writeFile} from 'node:fs/promises';
+const root=new URL(process.env.QA_URL??'http://127.0.0.1:8899/');
+const request=async(path,{method='GET',token,body}={})=>{
+ const resp=await fetch(new URL(path,root),{method,headers:{...(token?{Authorization:'Bearer '+token}:{}),...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
+ const raw=await resp.text();
+ return {status:resp.status,result:resp.headers.get('content-type')?.includes('json')?JSON.parse(raw):raw};
+};
+const get=p=>request('rank/'+p+'.php');
+const caps=(await get('capabilities')).result;
+assert.equal(caps.version,'1.0.1');assert.match(caps.php,/^8\.3/);
+assert.equal(caps.storage.protection,'outside-document-root');
+assert.equal((await get('leaderboard')).result.counts.results,0);
+const previous=(await request('previous/rank/capabilities.php')).result;
+assert.equal(previous.version,'1.0.0');
+const retired={};
+for(const route of ['/ai-agents.json','/rank/openapi.json','/rank/schemas.json','/rank/ai-agents.json','/agent/sdk.mjs','/future/legacy-openapi.json']){
+ const {status}=await request(route);
+ assert.ok([403,404].includes(status),route+' '+status);retired[route]=status;
 }
-const all=await get('leaderboard',undefined,'GET');
-assert.equal(all.counts.results,12);
-assert.equal(all.counts.players,12);
-assert.equal(all.counts.humans,6);
-assert.equal(all.counts.agents,6);
-const top=await get('top?actor=agent&challenge=mixed&sort=score',undefined,'GET');
-assert.deepEqual(top.rows.map(row=>row.solved),[3,2,1]);
-const exp=await get('export?format=json',undefined,'GET');
-assert.equal(exp.count,12);
-assert.equal(exp.rows.length,12);
-assert.equal(Object.hasOwn(exp.rows[0],'token'),false);
-const csv=await (await p('export?format=csv')).text();
-assert.match(csv,/'= QA agent/);
-assert.equal(csv.trim().split('\n').length,13);
-const unwanted=await session({actor:'agent',name:'QA Removal'});
-const unwantedAPI=makeClient(base,unwanted.token);
-const item=await get('next',undefined,'GET',unwantedAPI);
-const results=await Promise.allSettled(Array.from({length:8},()=>get('submit',{id:item.id,answer:solution(item.puzzle)},'POST',unwantedAPI)));
-assert.equal(results.filter(r=>r.status==='fulfilled').length,1);
-await get('publish',{consent:true},'POST',unwantedAPI);
-const erase=await get('identity',undefined,'DELETE',makeClient(base,unwanted.identity));
-assert.equal(erase.removed,1);
-await assert.rejects(get('progress',undefined,'GET',unwantedAPI),{status:404});
-const declared=await session({actor:'agent'});
-const declaredAPI=makeClient(base,declared.token);
-const d=await get('next',undefined,'GET',declaredAPI);
-await get('submit',{id:d.id,answer:solution(d.puzzle)},'POST',declaredAPI);
-const declaredRow=(await get('publish',{consent:true},'POST',declaredAPI)).row;
-assert.equal(declaredRow.name,'AI Agent');
-await get('publish',undefined,'DELETE',declaredAPI);
-const early=await fetch(base+'sessions.php',{method:'POST',headers:{Origin:'https://example.test','Content-Type':'application/json'},body:'{}'});
-assert.equal(early.status,403);
-const oversized=await fetch(base+'submit.php',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+declared.token},body:'"'.repeat(10000)});
-assert.equal(oversized.status,413);
-const independent=await Promise.all(Array.from({length:4},async(_,i)=>{
- const actor=await session({actor:'agent',name:'Concurrent Agent '+i,challenge:'infinity',level:'1000001'});
- const client=makeClient(base,actor.token);
- const next=await get('next',undefined,'GET',client);
- const attempt=await get('submit',{id:next.id,answer:solution(next.puzzle)},'POST',client);
- assert.ok(attempt.ok);
- const result=await get('publish',{consent:true},'POST',client);
- assert.equal(result.row.verified,'server-checked');
- return actor.identity;
-}));
-await Promise.all(independent.map(identity=>get('identity',undefined,'DELETE',makeClient(base,identity))));
-assert.equal((await get('leaderboard',undefined,'GET')).counts.results,12);
-const start=performance.now();
-const timings=await Promise.all(Array.from({length:50},async(_,index)=>{
-  const t=performance.now();
-  await get('leaderboard?limit=12&page='+(index%2+1),undefined,'GET');
-  return performance.now()-t;
-}));
-timings.sort((a,b)=>a-b);
-const timing={requests:50,ms:+(performance.now()-start).toFixed(2),p95ms:+timings[47].toFixed(2)};
-await writeFile(output+'/example-leaderboard.json',JSON.stringify(exp,null,2)+'\n');
-await writeFile(output+'/example-leaderboard.csv',csv);
-await writeFile(output+'/http.json',JSON.stringify({seededVerifiedResults:scores.length,checks:['HTTP verification','duplicate submission','explicit publication','Top 10','full JSON','full CSV and formula quoting','unauthorized origin and oversized payload','eight simultaneous writes to one issued challenge','identity deletion and expiry','AI Agent default','four simultaneous independent agent sessions and publications'],timing},null,2));
+for(const body of [{actor:'agent',access:'structured'},{actor:'human',agent:{model:'x'}}]){
+ const rejection=await request('rank/sessions.php',{method:'POST',body});
+ assert.equal(rejection.status,403);assert.equal(rejection.result.error,'agent_api_deferred');
+}
+for(const actor of ['human','ai-assisted','agent']){
+ const c=await request('rank/sessions.php',{method:'POST',body:{actor,access:'visual',name:'QA '+actor,challenge:'copy'}});
+ assert.equal(c.status,201);
+ const {token}=c.result;
+ const original=await request('rank/next.php',{token});
+ assert.equal(original.status,200);assert.equal(Object.hasOwn(original.result,'score'),false);
+ const {puzzle,id}=original.result;
+ const res=await request('rank/submit.php',{method:'POST',token,body:{id,answer:puzzle.demonstration}});
+ assert.equal(res.result.ok,true);
+ assert.equal((await request('rank/submit.php',{method:'POST',token,body:{id,answer:puzzle.demonstration}})).status,409);
+ const post=await request('rank/publish.php',{method:'POST',token,body:{consent:true}});
+ assert.equal(post.result.row.verified,'server-checked');
+ assert.equal(post.result.row.actor,actor);
+ assert.equal((await request('rank/leaderboard.php?actor='+actor+'&q=QA')).result.counts.results,1);
+ assert.equal((await request('rank/top.php?actor='+actor)).result.rows.length,1);
+ if(actor==='agent')assert.equal((await request('rank/publish.php',{method:'DELETE',token})).result.removed,1);
+}
+assert.equal((await request('rank/export.php?format=json')).result.rows.length,2);
+assert.match((await request('rank/export.php?format=csv')).result,/QA ai-assisted/);
+assert.equal((await request('previous/rank/leaderboard.php')).result.counts.results,0);
+const canary=await request('rank/private-store/probe.txt');
+assert.equal(canary.status,403);
+await writeFile(process.env.QA_RESULT??'leaderboard-http-results.json',JSON.stringify({passed:true,php:caps.php,layer:'Apache proxy_fcgi / PHP-FPM, CGIPassAuth On',retired,initialResults:0,previousResults:0,checks:['three visual self-declared cohorts','claims are not identity validation','server-side grading','duplicate request rejected','publish and remove','top 10 and filters','CSV / JSON','private canary 403','structured access and legacy metadata rejected']},null,2));

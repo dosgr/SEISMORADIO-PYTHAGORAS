@@ -25,9 +25,9 @@ if url_parts.scheme not in ("https","http") or not url_parts.hostname or url_par
     parser.error("Use an absolute base URL without a query string or fragment")
 indexed=not args.noindex and (args.indexable or bool(config["indexable"]))
 robots="index,follow,max-image-preview:large" if indexed else "noindex,nofollow,noarchive"
-(root/"src/deployment.mjs").write_text("export const deployment = "+json.dumps({"baseUrl":origin,"indexable":indexed,"repositoryPublished":bool(config.get("repositoryPublished",False))})+";\n")
+(root/"src/deployment.mjs").write_text("export const deployment = "+json.dumps({"baseUrl":origin,"indexable":indexed,"repositoryPublished":bool(config.get("repositoryPublished",False)),"relayEnabled":bool(config.get("relayEnabled",False))})+";\n")
 (root/"robots.txt").write_text("User-agent: *\n"+("Allow: /\nSitemap: "+origin+"sitemap.xml\n" if indexed else "Disallow: /\n"))
-(root/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+xml_escape(origin+suffix)+'</loc></url>\n' for suffix in ("","en/","dedication/","en/dedication/"))+'</urlset>\n')
+(root/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+xml_escape(origin+suffix)+'</loc></url>\n' for suffix in ("","en/","dedication/","en/dedication/","docs/GUIDE-EL.html","docs/GUIDE-EN.html","docs/AGENTS-EL.html","docs/AGENTS-EN.html","docs/FUTURE-EL.html","docs/FUTURE-EN.html"))+'</urlset>\n')
 for i,lang in enumerate(("el","en")):
     english=i==1
     base="../" if english else "./"
@@ -55,6 +55,7 @@ for i,lang in enumerate(("el","en")):
 <link rel="license" href="{base}LICENSE">
 <link rel="stylesheet" href="{base}src/style.css">
 <link rel="stylesheet" href="{base}src/pythagoras.css">
+<link rel="stylesheet" href="{base}src/information.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{brand}">
 <meta property="og:title" content="{escape(title,quote=True)}">
@@ -77,7 +78,7 @@ for i,lang in enumerate(("el","en")):
         {"@type":"WebSite","@id":origin+"#site","name":brand,"alternateName":words["brand"][1-i],"url":origin,"inLanguage":["el","en"]},
         {"@type":"WebApplication","@id":url+"#application","name":brand,"alternateName":words["brand"][1-i],"url":url,"inLanguage":lang,
          "description":description,"applicationCategory":"MultimediaApplication","operatingSystem":"Web",
-         "softwareVersion":"1.0.0","isAccessibleForFree":True,"image":image,"isPartOf":{"@id":origin+"#site"},
+         "softwareVersion":"1.0.1","isAccessibleForFree":True,"image":image,"isPartOf":{"@id":origin+"#site"},
          "provider":{"@type":"Organization","name":"dOs.Gr","url":"https://dos.gr/"}}]}
     head+=f'\n<script type="application/ld+json">{json.dumps(graph,ensure_ascii=False)}</script>'
     template=(root/"tools/page.html").read_text()
@@ -85,7 +86,7 @@ for i,lang in enumerate(("el","en")):
     pattern=re.compile(r'\{\{([A-Za-z0-9]+)\}\}')
     output=pattern.sub(lambda m:escape(words[m.group(1)][i],quote=True),template)
     if english:
-        output=output.replace('/GUIDE-EL.html','/GUIDE-EN.html').replace('/AGENTS-EL.html','/AGENTS-EN.html')
+        output=output.replace('/GUIDE-EL.html','/GUIDE-EN.html').replace('/AGENTS-EL.html','/AGENTS-EN.html').replace('/FUTURE-EL.html','/FUTURE-EN.html')
     (root/("en/index.html" if english else "index.html")).write_text(new_tabs(output))
 
     routes={"el":"dedication/","en":"en/dedication/"}

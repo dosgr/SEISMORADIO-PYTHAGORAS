@@ -3,7 +3,7 @@ const engines={chromium,firefox,webkit};
 const launch=engine=>engines[engine].launch({headless:true});
 import {writeFile,mkdir} from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import {solution} from '../agent/sdk.mjs';
+import {solution} from '../future/agent/sdk.mjs';
 const requestPort=process.env.QA_PORT??8788;
 const root='http://127.0.0.1:'+requestPort+'/pythagoras/alpha1/';
 const engine=process.env.QA_ENGINE??'chromium';

@@ -43,11 +43,11 @@ function sameOrigin(array $config): void {
 }
 function capabilities(Disk $disk): array {
     return ['schema'=>SCHEMA,'version'=>VERSION,'season'=>SEASON,'channels'=>CHANNELS,'challenges'=>CHALLENGES,
-        'difficulties'=>array_keys(DIFFICULTIES),'actors'=>['human','agent'],'access'=>['visual','structured'],
+        'difficulties'=>array_keys(DIFFICULTIES),'actors'=>['human','ai-assisted','agent'],'access'=>['visual'],
         'storage'=>['type'=>'files','protection'=>$disk->protection],'php'=>PHP_VERSION,
         'limits'=>['regularRounds'=>12,'infinityRounds'=>256,'idleHours'=>72,'requestBytes'=>8192,'pageSize'=>100,
             'identities'=>256*OWNER_SLOTS,'publicationsPerIdentity'=>MAX_OWNER_ROWS,'sessionFiles'=>256*SESSION_SLOTS,'exportRows'=>256*OWNER_SLOTS*MAX_OWNER_ROWS],
-        'modalitiesPlanned'=>['audio','multimodal'],'discovery'=>['openapi'=>'openapi.json','schemas'=>'schemas.json',
+        'modalitiesPlanned'=>['audio','multimodal'],'discovery'=>[
             'health'=>'capabilities.php','leaderboard'=>'leaderboard.php','top'=>'top.php','export'=>'export.php']];
 }
 function exportResponse(Ranking $ranking,Disk $disk,array $query): never {

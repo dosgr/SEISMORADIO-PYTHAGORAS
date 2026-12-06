@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import {solveInfinity,pitch} from '../src/voyage/model.mjs';
+import {solveInfinity,pitch} from '../../src/voyage/model.mjs';
 export function solve(challenge) {
   const p=challenge.puzzle;
   if(p.mode==='infinity')return solveInfinity(p);

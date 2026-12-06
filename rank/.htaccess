@@ -1,6 +1,8 @@
+<FilesMatch "^(openapi|schemas)\.json$">
+  Require all denied
+</FilesMatch>
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteRule ^(capabilities|sessions|progress|next|submit|publish|identity|top|leaderboard|export|moderation)/?$ $1.php [L]
-  RewriteRule ^ai-agents\.json$ capabilities.php [L]
 </IfModule>
 DirectoryIndex index.php

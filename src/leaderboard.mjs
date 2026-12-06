@@ -28,17 +28,17 @@ const sort=select('sort',t('Κριτήριο','Sort by'),[['score',t('Πόντο
 const difficulty=select('difficulty',t('Δυσκολία','Difficulty'),[whole,...built(['relax','easy','normal','hard','expert','master','adaptive','infinity'])],'normal');
 const topHeader=el('h2','Top 10');topHeader.id='top';
 const top=el('section');top.className='top-grid';
-const boards=[['human','mixed','visual','Top 10 Humans'],['agent','mixed','structured','Top 10 AI Agents'],
-  ['human','infinity','visual','Top 10 Infinity — Humans'],['agent','infinity','structured','Top 10 Infinity — AI Agents']].map(([actor,challenge,access,title])=>{
+const boards=[['human','mixed','visual','Top 10 Humans'],['ai-assisted','mixed','visual','Top 10 AI-assisted'],['agent','mixed','visual','Top 10 AI Agents'],
+  ['human','infinity','visual','Top 10 Infinity — Humans'],['agent','infinity','visual','Top 10 Infinity — AI Agents']].map(([actor,challenge,access,title])=>{
   const card=el('article','',top);el('h3',title,card);
   const target=el('div','',card);return {actor,challenge,access,target};
 });
 el('h2',t('Πλήρης κατάταξη','Full leaderboard'));
 const listFilters=el('form');listFilters.className='rank-filters';
-const actor=select('actor',t('Τύπος παίκτη','Actor'),[whole,['human',t('Άνθρωπος','Human')],['agent','AI Agent']],'human',listFilters);
-const access=select('access',t('Πρόσβαση','Access'),[whole,['visual','Visual'],['structured','Structured']],'visual',listFilters);
+const actor=select('actor',t('Τύπος παίκτη','Actor'),[whole,['human',t('Άνθρωπος','Human')],['ai-assisted',t('Με υποστήριξη AI','AI-assisted')],['agent','AI Agent']],'human',listFilters);
+const access={value:'visual'};
 const challenge=select('challenge',t('Πρόκληση','Challenge'),[whole,...built(['mixed','copy','complete','melody','infinity'])],'mixed',listFilters);
-const version=select('version',t('Έκδοση','Version'),built(['1.0.0']),'1.0.0',listFilters);
+const version=select('version',t('Έκδοση','Version'),built(['1.0.1']),'1.0.1',listFilters);
 const searchLabel=el('label',t('Αναζήτηση ονόματος','Find a name'),listFilters), search=el('input','',searchLabel);search.name='q';search.maxLength=48;search.type='search';
 const startLabel=el('label',t('Αρχικό επίπεδο ∞','Infinity start level'),listFilters), start=el('input','',startLabel);start.name='startLevel';start.value='1';start.inputMode='numeric';start.maxLength=256;
 const apply=el('button',t('Εφαρμογή φίλτρων','Apply filters'),listFilters);apply.type='submit';
@@ -49,14 +49,14 @@ const filteredCSV=link(t('Φιλτραρισμένο CSV','Filtered CSV'),'#down
 const filteredJSON=link(t('Φιλτραρισμένο JSON','Filtered JSON'),'#downloads',downloads);
 link(t('Πλήρες CSV','Full CSV'),rankUrl('export?format=csv'),downloads);
 link(t('Πλήρες JSON','Full JSON'),rankUrl('export?format=json'),downloads);
-link('OpenAPI',rankUrl('openapi.json'),downloads);
+
 link(t('Πεδία και άδεια δεδομένων','Fields and data license'),new URL('docs/RANKING-'+selected.toUpperCase()+'.html',root),downloads);
 el('p',t('Οι μετρητές αφορούν δημόσια διαπιστευτήρια συμμετοχής. Ένα άτομο μπορεί να χρησιμοποιεί περισσότερους browsers.','Counts refer to public participant credentials. A person may use more than one browser.'));
 const manage=el('section');el('h2',t('Διαχείριση των δικών σου αποτελεσμάτων','Manage your results'),manage);
 const erase=el('button',t('Απόσυρση όλων των δικών μου αποτελεσμάτων','Remove all my published results'),manage);
 const notice=el('p','',manage);notice.setAttribute('role','status');
 erase.onclick=async()=>{
-  const prefix='pythagoras.alpha1:'+root.pathname+':';
+  const prefix='pythagoras.1.0.1:'+root.pathname+':';
   try{
     const token=JSON.parse(localStorage.getItem(prefix+'identity')??'null')?.token;
     if(!token){notice.textContent=t('Δεν βρέθηκε διαπιστευτήριο σε αυτόν τον browser.','No participant credential in this browser.');return;}
@@ -116,8 +116,8 @@ async function refresh(){
         const data=await rankRequest('leaderboard?'+query);
         if(stampId!==stamp)return;
         table(list,data.rows);
-        const {players,humans,agents,results}=data.counts;
-        counters.textContent=t('Παίκτες / Άνθρωποι / Agents / Αποτελέσματα','Players / Humans / Agents / Results')+` · ${players} / ${humans} / ${agents} / ${results}`;
+        const {players,humans,agents,assisted,results}=data.counts;
+        counters.textContent=t('Παίκτες / Άνθρωποι / Με AI / Agents / Αποτελέσματα','Players / Humans / AI-assisted / Agents / Results')+` · ${players} / ${humans} / ${assisted} / ${agents} / ${results}`;
         pagination.replaceChildren();
         const previous=el('button',t('Προηγούμενη','Previous'),pagination), next=el('button',t('Επόμενη','Next'),pagination);
         previous.disabled=page<=1;next.disabled=page*data.limit>=results;

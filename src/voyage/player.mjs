@@ -49,7 +49,7 @@ const options=(node,values,selected,t)=>{
   node.replaceChildren(...values.map(value=>new Option(t(value),value,false,value===selected)));
 };
 export function mountVoyage({audio,by,word,scope,getSeeds,restart,getSource,setMode}) {
-  const local='pythagoras.v1:'+scope+':';
+  const local='pythagoras.1.0.1.voyage:'+scope+':';
   const saveKey=local+'checkpoint', galleryKey=local+'gallery', scoresKey=local+'scores';
   const t=k=>labels[k]?.[document.documentElement.lang==='en'?1:0]??k;
   const modeBox=by('py-mode'), diff=by('py-difficulty'), level=by('py-level');
@@ -68,7 +68,7 @@ export function mountVoyage({audio,by,word,scope,getSeeds,restart,getSource,setM
   const mode=()=>modeBox.value||'odyssey';
   const difficulty=()=>diff.value||'normal';
   const activeChannel=()=>frame?.before.channel??audio.channel;
-  const playfield=mountPlayfield({by,scope,settings:()=>({mode:mode(),difficulty:difficulty(),level:level.value.trim(),channel:activeChannel(),seed:getSeeds()[1]}),
+  const playfield=mountPlayfield({by,scope,remember:()=>save.checked,reading:()=>document.body.classList.contains('reading-info'),cue:n=>audition([n]),settings:()=>({mode:mode(),difficulty:difficulty(),level:level.value.trim(),channel:activeChannel(),seed:getSeeds()[1]}),
     reward:received=>{
       if(!received?.shape)return;
       layers=[...layers.slice(-11),{...received,id:'tile-'+Date.now()+'-'+layers.length}];
@@ -197,7 +197,7 @@ export function mountVoyage({audio,by,word,scope,getSeeds,restart,getSource,setM
     }
   }
   function tap() {
-    if(!round||phase!=='playing'||round.public.mode!=='rhythm'||!audio.playing)return;
+    if(document.body.classList.contains('reading-info')||!round||phase!=='playing'||round.public.mode!=='rhythm'||!audio.playing)return;
     const elapsed=difficulty()==='relax'?round.public.beats[answer.length]:time()-round.origin-calibration/1000;
     if(elapsed<round.public.beats[0]-.65)return;
     answer.push(elapsed);
@@ -243,7 +243,7 @@ export function mountVoyage({audio,by,word,scope,getSeeds,restart,getSource,setM
     const tag=f.generation+':'+f.phrase.index;
     if(!save.checked||lastSaved===tag)return;
     lastSaved=tag;
-    if(!store(saveKey,{seeds:getSeeds(),before:f.before,source:getSource(),difficulty:difficulty(),level:level.value}))userWords('saveFailed');
+    if(!store(saveKey,{seeds:getSeeds(),before:f.before,source:getSource(),difficulty:difficulty(),level:level.value,mode:mode()}))userWords('saveFailed');
     syncSave();
   }
   function draw() {
@@ -271,6 +271,7 @@ export function mountVoyage({audio,by,word,scope,getSeeds,restart,getSource,setM
     }
     if(scene==='player'&&phase==='armed')init();
     if(scene==='player'&&round?.public.mode==='rhythm'&&difficulty()!=='relax'&&phase==='playing') {
+      if(document.body.classList.contains('reading-info')){round=null;phase='';renderRound();userWords('missed');return;}
       const p=round.public, at=now-round.origin;
       if(round.generation!==audio.generation||!audio.playing){round=null;phase='';renderRound();userWords('missed');return;}
       const pulse=by('py-tap');
@@ -291,14 +292,15 @@ export function mountVoyage({audio,by,word,scope,getSeeds,restart,getSource,setM
     }
   }
   function syncSave(){const exists=Boolean(load(saveKey,null));by('continue-odyssey').disabled=!exists;by('erase-odyssey').disabled=!exists;}
-  by('new-odyssey').onclick=()=>{resetRound();restart();};
+  by('new-odyssey').onclick=()=>{playfield.erase();resetRound();restart();};
   by('continue-odyssey').onclick=()=>{
     const row=load(saveKey,null);
     if(!row)return;
-    resetRound();diff.value=row.difficulty??'normal';level.value=row.level??'1';restart(row);
+    resetRound();modeBox.value=row.mode??'odyssey';diff.value=row.difficulty??'normal';level.value=row.level??'1';
+    refresh();playfield.restore();restart(row);
   };
-  by('erase-odyssey').onclick=()=>{try{localStorage.removeItem(saveKey);save.checked=false;syncSave();}catch{userWords('saveFailed');}};
-  save.onchange=()=>{if(save.checked&&frame){lastSaved='';checkpoint(frame);}};
+  by('erase-odyssey').onclick=()=>{try{localStorage.removeItem(saveKey);playfield.erase();save.checked=false;syncSave();}catch{userWords('saveFailed');}};
+  save.onchange=()=>{if(save.checked&&frame){lastSaved='';checkpoint(frame);playfield.checkpoint();}};
   const resetRound=()=>{playfield.configure();round=null;phase='';frame=null;layer=null;model=null;lastSaved='';renderRound();};
   function refresh() {
     notice.textContent='';controls.replaceChildren();inputs.replaceChildren();refreshLevel();

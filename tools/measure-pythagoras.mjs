@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import {writeFile} from 'node:fs/promises';
 import {performance} from 'node:perf_hooks';
-import {snapshots} from '../agent/archive.mjs';
+import {snapshots} from '../future/agent/archive.mjs';
 import {createState,generatePhrase} from '../src/phrase-score.mjs';
 import {channels,extract,modes,pitch,structure,signature} from '../src/voyage/model.mjs';
-import {createSession} from '../agent/session.mjs';
-import {solve} from '../agent/reference.mjs';
+import {createSession} from '../future/agent/session.mjs';
+import {solve} from '../future/agent/reference.mjs';
 
 const rows=await snapshots(), total=Number(process.argv[2]??1000000);
 const samples=192, records=[];

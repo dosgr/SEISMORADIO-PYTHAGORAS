@@ -28,14 +28,15 @@ function agentInfo(mixed $meta): ?array {
 }
 
 function configuration(array $input): array {
-    $actor=$input['actor']??'agent';
-    $access=$input['access']??($actor==='human'?'visual':'structured');
+    $actor=$input['actor']??'human';
+    $access=$input['access']??'visual';
+    if ($access!=='visual'||array_key_exists('agent',$input)) failure('agent_api_deferred',403);
     $channel=$input['channel']??'ambient';
     $kind=$input['challenge']??'mixed';
     $difficulty=$input['difficulty']??'normal';
     $locale=$input['locale']??'en';
     $level=$input['level']??'1';
-    if (!in_array($actor,['human','agent'],true)||!in_array($access,['visual','structured'],true)||($actor==='human'&&$access!=='visual')||
+    if (!in_array($actor,['human','ai-assisted','agent'],true)||
         !in_array($channel,CHANNELS,true)||!in_array($kind,CHALLENGES,true)||!is_string($difficulty)||!isset(DIFFICULTIES[$difficulty])||
         !in_array($locale,['el','en'],true)) failure('invalid_configuration');
     if (!levelValid($level)) failure('invalid_level');
@@ -44,7 +45,7 @@ function configuration(array $input): array {
     return ['actor'=>$actor,'access'=>$access,'channel'=>$channel,'challenge'=>$infinity?'infinity':$kind,
         'difficulty'=>$infinity?'infinity':$difficulty,'startLevel'=>$infinity?$level:'1',
         'name'=>$label!==''?$label:($actor==='agent'?'AI Agent':($locale==='el'?'Επισκέπτης':'Guest')),
-        'defaultName'=>$label==='','details'=>$actor==='agent'?agentInfo($input['agent']??null):null];
+        'defaultName'=>$label==='','details'=>null];
 }
 
 function publicProgress(array $s): array {
@@ -170,7 +171,6 @@ final class Store {
             $data=['id'=>$this->issueId($s),'puzzle'=>visiblePuzzle($puzzle,$s['access']),
                 'provenance'=>['season'=>SEASON,'source'=>'historical-miniSEED','digests'=>$digests,'scoreVersion'=>SCORE_VERSION],
                 'progress'=>$progress];
-            if ($s['access']==='structured') $data['score']=array_intersect_key($score,array_flip(['lead','tonic','meter','events']));
             return $data;
         });
     }

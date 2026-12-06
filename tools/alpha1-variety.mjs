@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import {writeFile} from 'node:fs/promises';
 import {performance} from 'node:perf_hooks';
-import {snapshots} from '../agent/archive.mjs';
+import {snapshots} from '../future/agent/archive.mjs';
 import {generatePhrase,createState} from '../src/phrase-score.mjs';
 import {extract,channels,pitch} from '../src/voyage/model.mjs';
 import {interactive,infinityProfile,routePuzzle,routeGrade,solveRoute,advance} from '../src/voyage/challenges.mjs';

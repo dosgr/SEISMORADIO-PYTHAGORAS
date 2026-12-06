@@ -1,3 +1,4 @@
+import {mountInformation} from './inline-information.mjs';
 // SPDX-License-Identifier: AGPL-3.0-only
 import {EarthAudio} from './audio.js?v=2.0.2';
 import {Globe} from './globe.js';
@@ -7,7 +8,7 @@ import {mountSupport} from './support.js';
 import {deployment} from './deployment.mjs';
 
 const root=new URL('../',import.meta.url);
-const preferencesKey=`pythagoras.alpha1:${root.pathname}:preferences`;
+const preferencesKey=`pythagoras.1.0.1:${root.pathname}:preferences`;
 const randomSeeds=()=>[...crypto.getRandomValues(new Uint32Array(2))];
 let sessionSeeds=randomSeeds(), voyageUI, mode='radio', modeRequest=0;
 const words=await fetch(new URL('words.json?v=2.0.2',import.meta.url)).then(response=>response.json());
@@ -68,7 +69,7 @@ worker.onmessage=({data})=>{
   else if(data.name==='problem') {acquisition='dataError';renderPlayer();}
 };
 worker.onerror=()=>{acquisition='dataError';renderPlayer();};
-worker.postMessage({name:'begin',mode:prefs.source,archiveOnly:DEV});
+worker.postMessage({name:'begin',mode:prefs.source,archiveOnly:DEV,relayEnabled:deployment.relayEnabled===true});
 
 function line(canvas, values) {
   const ctx=canvas.getContext('2d'), w=canvas.width,h=canvas.height;
@@ -371,6 +372,7 @@ function translate(nextLanguage,push=false) {
   by('guide-link').href=new URL(`docs/GUIDE-${lang.toUpperCase()}.html`,root);
   by('dedication-link').href=new URL(lang==='en'?'en/dedication/':'dedication/',root);
   by('card-agents').href=new URL(`docs/AGENTS-${lang.toUpperCase()}.html`,root);
+  by('future-link').href=new URL(`docs/FUTURE-${lang.toUpperCase()}.html`,root);
   by('agent-link').href=new URL(`docs/AGENTS-${lang.toUpperCase()}.html`,root);
   for(const id of ['top-guide','a1-guide','foot-guide','card-guide'])by(id).href=new URL(`docs/GUIDE-${lang.toUpperCase()}.html`,root);
   for(const id of ['a1-agent','foot-agent'])by(id).href=new URL(`docs/AGENTS-${lang.toUpperCase()}.html`,root);
@@ -434,6 +436,7 @@ if(deployment.repositoryPublished){
   repo.target='_blank';repo.rel='noopener noreferrer';repo.hidden=false;
 }
 translate(lang);
+mountInformation(root);
 
 let voyageLoading;
 async function setVoyageMode(next) {
@@ -445,7 +448,8 @@ async function setVoyageMode(next) {
           restart:restartVoyage,getSource:()=>prefs.source,setMode:setVoyageMode}));
       voyageUI=await voyageLoading;
     }
-  } catch {
+  } catch (error) {
+    console.warn('Pythagoras: cannot initialize the voyage',error);
     voyageLoading=null;by('share-status').textContent=word('seaUnavailable');return;
   }
   if(request!==modeRequest)return;

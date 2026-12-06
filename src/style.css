@@ -201,3 +201,9 @@ footer p{margin:5px 0}
   .stage:not(.graphics-off){height:clamp(200px,55vh,280px)}
   .dashboard.expanded{padding:8px}
 }
+
+@media(max-width:480px){
+  .footer-inner{grid-template-columns:minmax(0,1fr)}
+  .footer-inner .brand{max-width:100%;white-space:normal;letter-spacing:.035em}
+  .footer-inner .brand b{min-width:0;overflow-wrap:anywhere}
+}

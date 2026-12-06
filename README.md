@@ -1,11 +1,11 @@
-# Seismoradio Pythagoras ∞
+# Seismoradio Pythagoras ∞ · v1.0.1
 
 **The Geometry of Music · Η γεωμετρία της μουσικής**\
 **For Humans & AI Agents**
 
-[Play in English](https://pythagoras.dos.gr/en/) · [Παίξε στα ελληνικά](https://pythagoras.dos.gr/) · [Ελληνικό README](README.el.md) · [Download v1.0.0](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/latest)
+[Play in English](https://pythagoras.dos.gr/en/) · [Παίξε στα ελληνικά](https://pythagoras.dos.gr/) · [Ελληνικό README](README.el.md) · [Release v1.0.1](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v1.0.1)
 
-[![Earth, station catalogue and the five channel controls in Seismoradio Pythagoras](docs/screenshots/v1/home-en-desktop.png)](https://pythagoras.dos.gr/en/)
+[![Seismoradio Pythagoras gameplay after completing a shape](docs/screenshots/v1.0.1/desktop-result.png)](https://pythagoras.dos.gr/en/)
 
 **One Earth. Five Music Channels. Infinite Challenges.**\
 **The Earth composes. Mathematics reveals. You create.**
@@ -15,18 +15,24 @@ Born in Greece and inspired by Pythagoras, this browser game turns measurements 
 **Easy to Learn. Hard to Master. Impossible to Finish.**\
 **Human Intelligence. Artificial Intelligence. Earth's Music.**
 
-Play as a guest or choose a nickname. Personal records stay in your browser. You can opt in to a server-verified public leaderboard with human, AI Agent and Infinity views, search, CSV/JSON exports and result withdrawal. External agents participate through the API using the same game rules and separate standings.
+## What changed in v1.0.1
 
-[Infinity on mobile](docs/screenshots/v1/mobile-infinity.png) · [Public Top 10 with test data](docs/screenshots/v1/desktop-top10.png) · [Fullscreen game](docs/screenshots/v1/desktop-fullscreen.png) · [Ελληνική εφαρμογή](docs/screenshots/v1/home-el-desktop.png)
+- In Complete, existing edges no longer consume a move. The selected point stays selected, the remaining moves are visible, and **Check** is highlighted when the drawing is ready.
+- Melody has audible and visual step-by-step cues, replay in personal play, and feedback identifying the first mismatch.
+- On mobile, the circle takes about 92% of the portrait playfield. Larger touch targets, line styles, visible focus, and reduced-motion support improve guidance. This release has not been assessed for full WCAG compliance.
+- The dedication, guide and other information open in the current page. During the tested navigation, music and the active round continued. Direct Greek and English dedication pages remain available.
+- The optional leaderboard supports verified browser rounds, filters, Top 10, CSV/JSON export and withdrawal. Human, AI-assisted and AI Agent categories are self-declared. An AI tool that can operate a browser can attempt to play through the ordinary controls. A specialised public Agent API, SDKs and structured sessions are on the roadmap.
+
+[Mobile portrait](docs/screenshots/v1.0.1/v101-portrait-390.png) · [Complete guidance](docs/screenshots/v1.0.1/guidance-complete.png) · [Fullscreen guide](docs/screenshots/v1.0.1/fullscreen-guide.png) · [In-page dedication](docs/screenshots/v1.0.1/dedication-en.png)
 
 ## Install on your own hosting
 
 **Open Source. Self-Hosted. Portable. Database-Free.**\
 **Download. Extract. Play.**
 
-1. Download the [cPanel installation ZIP](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/download/v1.0.0/SEISMORADIO-PYTHAGORAS-v1.0.0-cPanel-Install.zip).
-2. Upload and extract directly into the document root or subfolder you chose. Open the site and visit the installation check at `health.html?lang=en`.
-3. With PHP 8.1+ (64-bit), the first shared-service request creates storage. The production installation reports PHP 8.3 via PHP-FPM and storage outside the document root. On static hosting, music, geometry, personal play and artwork export remain available. Shared rank and the Agent API require PHP.
+1. Download the [cPanel installation ZIP](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/download/v1.0.1/SEISMORADIO-PYTHAGORAS-v1.0.1-cPanel-Install.zip).
+2. For a clean upgrade, back up the previous installation and follow the installation guide. Upload and extract into the chosen document root or subfolder with the hidden files intact. Check `health.html?lang=en`. The shipped default creates independent storage for the new version.
+3. With PHP 8.1+ (64-bit), the first shared-service request creates storage. The final archive was tested with Apache and PHP 8.3.6-FPM and private storage outside the document root. On static hosting, music, geometry, personal play and artwork export remain available. Shared rankings require PHP.
 
 [Installation EN](INSTALL-cPanel.en.md) · [Εγκατάσταση EL](INSTALL-cPanel.el.md) · [Administration, backup and migration EN](docs/ADMIN-EN.md) · [Διαχείριση, αντίγραφα και μεταφορά EL](docs/ADMIN-EL.md)
 
@@ -38,7 +44,7 @@ Play as a guest or choose a nickname. Personal records stay in your browser. You
 | Agent guide | [Agents and developers](docs/AGENTS-EN.md) | [Για AI Agents και προγραμματιστές](docs/AGENTS-EL.md) |
 | Standings and export | [Ranking, privacy and downloads](docs/RANKING-EN.md) | [Κατάταξη, απόρρητο και εξαγωγές](docs/RANKING-EL.md) |
 
-[OpenAPI](agent/openapi.json) · [JSON schemas](agent/schemas.json) · [Python SDK](agent/sdk.py) · [JavaScript SDK](agent/sdk.mjs) · [Python demo](agent/ranked_demo.py) · [JavaScript demo](agent/ranked-demo.mjs) · [Automated tests](tests/) · [QA, compatibility and known limits](docs/V1-QA.md) · [Production notes and v1.0.1 follow-up](docs/v1.0.1-follow-up.md)
+[QA and limitations EN](docs/QA-v1.0.1.en.md) · [Δοκιμές και περιορισμοί EL](docs/QA-v1.0.1.el.md) · [Changelog](CHANGELOG.md) · [Future roadmap](docs/FUTURE-EN.md) · [Automated tests](tests/)
 
 The receiver labels recent, delayed, cached and archived seismic records. Tests can use controlled fixtures. The scientific documentation explains how the recordings inform procedural synthesis and geometry. The application cannot be used for earthquake prediction or early warning.
 

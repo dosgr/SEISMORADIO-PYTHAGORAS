@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import {difficulties,entropy,levelOf,pitch} from './model.mjs';
-export const version='1.0.0';
+export const version='1.0.1';
 export const kinds=['copy','complete','melody','infinity'];
 export const advance=['copy','complete','melody'];
 export const pitchNames=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];

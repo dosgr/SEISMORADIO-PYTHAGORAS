@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import {geometryAnswer,linkKey,solveRoute} from '../src/voyage/challenges.mjs';
+import {geometryAnswer,linkKey,solveRoute} from '../../src/voyage/challenges.mjs';
 export function makeClient(base,token='') {
   const root=new URL(base.endsWith('/')?base:base+'/');
   return async function request(path,{method='GET',body}={}){

@@ -7,9 +7,9 @@ if (!defined("PYTHAGORAS_ENTRY")) { http_response_code(404); exit; }
 const CHANNELS=['ambient','symphony','space','traditional','bouzouki'];
 const CHALLENGES=['mixed','copy','complete','melody','infinity'];
 const DIFFICULTIES=['relax'=>0,'easy'=>1,'normal'=>2,'hard'=>3,'expert'=>4,'master'=>5,'adaptive'=>2,'infinity'=>5];
-const VERSION='1.0.0';
+const VERSION='1.0.1';
 const SCORE_VERSION='section-score-2.0.2';
-const SEASON='archive-2026-12-06-v1';
+const SEASON='archive-2026-12-07-v101';
 const SCHEMA='pythagoras-leaderboard-v1';
 
 function decimalCompare(string $a,string $b): int {

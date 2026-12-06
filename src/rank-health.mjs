@@ -2,8 +2,8 @@
 import {rankRequest} from './voyage/rank-client.mjs';
 
 const strings={
-  noPHP:['Η κατάταξη και το απομακρυσμένο Agent API απαιτούν PHP. Η μουσική και το προσωπικό παιχνίδι λειτουργούν σε στατική φιλοξενία.',
-    'Public rankings and the remote Agent API require PHP. Music and personal play work on static hosting.'],
+  noPHP:['Η κοινόχρηστη κατάταξη απαιτεί PHP. Η μουσική και το προσωπικό παιχνίδι λειτουργούν σε στατική φιλοξενία.',
+    'Public rankings require PHP. Music and personal play work on static hosting.'],
   php_incompatible:['Ο διακομιστής χρειάζεται PHP 8.1+ 64-bit με JSON, PCRE, Filter, Hash, random_bytes, flock και fsync. Προτίμησε έκδοση PHP που υποστηρίζεται ακόμη.',
     'The server needs 64-bit PHP 8.1+ with JSON, PCRE, Filter, Hash, random_bytes, flock and fsync. Prefer a supported PHP release.'],
   storage_unwritable:['Η PHP δεν μπορεί να γράψει στον ιδιωτικό φάκελο. Δημιούργησε φάκελο στον λογαριασμό hosting εκτός public_html με δικαιώματα 0700 και δήλωσέ τον στο rank/config.php.',

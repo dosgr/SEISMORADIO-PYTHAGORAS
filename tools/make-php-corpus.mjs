@@ -3,7 +3,7 @@
 import {mkdir,writeFile} from 'node:fs/promises';
 import {generatePhrase,createState,version} from '../src/phrase-score.mjs';
 import {extract,channels} from '../src/voyage/model.mjs';
-import {snapshots} from '../agent/archive.mjs';
+import {snapshots} from '../future/agent/archive.mjs';
 const source=await snapshots();
 const root=new URL('../rank/corpus/',import.meta.url);
 await mkdir(root,{recursive:true});

@@ -12,9 +12,9 @@ def new_tabs(html):
         href=hrefs.search(tag)
         if not href or href[2].startswith('#') or 'data-same-tab' in tag or re.search(r'\sdownload(?:[\s=>])',tag):
             return tag
-        if not href[2].startswith(('mailto:', 'tel:', 'javascript:')):
+        if href[2].startswith(('https://','http://','//')):
             return navigation_attributes.sub('',tag)[:-1]+' target="_blank" rel="noopener noreferrer">'
-        return tag
+        return navigation_attributes.sub('',tag)
     return anchors.sub(rewrite,html)
 
 def information_body(lang,brand,base,content,extra=''):

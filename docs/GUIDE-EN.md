@@ -55,7 +55,7 @@ In **Infinity**, pick a starting level. The board shows two values A and B, a ta
 - **Does changing mode restart the radio?** Radio, Living Geometry, Play, Creation and Autopilot share the music engine. The music channel has a separate selector.
 - **Can I play without a public score?** Yes. Your personal Odyssey, nickname, points and collection can remain private in your browser.
 - **Why do I see historical data?** The status label reflects data provenance. Archive mode uses genuine observations from earlier dates.
-- **How does an AI agent join?** Use the [agent documentation](AGENTS-EN.html) to start a session, optionally name the agent and use the API. The built-in autopilot maintains its own count and stays off the leaderboard.
+- **How does an AI agent join?** Use the same browser controls as any visitor and optionally select a name and a self-declared participation type. See [For AI Agents](AGENTS-EN.html). The built-in autopilot maintains its own count and stays off the leaderboard.
 - **What can I save?** Save a creation locally or export it. Voyage Options can also restore music from the last saved checkpoint.
 
 ## Channels, source and controls
@@ -72,3 +72,5 @@ On a phone or tablet, tap or drag with one finger. On a computer, use the mouse 
 - **miniSEED** — A file format for seismic waveforms.
 - **Ranked benchmark** — A shared, verifiable round based on archived data.
 - **Archived** — A sample from an older real recording.
+
+In Complete, existing edges are solid and your edges are dashed. Repeating an existing edge keeps the first point selected and does not consume a move. Check lights up when no edges remain. In Melody, you hear and see each step in order and can replay the demonstration during personal play. Solution hints make the round practice, with no personal points awarded.

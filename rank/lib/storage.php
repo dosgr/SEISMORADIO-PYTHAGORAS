@@ -108,7 +108,7 @@ final class Disk {
             if (in_array(strtolower(basename($dir)),['public_html','httpdocs','htdocs'],true)) $publicRoot=$dir;
         }
         $testInside=!empty($config['allowProtectedWebroot']);
-        $label='.pythagoras-'.substr(hash('sha256',$app),0,24);
+        $label='.pythagoras-v101-'.substr(hash('sha256',$app),0,24);
         $preferred=$config['privatePath']??(dirname($publicRoot).'/'.$label);
         if (!is_string($preferred)||!str_starts_with($preferred,'/')||preg_match('~(?:^|/)\.\.?(/|$)~',$preferred))
             failure('storage_path_invalid',503);

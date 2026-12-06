@@ -17,7 +17,7 @@ function numberQuery(array $query,string $key,int $default,int $max): int {
 }
 
 function parseFilters(array $query): array {
-    $allowed=['actor'=>['human','agent'],'access'=>['visual','structured'],'channel'=>CHANNELS,'challenge'=>CHALLENGES,
+    $allowed=['actor'=>['human','ai-assisted','agent'],'access'=>['visual'],'channel'=>CHANNELS,'challenge'=>CHALLENGES,
         'difficulty'=>array_keys(DIFFICULTIES),'version'=>[VERSION],'season'=>[SEASON]];
     $filter=[];
     foreach ($allowed as $key=>$values) {
@@ -86,17 +86,18 @@ final class Ranking {
         catch (ApiFailure) {$cached=null;}
         if ($cached && $cached['key']===$key) return $cached;
         // Hold only sortable projections. Full result records are materialized for the requested page.
-        $index=[];$counts=['results'=>0,'players'=>0,'humans'=>0,'agents'=>0];
+        $index=[];$counts=['results'=>0,'players'=>0,'humans'=>0,'agents'=>0,'assisted'=>0];
         foreach ($this->store->owners() as $id=>$a) {
-            $human=false;$agent=false;
+            $human=false;$agent=false;$assisted=false;
             foreach ($a['rows'] as $cohort=>$row) {
                 if (!$this->matches($row,$filter,$search,$after,$before)) continue;
                 $index[]=[$id.$cohort,$row['score'],$row['maxLevel'],$row['maxSegmentsSolved'],$row['solved'],$row['achievedAt'],$row['id']];
-                if ($row['actor']==='human') $human=true; else $agent=true;
+                if ($row['actor']==='human') $human=true; elseif ($row['actor']==='agent') $agent=true; else $assisted=true;
             }
-            if ($human||$agent) $counts['players']++;
+            if ($human||$agent||$assisted) $counts['players']++;
             if ($human) $counts['humans']++;
             if ($agent) $counts['agents']++;
+            if ($assisted) $counts['assisted']++;
         }
         usort($index,static fn($a,$b)=>rankCompare($a,$b,$sort));
         $counts['results']=count($index);

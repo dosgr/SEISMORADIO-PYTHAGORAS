@@ -1,15 +1,32 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="./src/style.css"><link rel="stylesheet" href="./src/information.css"><title>Upload &amp; Extract installation · v1.0.0</title></head><body class="information">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="./src/style.css"><link rel="stylesheet" href="./src/information.css"><title>Upload &amp; Extract installation · v1.0.1</title></head><body class="information">
 <a class="skip" href="#content">Skip to content</a><header class="top"><div class="top-inner">
-<a class="brand" href="./en/" target="_blank" rel="noopener noreferrer"><img src="./assets/apple-touch-icon.png" width="36" height="36" alt=""><b>Seismoradio Pythagoras ∞</b></a>
-</div></header><main id="content" class="information-main"><section id="upload--extract-installation--v100" class="level1">
-<h1>Upload &amp; Extract installation · v1.0.0</h1>
-<p><a href="INSTALL-cPanel.el.html" target="_blank" rel="noopener noreferrer">Ελληνικά</a> · <a
-href="health.html?lang=en" target="_blank" rel="noopener noreferrer">Installation check</a></p>
+<a class="brand" href="./en/"><img src="./assets/apple-touch-icon.png" width="36" height="36" alt=""><b>Seismoradio Pythagoras ∞</b></a>
+</div></header><main id="content" class="information-main"><section id="upload--extract-installation--v101" class="level1">
+<h1>Upload &amp; Extract installation · v1.0.1</h1>
+<section id="clean-installation-and-rollback" class="level2">
+<h2>Clean installation and rollback</h2>
+<p>In cPanel File Manager, display hidden files. Back up the entire
+previous installation outside the public document root. Extract this ZIP
+into a clean document root with index.html, .htaccess and rank/ at the
+top level. Do not copy previous sessions, ranking data or rank
+configuration. Open /health.html and verify v1.0.1, protected storage
+and an initially empty leaderboard. To roll back, move the new files
+outside the document root and restore the old directory to its original
+location. If a custom proxy is present, check that Apache/PHP-FPM
+receives Authorization for normal rankings. Relative paths work in
+subfolders without a build. On a different domain, adjust
+deployment.baseUrl in src/deployment.mjs for runtime sharing. Static
+canonical and OG metadata point to the official address unless
+regenerated through tools/build_pages.py. The optional seismic relay is
+off by default.</p>
+<p><a href="INSTALL-cPanel.el.html">Ελληνικά</a> · <a
+href="health.html?lang=en">Installation check</a></p>
+</section>
 <section id="cpanel--whm-and-shared-hosting" class="level2">
 <h2>cPanel / WHM and shared hosting</h2>
 <ol type="1">
 <li>Download
-<code>SEISMORADIO-PYTHAGORAS-v1.0.0-cPanel-Install.zip</code>.</li>
+<code>SEISMORADIO-PYTHAGORAS-v1.0.1-cPanel-Install.zip</code>.</li>
 <li>Open the document root of <code>pythagoras.dos.gr</code> in File
 Manager. Upload and extract the ZIP there. Put <code>index.html</code>,
 <code>en/</code> and <code>rank/</code> directly in that folder. Show
@@ -33,7 +50,7 @@ compatible version in the hosting panel. A writable private directory on
 a local filesystem with working flock and atomic rename is required.
 Large exports also use PHP's writable temporary directory. Static
 hosting still plays the music, personal game and local records. The
-public leaderboard and remote Agent API use PHP.</p>
+shared leaderboard uses PHP.</p>
 <p>The runtime works on a domain, subdomain or subdirectory and uses
 relative app and API URLs. The release ZIP contains official
 canonical/hreflang/Open Graph values for

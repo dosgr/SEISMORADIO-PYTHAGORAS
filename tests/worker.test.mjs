@@ -47,7 +47,7 @@ test('an outage retains actual last data and a new valid relay window recovers a
   };
   try {
     await import('../src/data-worker.js');
-    onmessage({data:{name:'begin',mode:'greece'}});
+    onmessage({data:{name:'begin',relayEnabled:true,mode:'greece'}});
     await eventually(()=>last()?.records.some(row=>row.id===id&&!row.historic)&&[...timers.values()].some(t=>t.ms===30000));
     assert.equal(last().records.find(row=>row.id===id).availability,'delayed');
     const old=last().records.find(row=>row.id===id).sha256;
