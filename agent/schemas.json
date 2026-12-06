@@ -1,0 +1,750 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas.json",
+  "$defs": {
+    "Identity": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$"
+    },
+    "SessionRequest": {
+      "type": "object",
+      "properties": {
+        "actor": {
+          "enum": [
+            "human",
+            "agent"
+          ]
+        },
+        "access": {
+          "enum": [
+            "visual",
+            "structured"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "channel": {
+          "enum": [
+            "ambient",
+            "symphony",
+            "space",
+            "traditional",
+            "bouzouki"
+          ]
+        },
+        "challenge": {
+          "enum": [
+            "copy",
+            "complete",
+            "melody",
+            "mixed",
+            "infinity"
+          ]
+        },
+        "difficulty": {
+          "enum": [
+            "relax",
+            "easy",
+            "normal",
+            "hard",
+            "expert",
+            "master",
+            "adaptive",
+            "infinity"
+          ]
+        },
+        "locale": {
+          "enum": [
+            "el",
+            "en"
+          ]
+        },
+        "level": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,255}$"
+        },
+        "identity": {
+          "$ref": "#/$defs/Identity"
+        },
+        "agent": {
+          "type": "object",
+          "properties": {
+            "model": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "modelVersion": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "agentVersion": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "agentType": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "project": {
+              "type": "string",
+              "format": "uri"
+            },
+            "selfDeclared": {
+              "type": "boolean"
+            }
+          },
+          "required": []
+        }
+      },
+      "required": []
+    },
+    "Progress": {
+      "type": "object",
+      "properties": {
+        "actor": {
+          "enum": [
+            "human",
+            "agent"
+          ]
+        },
+        "access": {
+          "enum": [
+            "visual",
+            "structured"
+          ]
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "solved": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "channel": {
+          "enum": [
+            "ambient",
+            "symphony",
+            "space",
+            "traditional",
+            "bouzouki"
+          ]
+        },
+        "challenge": {
+          "enum": [
+            "copy",
+            "complete",
+            "melody",
+            "mixed",
+            "infinity"
+          ]
+        },
+        "difficulty": {
+          "enum": [
+            "relax",
+            "easy",
+            "normal",
+            "hard",
+            "expert",
+            "master",
+            "adaptive",
+            "infinity"
+          ]
+        },
+        "startLevel": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,255}$"
+        },
+        "level": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,255}$"
+        },
+        "maxLevel": {
+          "type": "string"
+        },
+        "segment": {
+          "type": "string"
+        },
+        "maxSegmentsSolved": {
+          "type": "string"
+        },
+        "finished": {
+          "type": "boolean"
+        },
+        "version": {
+          "type": "string"
+        },
+        "season": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "actor",
+        "attempts",
+        "solved",
+        "score",
+        "finished"
+      ]
+    },
+    "Answer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "answer": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "maxItems": 32
+        }
+      },
+      "required": [
+        "id",
+        "answer"
+      ]
+    },
+    "Grade": {
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean"
+        },
+        "progress": {
+          "$ref": "#/$defs/Progress"
+        }
+      },
+      "required": [
+        "ok",
+        "progress"
+      ]
+    },
+    "Publish": {
+      "type": "object",
+      "properties": {
+        "consent": {
+          "const": true
+        }
+      },
+      "required": [
+        "consent"
+      ]
+    },
+    "Token": {
+      "type": "object",
+      "properties": {
+        "token": {
+          "$ref": "#/$defs/Identity"
+        },
+        "identity": {
+          "$ref": "#/$defs/Identity"
+        },
+        "progress": {
+          "$ref": "#/$defs/Progress"
+        }
+      },
+      "required": [
+        "token",
+        "identity",
+        "progress"
+      ]
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ]
+    },
+    "Removed": {
+      "type": "object",
+      "properties": {
+        "removed": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "removed"
+      ]
+    },
+    "Puzzle": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "copy",
+                "melody"
+              ]
+            },
+            "tier": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "points": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 11
+              }
+            },
+            "demonstration": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 11
+              }
+            },
+            "times": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "complete"
+            },
+            "visible": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 11
+                }
+              }
+            },
+            "required": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "vertices": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 11
+              }
+            },
+            "points": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 11
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "visible"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "infinity"
+            },
+            "level": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,255}$"
+            },
+            "segment": {
+              "type": "string"
+            },
+            "segments": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,255}$"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 11
+                    },
+                    "k": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "op": {
+                      "enum": [
+                        0,
+                        1,
+                        2
+                      ]
+                    },
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "gate": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "k",
+                    "op",
+                    "id",
+                    "gate"
+                  ]
+                }
+              },
+              "maxItems": 22
+            },
+            "initial": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "target": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "registers": {
+              "enum": [
+                1,
+                2
+              ]
+            },
+            "modulus": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "kind",
+            "level",
+            "segment",
+            "segments",
+            "rows",
+            "initial",
+            "target",
+            "modulus"
+          ]
+        }
+      ]
+    },
+    "Challenge": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "puzzle": {
+          "$ref": "#/$defs/Puzzle"
+        },
+        "progress": {
+          "$ref": "#/$defs/Progress"
+        },
+        "finished": {
+          "type": "boolean"
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "season": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "digests": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "scoreVersion": {
+              "type": "string"
+            }
+          },
+          "required": []
+        },
+        "score": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "progress"
+      ]
+    },
+    "LeaderboardRow": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Progress"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "defaultName": {
+              "type": "boolean"
+            },
+            "accuracy": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "achievedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "verified": {
+              "const": "server-checked"
+            },
+            "identityStatus": {
+              "const": "self-declared"
+            },
+            "scoreVersion": {
+              "type": "string"
+            },
+            "agent": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "model": {
+                      "type": "string",
+                      "maxLength": 64
+                    },
+                    "modelVersion": {
+                      "type": "string",
+                      "maxLength": 64
+                    },
+                    "agentVersion": {
+                      "type": "string",
+                      "maxLength": 64
+                    },
+                    "agentType": {
+                      "type": "string",
+                      "maxLength": 64
+                    },
+                    "project": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "selfDeclared": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": []
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "schema": {
+              "type": "string"
+            },
+            "rank": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "accuracy",
+            "verified",
+            "identityStatus"
+          ]
+        }
+      ]
+    },
+    "Leaderboard": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "season": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "counts": {
+          "type": "object",
+          "properties": {
+            "players": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "humans": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "agents": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "results": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": []
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LeaderboardRow"
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "counts",
+        "rows"
+      ]
+    },
+    "Export": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "season": {
+          "type": "string"
+        },
+        "exportedAt": {
+          "type": "string"
+        },
+        "filters": {
+          "type": "object"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LeaderboardRow"
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "rows",
+        "count"
+      ]
+    },
+    "Publication": {
+      "type": "object",
+      "properties": {
+        "row": {
+          "$ref": "#/$defs/LeaderboardRow"
+        }
+      },
+      "required": [
+        "row"
+      ]
+    },
+    "Capabilities": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "season": {
+          "type": "string"
+        },
+        "actors": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "human",
+              "agent"
+            ]
+          }
+        },
+        "access": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "visual",
+              "structured"
+            ]
+          }
+        },
+        "limits": {
+          "type": "object"
+        }
+      },
+      "required": []
+    }
+  }
+}

@@ -1,0 +1,59 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Υποστήριξη / Optional support</title><link rel="stylesheet" href="docs.css"></head><body><h1 id="υποστήριξη--optional-support">Υποστήριξη / Optional support</h1>
+<p>Η ελληνική και η αγγλική σελίδα χρησιμοποιούν το ίδιο αρχείο
+<code>src/support-config.js</code>. Το αρχείο περιέχει τις δημόσιες
+ρυθμίσεις δωρεών της εγκατεστημένης Σεισμορουλέτας. Τα λογότυπα και QR
+βρίσκονται στον φάκελο <code>assets/support/</code>. Η εφαρμογή δεν
+δημιουργεί πληρωμές. Ο επισκέπτης ανοίγει τον επίσημο πάροχο, σαρώνει QR
+ή αντιγράφει τη δημόσια διεύθυνση Bitcoin.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Ρύθμιση</th>
+<th>Χρήση</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>support: true</code></td>
+<td>Εμφανίζει Donate και την αναπτυσσόμενη ενότητα όταν υπάρχει
+τουλάχιστον μία έγκυρη ενεργή επιλογή.</td>
+</tr>
+<tr class="even">
+<td><code>professional: true</code></td>
+<td>Εμφανίζει την κάρτα επαγγελματικών υπηρεσιών με σύνδεσμο προς
+dos.gr.</td>
+</tr>
+<tr class="odd">
+<td><code>bitcoin.enabled</code></td>
+<td>Ενεργοποιεί αντιγραφή της δημόσιας διεύθυνσης και προαιρετικό
+QR.</td>
+</tr>
+<tr class="even">
+<td><code>revolut.enabled</code>, <code>paypal.enabled</code>,
+<code>facebook.enabled</code></td>
+<td>Ενεργοποιούν τον αντίστοιχο σύνδεσμο HTTPS και προαιρετικό QR.</td>
+</tr>
+</tbody>
+</table>
+<p>Η κυκλοφορία έχει ενεργά Bitcoin, Revolut και Facebook Subscription.
+Το <strong>PayPal</strong> έχει τον πραγματικό δημόσιο προορισμό και το
+QR, αλλά η ρύθμιση <code>paypal.enabled</code> είναι <code>false</code>.
+Για ενεργοποίηση, άλλαξε μόνο αυτή την τιμή σε <code>true</code>,
+αποθήκευσε και ανανέωσε τη σελίδα. Για αλλαγή διεύθυνσης χρησιμοποίησε
+εγκεκριμένο δημόσιο HTTPS URL του παρόχου. Αν αλλάξεις διεύθυνση Bitcoin
+ή URL, αντικατάστησε και το QR με το αντίστοιχο. Χρησιμοποίησε μόνο
+δημόσια στοιχεία. Ποτέ κλειδιά πορτοφολιού, κωδικούς λογαριασμού,
+διαπιστευτήρια ή στοιχεία API.</p>
+<p>Both locales read the same public settings from
+<code>src/support-config.js</code>. Set <code>support</code> to
+<code>false</code> to hide donations, or disable a single method with
+its <code>enabled</code> flag. The production PayPal link and QR ship
+with <code>paypal.enabled: false</code>; switching it to
+<code>true</code> enables that method. If changing a public destination,
+update its matching QR. No payment is submitted by SEISMORADIO. Facebook
+performs the recurring billing on its own page.</p>
+<p>Τα εμπορικά σήματα και λογότυπα ανήκουν στους αντίστοιχους
+δικαιούχους. <a href="https://dos.gr/seismo/">Σεισμορουλέτα</a> · <a
+href="https://dos.gr/seismo/donate-config.js">Δημόσιες ρυθμίσεις
+δωρεών</a>.</p>
+</body></html>

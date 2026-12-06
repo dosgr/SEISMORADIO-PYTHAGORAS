@@ -1,0 +1,1182 @@
+{
+  "brand": [
+    "Σεισμοράδιο Πυθαγόρας ∞",
+    "Seismoradio Pythagoras ∞"
+  ],
+  "slogan": [
+    "Για ανθρώπους και AI Agents",
+    "For Humans & AI Agents"
+  ],
+  "title": [
+    "Σεισμοράδιο Πυθαγόρας ∞ — Η γεωμετρία της μουσικής",
+    "Seismoradio Pythagoras ∞ — The Geometry of Music"
+  ],
+  "description": [
+    "Άκου τη Γη σε πέντε μουσικά κανάλια. Παίξε με τους φθόγγους, τις συμμετρίες και τον ρυθμό της δικής σου μοναδικής, τυχαία παραγόμενης μουσικής παρτιτούρας.",
+    "Listen to the Earth across five music channels. Play with the notes, symmetries and rhythm of your own unique, randomly generated musical score."
+  ],
+  "imageAlt": [
+    "Σεισμοράδιο Πυθαγόρας ∞ — Η γεωμετρία της μουσικής",
+    "Seismoradio Pythagoras ∞ — The Geometry of Music"
+  ],
+  "skip": [
+    "Μετάβαση στην ακρόαση",
+    "Skip to listening"
+  ],
+  "language": [
+    "Γλώσσα",
+    "Language"
+  ],
+  "subtitle": [
+    "Η γεωμετρία της μουσικής",
+    "The Geometry of Music"
+  ],
+  "hero": [
+    "Άκου τη Γη σε πέντε μουσικά κανάλια. Παίξε με τους φθόγγους, τις συμμετρίες και τον ρυθμό της δικής σου μοναδικής, τυχαία παραγόμενης μουσικής παρτιτούρας.",
+    "Listen to the Earth across five music channels. Play with the notes, symmetries and rhythm of your own unique, randomly generated musical score."
+  ],
+  "how": [
+    "Πώς λειτουργεί",
+    "How it works"
+  ],
+  "verification": [
+    "Επαλήθευση",
+    "Verification"
+  ],
+  "orchestra": [
+    "Σεισμική ορχήστρα",
+    "Seismic orchestra"
+  ],
+  "greek": [
+    "Ελληνικοί",
+    "Greek"
+  ],
+  "international": [
+    "Διεθνείς",
+    "International"
+  ],
+  "stations": [
+    "Ενεργοί σταθμοί",
+    "Active stations"
+  ],
+  "channel": [
+    "Μουσικό κανάλι",
+    "Music channel"
+  ],
+  "source": [
+    "Προέλευση δεδομένων",
+    "Data source"
+  ],
+  "ambient": [
+    "Relaxing Ambient",
+    "Relaxing Ambient"
+  ],
+  "symphony": [
+    "Cinematic Symphony",
+    "Cinematic Symphony"
+  ],
+  "space": [
+    "Electronic Space Music",
+    "Electronic Space Music"
+  ],
+  "traditional": [
+    "Ελληνικά Παραδοσιακά",
+    "Greek Traditional"
+  ],
+  "bouzouki": [
+    "Ελληνικό Μπουζούκι",
+    "Greek Bouzouki"
+  ],
+  "priority": [
+    "Προτεραιότητα στην Ελλάδα",
+    "Greek Priority"
+  ],
+  "greece": [
+    "Μόνο Ελλάδα",
+    "Greece Only"
+  ],
+  "global": [
+    "Παγκόσμια ορχήστρα",
+    "Global Orchestra"
+  ],
+  "instrument": [
+    "Μουσικός ρόλος",
+    "Musical role"
+  ],
+  "network": [
+    "Δίκτυο / κανάλι",
+    "Network / channel"
+  ],
+  "provider": [
+    "Πάροχος",
+    "Provider"
+  ],
+  "country": [
+    "Χώρα",
+    "Country"
+  ],
+  "place": [
+    "Περιοχή / θέση",
+    "Location"
+  ],
+  "collected": [
+    "Τελευταία συλλογή UTC",
+    "Last retrieval UTC"
+  ],
+  "window": [
+    "Παράθυρο UTC",
+    "UTC window"
+  ],
+  "delay": [
+    "Ηλικία δεδομένων",
+    "Data age"
+  ],
+  "transfer": [
+    "Μέθοδος συλλογής",
+    "Acquisition method"
+  ],
+  "validation": [
+    "Έλεγχος κάλυψης",
+    "Coverage validation"
+  ],
+  "valid": [
+    "Πλήρες παράθυρο",
+    "Complete window"
+  ],
+  "size": [
+    "Μέγεθος δεδομένων",
+    "Data size"
+  ],
+  "status": [
+    "Κατάσταση",
+    "Status"
+  ],
+  "activity": [
+    "Μουσική δραστηριότητα",
+    "Musical activity"
+  ],
+  "waveform": [
+    "Καταγεγραμμένη κυματομορφή",
+    "Recorded waveform"
+  ],
+  "focus": [
+    "Προβολή στη Γη",
+    "Locate on globe"
+  ],
+  "recent": [
+    "Πρόσφατα",
+    "Recent"
+  ],
+  "delayed": [
+    "Με καθυστέρηση",
+    "Delayed"
+  ],
+  "cached": [
+    "Προσωρινά αποθηκευμένα",
+    "Cached"
+  ],
+  "historical": [
+    "Ιστορική καταγραφή",
+    "Historical recording"
+  ],
+  "playing": [
+    "Μουσική σε εξέλιξη",
+    "Composing"
+  ],
+  "loadingAudio": [
+    "Φόρτωση μουσικών οργάνων…",
+    "Loading instruments…"
+  ],
+  "waitingData": [
+    "Αναμονή επαληθευμένων δεδομένων",
+    "Waiting for verified data"
+  ],
+  "retainedData": [
+    "Σύνθεση με διαθέσιμες καταγραφές",
+    "Composing from retained recordings"
+  ],
+  "dataReady": [
+    "Δεδομένα διαθέσιμα",
+    "Data available"
+  ],
+  "paused": [
+    "Παύση",
+    "Paused"
+  ],
+  "stopped": [
+    "Έτοιμο για ακρόαση",
+    "Ready to listen"
+  ],
+  "stationOffline": [
+    "Η συνεχής λήψη επανασυνδέεται",
+    "Reconnecting continuous data"
+  ],
+  "connected": [
+    "Συνδεδεμένη συνεχής λήψη",
+    "Continuous feed connected"
+  ],
+  "resyncAvailable": [
+    "Διαθέσιμος έλεγχος αρχείου",
+    "Archive refresh available"
+  ],
+  "dataError": [
+    "Τα δεδομένα δεν φορτώθηκαν. Δοκίμασε ανανέωση.",
+    "Data could not load. Try refreshing."
+  ],
+  "audioError": [
+    "Ο ήχος δεν ξεκίνησε. Πάτησε ξανά αναπαραγωγή.",
+    "Audio could not start. Press Play again."
+  ],
+  "synthetic": [
+    "Εφεδρικά συνθετικά όργανα",
+    "Fallback synthesized instruments"
+  ],
+  "dataCheck": [
+    "Ανανέωση πηγών",
+    "Refresh sources"
+  ],
+  "lastUpdate": [
+    "Τελευταία ανανέωση",
+    "Last update"
+  ],
+  "nextUpdate": [
+    "Επόμενος έλεγχος",
+    "Next check"
+  ],
+  "buffer": [
+    "Απόθεμα παρτιτούρας",
+    "Score buffer"
+  ],
+  "bufferLength": [
+    "Διάρκεια αποθέματος",
+    "Buffer duration"
+  ],
+  "twoMinutes": [
+    "2 λεπτά",
+    "2 minutes"
+  ],
+  "initialMinutes": [
+    "2½ λεπτά",
+    "2½ minutes"
+  ],
+  "fiveMinutes": [
+    "5 λεπτά",
+    "5 minutes"
+  ],
+  "elapsed": [
+    "Χρόνος ακρόασης",
+    "Listening time"
+  ],
+  "sound": [
+    "Φάσμα μουσικής",
+    "Audio spectrum"
+  ],
+  "play": [
+    "Αναπαραγωγή",
+    "Play"
+  ],
+  "pause": [
+    "Παύση",
+    "Pause"
+  ],
+  "volume": [
+    "Ένταση ήχου",
+    "Volume"
+  ],
+  "mute": [
+    "Σίγαση",
+    "Mute"
+  ],
+  "unmute": [
+    "Άρση σίγασης",
+    "Unmute"
+  ],
+  "settings": [
+    "Ρυθμίσεις",
+    "Settings"
+  ],
+  "rotate": [
+    "Αυτόματη περιστροφή",
+    "Auto-rotate"
+  ],
+  "effects": [
+    "Οπτικά εφέ",
+    "Visual effects"
+  ],
+  "graphics": [
+    "Απεικόνιση Γης",
+    "Globe view"
+  ],
+  "low": [
+    "Χαμηλή ποιότητα γραφικών",
+    "Low graphics quality"
+  ],
+  "eco": [
+    "Εξοικονόμηση ενέργειας",
+    "Power saving"
+  ],
+  "fullscreen": [
+    "Πλήρης οθόνη",
+    "Fullscreen"
+  ],
+  "zoomIn": [
+    "Μεγέθυνση",
+    "Zoom in"
+  ],
+  "zoomOut": [
+    "Σμίκρυνση",
+    "Zoom out"
+  ],
+  "reset": [
+    "Κέντρο στην Ελλάδα",
+    "Center on Greece"
+  ],
+  "map": [
+    "Διαδραστική υδρόγειος",
+    "Interactive globe"
+  ],
+  "mapHelp": [
+    "Σύρε για περιστροφή. Με το πληκτρολόγιο χρησιμοποίησε τα βέλη.",
+    "Drag to rotate. With a keyboard, use the arrow keys."
+  ],
+  "noRows": [
+    "Οι σταθμοί θα εμφανιστούν μόλις επαληθευτούν οι καταγραφές.",
+    "Stations appear after their recordings have been verified."
+  ],
+  "selectStation": [
+    "Επίλεξε σταθμό για να δεις την καταγραφή του.",
+    "Select a station to inspect its recording."
+  ],
+  "science": [
+    "Επιστημονικό υπόβαθρο",
+    "Scientific background"
+  ],
+  "sources": [
+    "Πηγές δεδομένων",
+    "Data sources"
+  ],
+  "about": [
+    "Σχετικά με το Σεισμοράδιο Πυθαγόρας ∞",
+    "About Seismoradio Pythagoras ∞"
+  ],
+  "privacy": [
+    "Πολιτική απορρήτου",
+    "Privacy Policy"
+  ],
+  "docs": [
+    "Τεκμηρίωση",
+    "Documentation"
+  ],
+  "changes": [
+    "Ιστορικό εκδόσεων",
+    "Changelog"
+  ],
+  "repo": [
+    "GitHub (προσεχώς)",
+    "GitHub (forthcoming)"
+  ],
+  "code": [
+    "Πηγαίος κώδικας",
+    "Source code"
+  ],
+  "licenses": [
+    "Αναφορές και άδειες",
+    "Credits and licenses"
+  ],
+  "contact": [
+    "Επικοινωνία",
+    "Contact"
+  ],
+  "professional": [
+    "Υποστήριξη και επαγγελματικές υπηρεσίες",
+    "Support & Professional Services"
+  ],
+  "donate": [
+    "Υποστήριξη / Donate",
+    "Donate"
+  ],
+  "developed": [
+    "Γεννήθηκε στην Ελλάδα. Τροφοδοτείται από τη Γη. Παίζεται από όλο τον κόσμο.",
+    "Born in Greece. Powered by Earth. Played by the World."
+  ],
+  "by": [
+    "Ανάπτυξη από",
+    "Developed by"
+  ],
+  "credit": [
+    "Υφές Γης από NASA",
+    "Earth textures by NASA"
+  ],
+  "export": [
+    "Εξαγωγή τεκμηρίων JSON",
+    "Export evidence JSON"
+  ],
+  "verifyFile": [
+    "Έλεγχος αρχείου τεκμηρίων",
+    "Verify an evidence file"
+  ],
+  "proofEmpty": [
+    "Παίξε λίγη μουσική για να υπάρχουν φράσεις προς εξαγωγή.",
+    "Play some music to collect phrases for export."
+  ],
+  "proofOk": [
+    "Το πακέτο επαληθεύτηκε.",
+    "Evidence bundle verified."
+  ],
+  "proofFail": [
+    "Η επαλήθευση απέτυχε. Έλεγξε το αρχείο και την έκδοση αλγορίθμου.",
+    "Verification failed. Check the bundle and its algorithm version."
+  ],
+  "piano": [
+    "Πιάνο",
+    "Piano"
+  ],
+  "harp": [
+    "Άρπα",
+    "Harp"
+  ],
+  "strings": [
+    "Έγχορδα",
+    "Strings"
+  ],
+  "air": [
+    "Ατμοσφαιρικά ηχοχρώματα",
+    "Atmospheric textures"
+  ],
+  "violin": [
+    "Βιολί",
+    "Violin"
+  ],
+  "horn": [
+    "Κόρνο",
+    "French horn"
+  ],
+  "cello": [
+    "Βιολοντσέλο",
+    "Cello"
+  ],
+  "pizzicato": [
+    "Νυκτά έγχορδα",
+    "Pizzicato strings"
+  ],
+  "timpani": [
+    "Τύμπανα",
+    "Timpani"
+  ],
+  "bass": [
+    "Συνθετικό μπάσο",
+    "Synth bass"
+  ],
+  "orbit": [
+    "Πέρασμα από τροχιά",
+    "Orbital Passage"
+  ],
+  "pluck": [
+    "Πολυρυθμικά αρπίσματα",
+    "Polyrhythmic arpeggios"
+  ],
+  "glass": [
+    "Μελωδικός συνθεσάιζερ",
+    "Melodic synth"
+  ],
+  "drums": [
+    "Ηλεκτρονικά κρουστά",
+    "Electronic drums"
+  ],
+  "clarinet": [
+    "Κλαρίνο",
+    "Clarinet"
+  ],
+  "laouto": [
+    "Λαούτο",
+    "Laouto"
+  ],
+  "santouri": [
+    "Σαντούρι",
+    "Santouri"
+  ],
+  "daouli": [
+    "Νταούλι",
+    "Daouli"
+  ],
+  "flogera": [
+    "Φλογέρα",
+    "Flogera"
+  ],
+  "guitar": [
+    "Κιθάρα",
+    "Guitar"
+  ],
+  "baglamas": [
+    "Μπαγλαμάς",
+    "Baglamas"
+  ],
+  "accordion": [
+    "Ακορντεόν",
+    "Accordion"
+  ],
+  "tzouras": [
+    "Τζουράς",
+    "Tzouras"
+  ],
+  "aboutText": [
+    "Πέντε μουσικά κανάλια και μια δική σου συνεδρία. Η παρτιτούρα συντίθεται όσο ακούς, με πραγματικές σεισμικές καταγραφές. Τα ακουστικά δείγματα οργάνων είναι δομικά υλικά, ενώ η σύνθεση εξελίσσεται εκείνη τη στιγμή.",
+    "Five music channels and a session of your own. The score is composed as you listen from real seismic recordings. Instrument samples provide the building blocks, while the composition develops in the moment."
+  ],
+  "howText": [
+    "Τα χαρακτηριστικά των καταγραφών τροφοδοτούν την παρτιτούρα. Οι νότες, τα διαστήματα και οι παλμοί γίνονται σημεία, ακμές και διαδρομές. Με κάθε λύση μπορείς να προσθέσεις μια ψηφίδα στο έργο σου.",
+    "Recording features feed the score. Notes, intervals and beats become points, edges and routes. Each solution can add a tile to your work."
+  ],
+  "scienceText": [
+    "Μετράμε σχετική ενέργεια, φασματική φωτεινότητα, απότομες μεταβολές, παλμό και τάση ανά σταθμό. Αυτά επηρεάζουν αρμονία, ρυθμό και δυναμική. Ο ήχος είναι αλγοριθμική μουσική σύνθεση βασισμένη στις καταγραφές. Το σύστημα δεν προβλέπει σεισμούς.",
+    "We measure relative energy, spectral brightness, transients, pulse and trend separately at each station. These features influence harmony, rhythm and dynamics. The audio is algorithmic music composed from recordings. This system does not predict earthquakes."
+  ],
+  "proofText": [
+    "Η εξαγωγή επαληθεύει τα τεκμήρια των κυματομορφών, την παρτιτούρα και τις πρόσφατες αποφάσεις σχηματισμών του παιχνιδιού.",
+    "Evidence verifies the waveform records, score and recent formation decisions."
+  ],
+  "privacyText": [
+    "Το ψευδώνυμο, οι ρυθμίσεις και τα ιδιωτικά σκορ μένουν στον browser. Η δημοσίευση κατάταξης είναι προαιρετική. Το όνομα και τα αποτελέσματα γίνονται δημόσια και μπορούν να ληφθούν. Μπορείς να αποσύρεις καταχώριση από την ίδια συνεδρία. Αντίγραφα τρίτων δεν ανακαλούνται.",
+    "Nicknames, preferences and private scores stay in the browser. Posting to the leaderboard is optional. Your name and results become public and can be downloaded. Remove an entry from the same session. Downloads made by others cannot be recalled."
+  ],
+  "mobileText": [
+    "Η αναπαραγωγή με κλειδωμένη οθόνη εξαρτάται από τον browser και το λειτουργικό σύστημα. Η λειτουργία εξοικονόμησης κλείνει την απεικόνιση της Γης και μειώνει τις ανανεώσεις του φάσματος.",
+    "Playback on a locked screen depends on your browser and operating system. Power saving turns off the globe and reduces spectrum refreshes."
+  ],
+  "supportHeading": [
+    "Υποστήριξη και επαγγελματικές υπηρεσίες",
+    "Support and professional services"
+  ],
+  "creativity": [
+    "Στηρίξτε τη δημιουργικότητα",
+    "Support Creativity"
+  ],
+  "creativityText": [
+    "Υποστηρίξτε προαιρετικά τις επόμενες δωρεάν δημιουργίες μου.",
+    "Voluntarily support my future free creations."
+  ],
+  "solutions": [
+    "Αναζητάτε τεχνολογικές λύσεις;",
+    "Looking for Technology Solutions?"
+  ],
+  "solutionsSince": [
+    "Επαγγελματικές τεχνολογικές λύσεις από το 1996",
+    "Professional Technology Solutions Since 1996"
+  ],
+  "solutionsText": [
+    "Τηλεοπτικό & Ραδιοφωνικό Streaming · Διαχείριση & βελτιστοποίηση διακομιστών · Μελέτη & βελτιστοποίηση ιστοτόπων και streaming υπερυψηλής επισκεψιμότητας · Τεχνική υποστήριξη · Ανάπτυξη εξατομικευμένων εφαρμογών & λύσεων AI",
+    "TV & Radio Streaming · Server Management & Optimization · Ultra-High-Traffic Website & Streaming Architecture and Optimization · Technical Support · Custom-Made Applications & AI Solutions"
+  ],
+  "options": [
+    "Επιλογές προαιρετικής υποστήριξης",
+    "Optional Support Options"
+  ],
+  "supportNote": [
+    "Η υποστήριξη είναι απολύτως προαιρετική. Η εφαρμογή παραμένει ελεύθερη, δωρεάν και ανοιχτού κώδικα για όλους. Η υποστήριξή σας δεν επηρεάζει τη λειτουργία ή τα αποτελέσματα της εφαρμογής.",
+    "Support is entirely optional. The application remains free and open source for everyone. Your support does not affect how it works or the results it produces."
+  ],
+  "bitcoinKind": [
+    "Κρυπτονόμισμα",
+    "Cryptocurrency"
+  ],
+  "once": [
+    "Εφάπαξ υποστήριξη",
+    "One-time support"
+  ],
+  "monthly": [
+    "Μηνιαία συνδρομή",
+    "Monthly subscription"
+  ],
+  "monthlyNote": [
+    "Η χρέωση επαναλαμβάνεται κάθε μήνα μέσω Facebook.",
+    "Facebook bills this subscription monthly."
+  ],
+  "copyAddress": [
+    "Αντιγραφή διεύθυνσης",
+    "Copy address"
+  ],
+  "copiedAddress": [
+    "Η διεύθυνση αντιγράφηκε.",
+    "The address was copied."
+  ],
+  "copyManual": [
+    "Αντιγράψτε την επιλεγμένη διεύθυνση.",
+    "Copy the selected address."
+  ],
+  "revolutAction": [
+    "Μετάβαση στο Revolut",
+    "Continue to Revolut"
+  ],
+  "paypalAction": [
+    "Μετάβαση στο PayPal",
+    "Continue to PayPal"
+  ],
+  "facebookAction": [
+    "Εγγραφή στο Facebook",
+    "Subscribe on Facebook"
+  ],
+  "creatorCredit": [
+    "Ιδέα & δημιουργία: Λυκούργος Κεκεμπάνος",
+    "Concept & creation: Lykourgos Kekempanos"
+  ],
+  "gptCredit": [
+    "Με τη συνδρομή της τεχνητής νοημοσύνης GPT.",
+    "With the assistance of GPT."
+  ],
+  "exitFullscreen": [
+    "Έξοδος από την πλήρη οθόνη",
+    "Exit fullscreen"
+  ],
+  "audioInterrupted": [
+    "Η αναπαραγωγή διακόπηκε. Πάτησε για συνέχεια.",
+    "Playback was interrupted. Press to resume."
+  ],
+  "resume": [
+    "Συνέχεια αναπαραγωγής",
+    "Resume playback"
+  ],
+  "viewModes": [
+    "Τρόπος προβολής",
+    "View mode"
+  ],
+  "radioMode": [
+    "Ραδιόφωνο",
+    "Radio"
+  ],
+  "worldMode": [
+    "Ζωντανή γεωμετρία",
+    "Living Geometry"
+  ],
+  "autoMode": [
+    "Αυτόματος πιλότος",
+    "Autopilot"
+  ],
+  "playerMode": [
+    "Παιχνίδι",
+    "Play"
+  ],
+  "seaLabel": [
+    "Γεωμετρία της παρτιτούρας",
+    "Score geometry"
+  ],
+  "seaFull": [
+    "Μεγιστοποίηση του παιχνιδιού",
+    "Enlarge the flight arena"
+  ],
+  "score": [
+    "Σκορ",
+    "Score"
+  ],
+  "best": [
+    "Ρεκόρ",
+    "Best"
+  ],
+  "portSide": [
+    "Αριστερό πέρασμα",
+    "Move to port"
+  ],
+  "starboard": [
+    "Δεξί πέρασμα",
+    "Move to starboard"
+  ],
+  "newOdyssey": [
+    "Νέα Οδύσσεια",
+    "New Odyssey"
+  ],
+  "continueOdyssey": [
+    "Συνέχεια Οδύσσειας",
+    "Continue Odyssey"
+  ],
+  "voyageOptions": [
+    "Επιλογές ταξιδιού",
+    "Voyage options"
+  ],
+  "quality": [
+    "Ποιότητα εικόνας",
+    "Graphics quality"
+  ],
+  "qualityAuto": [
+    "Αυτόματη",
+    "Auto"
+  ],
+  "qualityLow": [
+    "Χαμηλή",
+    "Low"
+  ],
+  "qualityMedium": [
+    "Μεσαία",
+    "Medium"
+  ],
+  "qualityHigh": [
+    "Υψηλή",
+    "High"
+  ],
+  "wakeScreen": [
+    "Διατήρηση ενεργής οθόνης",
+    "Keep screen awake"
+  ],
+  "saveOdyssey": [
+    "Τοπική αποθήκευση της Οδύσσειας",
+    "Save Odyssey on this device"
+  ],
+  "deleteOdyssey": [
+    "Διαγραφή αποθήκευσης",
+    "Delete saved Odyssey"
+  ],
+  "saveDeleted": [
+    "Η αποθήκευση διαγράφηκε.",
+    "The saved Odyssey was deleted."
+  ],
+  "saveFailed": [
+    "Η τοπική αποθήκευση δεν είναι διαθέσιμη.",
+    "Local storage is unavailable."
+  ],
+  "wakeUnavailable": [
+    "Δεν είναι διαθέσιμη η διατήρηση οθόνης.",
+    "Screen wake lock is unavailable."
+  ],
+  "voyageReady": [
+    "Έναρξη μουσικής και πτήσης",
+    "Start music and flight"
+  ],
+  "seaUnavailable": [
+    "Η σκηνή δεν είναι διαθέσιμη σε αυτόν τον browser.",
+    "The voyage display is unavailable in this browser."
+  ],
+  "waveCue": [
+    "Κύμα μπροστά",
+    "Wave ahead"
+  ],
+  "turnQueued": [
+    "Ελιγμός στον επόμενο τονισμό",
+    "Turn on the next accent"
+  ],
+  "steerCue": [
+    "Σύρε για κίνηση. Η βολή είναι αυτόματη.",
+    "Drag to move. Fire is automatic."
+  ],
+  "resumedVoyage": [
+    "Συνέχεια από την αποθηκευμένη φράση.",
+    "Resumed from the last saved phrase."
+  ],
+  "freshVoyage": [
+    "Ξεκίνησε νέα προσωπική Οδύσσεια.",
+    "A new personal Odyssey has begun."
+  ],
+  "lostRun": [
+    "Τέλος προσπάθειας. Ο αυτόματος πιλότος συνεχίζει.",
+    "Run ended. Autopilot keeps flying."
+  ],
+  "delos": [
+    "Στενά της Δήλου",
+    "Delos Strait"
+  ],
+  "thera": [
+    "Καλντέρα της Θήρας",
+    "Thera Caldera"
+  ],
+  "naxos": [
+    "Ακτές της Νάξου",
+    "Naxos Coast"
+  ],
+  "kythira": [
+    "Πέρασμα Κυθήρων",
+    "Kythera Passage"
+  ],
+  "sounion": [
+    "Ακρωτήριο Σούνιο",
+    "Cape Sounion"
+  ],
+  "milos": [
+    "Λευκές ακτές της Μήλου",
+    "White Cliffs of Milos"
+  ],
+  "kyklades": [
+    "Ανοιχτές Κυκλάδες",
+    "Open Cyclades"
+  ],
+  "dawn": [
+    "Ανατολή",
+    "Dawn"
+  ],
+  "day": [
+    "Αιγαιοπελαγίτικο φως",
+    "Aegean Daylight"
+  ],
+  "dusk": [
+    "Λυκόφως",
+    "Dusk"
+  ],
+  "night": [
+    "Έναστρη νύχτα",
+    "Starlit Night"
+  ],
+  "mist": [
+    "Ομίχλη",
+    "Mist"
+  ],
+  "storm": [
+    "Σεισμική καταιγίδα",
+    "Seismic Storm"
+  ],
+  "enceladus": [
+    "Ο απόηχος του Εγκέλαδου",
+    "Echo of Enceladus"
+  ],
+  "poseidon": [
+    "Τα ρεύματα του Ποσειδώνα",
+    "Poseidon’s Currents"
+  ],
+  "sirens": [
+    "Το κάλεσμα των Σειρήνων",
+    "Call of the Sirens"
+  ],
+  "scylla": [
+    "Σκύλλα και Χάρυβδη",
+    "Scylla and Charybdis"
+  ],
+  "odysseus": [
+    "Ο φάρος του Οδυσσέα",
+    "Odysseus’s Beacon"
+  ],
+  "orpheus": [
+    "Η λύρα του Ορφέα",
+    "Lyre of Orpheus"
+  ],
+  "daedalus": [
+    "Τα περάσματα του Δαιδάλου",
+    "Daedalus’s Passages"
+  ],
+  "icarus": [
+    "Το φως του Ίκαρου",
+    "Light of Icarus"
+  ],
+  "share": [
+    "Κοινοποίηση",
+    "Share"
+  ],
+  "shared": [
+    "Ο σύνδεσμος αντιγράφηκε.",
+    "Link copied."
+  ],
+  "fullGuide": [
+    "Αναλυτικός οδηγός χρήσης",
+    "Full user guide"
+  ],
+  "disclaimer": [
+    "Ψυχαγωγική, καλλιτεχνική και εκπαιδευτική εφαρμογή. Δεν προβλέπει σεισμούς, δεν εκδίδει έγκαιρες προειδοποιήσεις και δεν υποκαθιστά επίσημες υπηρεσίες. Τα μυθολογικά γεγονότα και τα εμπόδια είναι στοιχεία του παιχνιδιού.",
+    "An artistic, educational and entertainment application. It does not predict earthquakes, issue early warnings or replace official services. Mythological events and obstacles are part of the game."
+  ],
+  "voyageHelp": [
+    "Στο Παιχνίδι σύρε πάνω στα σημεία ή πάτησέ τα στη σειρά. Κάθε λύση προσθέτει ψηφίδα.",
+    "In Play, drag across the points or tap them in order. Each solved round adds a tile."
+  ],
+  "reduceVoyage": [
+    "Μειωμένη κίνηση στη σκηνή",
+    "Reduced motion in the scene"
+  ],
+  "voyageStart": [
+    "Έναρξη πτήσης",
+    "Launch"
+  ],
+  "phase": [
+    "Φάση",
+    "Phase"
+  ],
+  "difficulty": [
+    "Δυσκολία",
+    "Difficulty"
+  ],
+  "easy": [
+    "Εύκολη",
+    "Easy"
+  ],
+  "normal": [
+    "Κανονική",
+    "Normal"
+  ],
+  "hard": [
+    "Δύσκολη",
+    "Hard"
+  ],
+  "adaptive": [
+    "Προσαρμοστική",
+    "Adaptive"
+  ],
+  "shipLabel": [
+    "Σκάφος",
+    "Craft"
+  ],
+  "kestrel": [
+    "Δαίδαλος",
+    "Daedalus"
+  ],
+  "aegis": [
+    "Αιγίδα",
+    "Aegis"
+  ],
+  "helios": [
+    "Ήλιος",
+    "Helios"
+  ],
+  "shipUnlock": [
+    "Η Αιγίδα ανοίγει μετά από 2 λεπτά καταγεγραμμένου ενεργού παιχνιδιού. Ο Ήλιος ανοίγει με νίκη απέναντι σε μεγάλο αντίπαλο.",
+    "Aegis unlocks after 2 logged minutes of active play. Helios unlocks by defeating a boss."
+  ],
+  "recordsTitle": [
+    "Προσωπικά ρεκόρ",
+    "Personal records"
+  ],
+  "noRecords": [
+    "Το πρώτο ρεκόρ σε περιμένει.",
+    "Your first record awaits."
+  ],
+  "shield": [
+    "Ασπίδα",
+    "Shield"
+  ],
+  "energy": [
+    "Ενέργεια",
+    "Energy"
+  ],
+  "bossHull": [
+    "Ασπίδα μεγάλου αντιπάλου",
+    "Boss shield"
+  ],
+  "pulseButton": [
+    "Παλμός",
+    "Pulse"
+  ],
+  "sky": [
+    "Αιθέρια περάσματα",
+    "Aether Passage"
+  ],
+  "citadel": [
+    "Ουράνια ακρόπολη",
+    "Sky Citadel"
+  ],
+  "aegean": [
+    "Αιγαίο",
+    "Aegean"
+  ],
+  "retro": [
+    "Νυχτερινές Κυκλάδες",
+    "Cyclades After Dark"
+  ],
+  "airspace": [
+    "Ανοιχτός ορίζοντας",
+    "Open airspace"
+  ],
+  "surge": [
+    "Κύμα ενέργειας",
+    "Energy Surge"
+  ],
+  "echo": [
+    "Μυθική ηχώ",
+    "Mythic Echo"
+  ],
+  "incoming": [
+    "Επερχόμενος σχηματισμός",
+    "Formation incoming"
+  ],
+  "mini": [
+    "Φρουρός της Πύλης",
+    "Gate Sentinel"
+  ],
+  "titan": [
+    "Προμαχώνας του Εγκέλαδου",
+    "Enceladus Bastion"
+  ],
+  "hydra": [
+    "Ιπτάμενη Ύδρα",
+    "Sky Hydra"
+  ],
+  "eclipse": [
+    "Έκλειψη",
+    "Eclipse"
+  ],
+  "cyclops": [
+    "Κύκλωπας",
+    "Cyclops"
+  ],
+  "phoenix": [
+    "Φοίνικας",
+    "Phoenix"
+  ],
+  "bossAlert": [
+    "Μεγάλος αντίπαλος",
+    "Boss incoming"
+  ],
+  "miniAlert": [
+    "Φρουρός μπροστά",
+    "Sentinel incoming"
+  ],
+  "missionDone": [
+    "Αποστολή ολοκληρώθηκε",
+    "Mission complete"
+  ],
+  "pickupReport": [
+    "Αναβάθμιση ενεργή",
+    "Upgrade online"
+  ],
+  "bossDown": [
+    "Ο μεγάλος αντίπαλος έπεσε",
+    "Boss defeated"
+  ],
+  "hitReport": [
+    "Η ασπίδα δέχτηκε πλήγμα",
+    "Shield hit"
+  ],
+  "pulseReport": [
+    "Ο παλμός ενεργοποιήθηκε",
+    "Pulse discharged"
+  ],
+  "weaponLabel": [
+    "Βολή",
+    "Fire"
+  ],
+  "laser": [
+    "Λέιζερ",
+    "Laser"
+  ],
+  "wing": [
+    "Συνοδεία",
+    "Wing"
+  ],
+  "spread": [
+    "Δέσμη",
+    "Spread"
+  ],
+  "pyAgents": [
+    "Για AI agents",
+    "For AI agents"
+  ],
+  "pyChallenge": [
+    "Πρόκληση",
+    "Challenge"
+  ],
+  "pyLevel": [
+    "Επίπεδο Infinity",
+    "Infinity level"
+  ],
+  "pyCreation": [
+    "Δημιουργία",
+    "Creation"
+  ],
+  "pyGallery": [
+    "Εικαστική συλλογή",
+    "Art gallery"
+  ],
+  "howPlay": [
+    "Πώς παίζεται",
+    "How to Play"
+  ],
+  "a1Tutorial": [
+    "Εκμάθηση",
+    "Tutorial"
+  ],
+  "a1Home": [
+    "Επιλογές παίκτη",
+    "Player setup"
+  ],
+  "a1Name": [
+    "Όνομα ή ψευδώνυμο",
+    "Name or nickname"
+  ],
+  "a1Type": [
+    "Τύπος παίκτη",
+    "Player type"
+  ],
+  "a1Human": [
+    "Άνθρωπος",
+    "Human"
+  ],
+  "a1Notes": [
+    "Ονομασίες φθόγγων",
+    "Note names"
+  ],
+  "a1Rank": [
+    "Κατάταξη",
+    "Leaderboard"
+  ],
+  "a1Top": [
+    "Top 10",
+    "Top 10"
+  ],
+  "a1Download": [
+    "Λήψη αποτελεσμάτων",
+    "Download results"
+  ],
+  "a1Research": [
+    "Βιβλιογραφία",
+    "Research and references"
+  ],
+  "rankHealth": [
+    "Έλεγχος εγκατάστασης",
+    "Installation check"
+  ],
+  "dedication": [
+    "Αφιέρωση",
+    "Dedication"
+  ],
+  "readingTitle": [
+    "Ανακάλυψε την εφαρμογή",
+    "Explore the application"
+  ],
+  "sequence": [
+    "Καταγραφές → Παρτιτούρα → Γεωμετρία → Παιχνίδι → Τέχνη",
+    "Recordings → Score → Geometry → Play → Art"
+  ],
+  "randomTitle": [
+    "Τυχαιότητα και προσωπική μουσική",
+    "Randomness and personal music"
+  ],
+  "randomBody": [
+    "Κάθε συνεδρία ξεκινά με δικό της seed. Ο seed και οι καταγραφές επηρεάζουν τη σύνθεση, τη γεωμετρία και τις προκλήσεις. Οι ανεξάρτητες συνεδρίες μπορούν να συμπέσουν σε επιμέρους αποτελέσματα.",
+    "Each session starts with its own seed. The seed and recordings influence the score, geometry and challenges. Independent sessions can coincide in some results."
+  ],
+  "channelsTitle": [
+    "Τα πέντε μουσικά κανάλια",
+    "The five music channels"
+  ],
+  "channelsBody": [
+    "Relaxing Ambient για ήπιες υφές, Cinematic Symphony για ορχηστρικό ήχο, Electronic Space Music για ηλεκτρονική ατμόσφαιρα, Ελληνικά Παραδοσιακά για παραδοσιακά ηχοχρώματα και Ελληνικό Μπουζούκι για μελωδίες με μπουζούκι.",
+    "Relaxing Ambient offers softer textures, Cinematic Symphony orchestral sound, Electronic Space Music electronic textures, Greek Traditional traditional timbres and Greek Bouzouki melodies featuring bouzouki."
+  ],
+  "seismicTitle": [
+    "Σεισμικές καταγραφές",
+    "Seismic recordings"
+  ],
+  "seismicBody": [
+    "Η ένδειξη δίπλα στον σταθμό ξεχωρίζει πρόσφατες, προσωρινά αποθηκευμένες και αρχειακές καταγραφές. Η δοκιμή με αρχειακά δεδομένα επισημαίνεται χωριστά.",
+    "The station label distinguishes recent, cached and archived recordings. Testing with archive data is identified separately."
+  ],
+  "pythTitle": [
+    "Πυθαγόρας, μουσική και γεωμετρία",
+    "Pythagoras, music and geometry"
+  ],
+  "pythBody": [
+    "Οι πυθαγόρειες ιδέες για τους λόγους μουσικών διαστημάτων είναι πηγή έμπνευσης. Η παρτιτούρα και το παιχνίδι υλοποιούνται με σύγχρονες υπολογιστικές μεθόδους.",
+    "Pythagorean ideas about musical interval ratios are a source of inspiration. The score and game are implemented with modern computational methods."
+  ],
+  "rankBody": [
+    "Μετά από επαληθευμένο γύρο μπορείς να δημοσιεύσεις προαιρετικά το σκορ σου. Υπάρχουν χωριστές κατατάξεις για ανθρώπους, AI Agents και Infinity, με αναζήτηση και εξαγωγή CSV ή JSON.",
+    "After a verified round you can choose to publish your score. Rankings separate humans, AI Agents and Infinity, with search and CSV or JSON export."
+  ],
+  "infinityBody": [
+    "Η δυσκολία αλλάζει τη δομή της πρόκλησης, με περισσότερες επιλογές και τμήματα. Το παιχνίδι δεν έχει προκαθορισμένο τέλος. Κάθε γύρος εκτελείται με όρια πόρων.",
+    "Difficulty changes the challenge structure, with more choices and segments. Play has no predetermined end. Each round runs within resource limits."
+  ],
+  "agentBody": [
+    "Οι εξωτερικοί AI Agents μπορούν να ζητούν προκλήσεις, να υποβάλλουν λύσεις για επαλήθευση και να επιλέγουν αν θα δημοσιεύσουν το αποτέλεσμα.",
+    "External AI Agents can request challenges, submit solutions for verification and choose whether to publish a result."
+  ],
+  "rightsBody": [
+    "Ο κώδικας διατίθεται με AGPL v3 και το αντίστοιχο πρωτότυπο περιεχόμενο με CC BY-SA 4.0. Οι επιμέρους άδειες τεκμηριώνονται στην αναφορά στοιχείων.",
+    "The code is licensed under AGPL v3 and the corresponding original content under CC BY-SA 4.0. Individual asset licences are documented in the asset report."
+  ],
+  "infinity": [
+    "Λειτουργία Infinity",
+    "Infinity Mode"
+  ]
+}

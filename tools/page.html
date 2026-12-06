@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="@LANG@">
+<head>
+@HEAD@
+</head>
+<body>
+<a href="#listen" class="skip" data-copy="skip">{{skip}}</a>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#listen" aria-label="{{brand}}" data-label="brand"><img src="@BASE@assets/apple-touch-icon.png" width="36" height="36" alt=""><b data-copy="brand">{{brand}}</b></a>
+    <nav class="tabs" aria-label="{{brand}}" data-label="brand"><a id="top-guide" href="@BASE@docs/GUIDE-EL.html" data-copy="howPlay">{{howPlay}}</a><a href="#verification" data-copy="verification">{{verification}}</a><a id="top-rank" href="@BASE@leaderboard.html" data-copy="a1Rank">{{a1Rank}}</a><a id="agent-link" href="@BASE@docs/AGENTS-EL.html" data-copy="pyAgents">{{pyAgents}}</a></nav>
+    <div class="header-actions"><a class="dedication-button" id="dedication-link" href="@BASE@@DEDICATION@"><span aria-hidden="true">❤️</span> <span data-copy="dedication">{{dedication}}</span></a><nav class="language" data-label="language" aria-label="{{language}}"><a id="language-el" data-same-tab lang="el" hreflang="el" href="@BASE@">EL</a><a id="language-en" data-same-tab lang="en" hreflang="en" href="@BASE@en/">EN</a></nav></div>
+  </div>
+</header>
+<main id="listen">
+  <section class="intro">
+    <div><p class="slogan" data-copy="slogan">{{slogan}}</p><h1 data-copy="subtitle">{{subtitle}}</h1><p data-copy="hero">{{hero}}</p></div>
+    <span class="record-status" id="data-badge"><i></i><span id="data-state" aria-live="polite">{{waitingData}}</span></span>
+  </section>
+  <div class="dashboard" id="dashboard">
+    <section class="player" aria-label="{{brand}}" data-label="brand">
+      <div class="modebar" role="group" aria-label="{{viewModes}}" data-label="viewModes">
+        <button type="button" data-mode="radio" data-copy="radioMode" aria-pressed="true">{{radioMode}}</button>
+        <button type="button" data-mode="world" data-copy="worldMode" aria-pressed="false">{{worldMode}}</button>
+        <button type="button" data-mode="autopilot" data-copy="autoMode" aria-pressed="false">{{autoMode}}</button>
+        <button type="button" data-mode="player" data-copy="playerMode" aria-pressed="false">{{playerMode}}</button>
+        <button type="button" data-mode="creation" data-copy="pyCreation" aria-pressed="false">{{pyCreation}}</button>
+      </div>
+      <section id="voyage" hidden aria-label="{{subtitle}}" data-label="subtitle">
+        <div class="py-window sea-window" id="sea-window">
+          <div class="py-top"><div><p id="py-channel"></p><h2 id="py-art-name">∞</h2></div><div class="py-actions"><button type="button" id="sea-play" data-copy="voyageStart">{{voyageStart}}</button><button type="button" id="sea-full" data-label="seaFull" aria-label="{{seaFull}}">⛶</button></div></div>
+          <div class="py-art" id="py-art" aria-hidden="true"></div>
+          <section id="a1-field" class="a1-field" hidden aria-labelledby="a1-label">
+            <div class="a1-heading"><button id="a1-home" type="button" aria-label="{{a1Home}}" data-label="a1Home">↶</button><strong id="a1-label"></strong><button id="a1-tutorial" type="button" data-copy="a1Tutorial">{{a1Tutorial}}</button></div>
+            <div id="a1-setup">
+              <div id="a1-welcome">
+                <label for="a1-name" data-copy="a1Name">{{a1Name}}</label><input id="a1-name" maxlength="96" autocomplete="nickname">
+                <label for="a1-type" data-copy="a1Type">{{a1Type}}</label><select id="a1-type"><option value="human" data-copy="a1Human">{{a1Human}}</option><option value="agent">AI Agent</option><option value="autopilot" data-copy="autoMode">{{autoMode}}</option></select>
+                <label><input type="checkbox" id="a1-notes"><span data-copy="a1Notes">{{a1Notes}}</span></label>
+              </div>
+            </div>
+            <p id="a1-track"></p><p id="a1-task" role="status"></p><p id="a1-score"></p>
+            <div id="a1-board" hidden><svg id="a1-lines" aria-hidden="true" viewBox="0 0 94 94"></svg><div id="a1-points"></div></div>
+            <div id="a1-route"></div>
+            <div id="a1-actions" class="py-actions"></div>
+            <div class="a1-help"><a id="a1-guide" href="@BASE@docs/GUIDE-EL.html" data-copy="howPlay">{{howPlay}}</a><a id="a1-agent" href="@BASE@docs/AGENTS-EL.html" target="_blank" rel="noopener" data-copy="pyAgents">{{pyAgents}}</a></div>
+          </section>
+          <div id="a1-legacy"></div>
+          <div class="py-signatures"><a href="https://dos.gr/" target="_blank" rel="noopener noreferrer">dOs.Gr</a><a href="https://lyk.gr/" target="_blank" rel="noopener noreferrer">Lyk.Gr</a></div>
+        </div>
+        <div class="py-workbench" id="py-workbench">
+          <div class="py-fields" id="py-fields">
+            <label id="py-mode-label"><span data-copy="pyChallenge">{{pyChallenge}}</span><select id="py-mode"></select></label>
+            <label id="py-difficulty-label"><span data-copy="difficulty">{{difficulty}}</span><select id="py-difficulty"></select></label>
+            <label id="py-level-label" hidden><span data-copy="pyLevel">{{pyLevel}}</span><input id="py-level" value="1" type="text" inputmode="numeric" maxlength="256"></label>
+          </div>
+          <div id="py-challenge-controls"><div class="py-actions" id="py-controls"></div>
+          <p id="py-task"></p>
+          <div id="py-inputs"></div>
+          <p id="py-feedback" role="status"></p>
+          <p id="py-records"></p></div>
+          <details class="py-settings"><summary data-copy="voyageOptions">{{voyageOptions}}</summary>
+            <div class="py-actions"><button type="button" id="new-odyssey" data-copy="newOdyssey">{{newOdyssey}}</button><button type="button" id="continue-odyssey" data-copy="continueOdyssey">{{continueOdyssey}}</button><button type="button" id="erase-odyssey" data-copy="deleteOdyssey">{{deleteOdyssey}}</button></div>
+            <label><input id="save-odyssey" type="checkbox"> <span data-copy="saveOdyssey">{{saveOdyssey}}</span></label>
+            <label><input id="reduce-voyage" type="checkbox"> <span data-copy="reduceVoyage">{{reduceVoyage}}</span></label>
+            <label><span data-copy="quality">{{quality}}</span> <select id="sea-quality"><option value="auto" data-copy="qualityAuto">{{qualityAuto}}</option><option value="low" data-copy="qualityLow">{{qualityLow}}</option><option value="high" data-copy="qualityHigh">{{qualityHigh}}</option></select></label>
+          </details>
+        </div>
+      </section>
+      <div class="visual" id="radio-visual">
+        <div class="stage fallback" id="stage">
+          <div class="stars" aria-hidden="true"></div>
+          <div class="orbit-grid" aria-hidden="true"></div>
+          <canvas id="earth" hidden tabindex="0" aria-label="{{map}}" data-label="map" aria-describedby="map-hint"></canvas>
+          <div id="markers" class="markers"></div>
+          <p id="map-hint" class="sr" data-copy="mapHelp">{{mapHelp}}</p>
+          <div class="coordinates" aria-hidden="true"><span>38° N · 24° E</span></div>
+          <div class="map-tools">
+            <button type="button" id="zoom-plus" data-label="zoomIn" aria-label="{{zoomIn}}">+</button>
+            <button type="button" id="zoom-minus" data-label="zoomOut" aria-label="{{zoomOut}}">−</button>
+            <button type="button" id="map-reset" data-label="reset" aria-label="{{reset}}">◎</button>
+          </div>
+        </div>
+        <div class="spectrum">
+          <div class="spectrum-label"><span data-copy="sound">{{sound}}</span><span id="elapsed" aria-label="{{elapsed}}" data-label="elapsed">00:00</span></div>
+          <canvas id="frequency" width="600" height="45" aria-hidden="true"></canvas>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="transport">
+          <button type="button" class="play" id="play" aria-label="{{play}}"><span id="play-icon" aria-hidden="true"></span></button>
+          <div class="listen-state"><strong id="track-name">Relaxing Ambient</strong><span id="engine-state" role="status">{{stopped}}</span></div>
+          <button type="button" class="small-icon" id="mute" data-label="mute" aria-label="{{mute}}" aria-pressed="false">◖))</button>
+          <input id="volume" type="range" min="0" max="1" step=".025" value=".7" data-label="volume" aria-label="{{volume}}">
+          <button type="button" class="small-icon full" id="fullscreen" data-label="fullscreen" aria-label="{{fullscreen}}">⛶</button>
+        </div>
+        <div class="selects">
+          <label><span data-copy="channel">{{channel}}</span><select id="channel"><option value="ambient" data-copy="ambient">{{ambient}}</option><option value="symphony" data-copy="symphony">{{symphony}}</option><option value="space" data-copy="space">{{space}}</option><option value="traditional" data-copy="traditional">{{traditional}}</option><option value="bouzouki" data-copy="bouzouki">{{bouzouki}}</option></select></label>
+          <label><span data-copy="source">{{source}}</span><select id="source"><option value="priority" data-copy="priority">{{priority}}</option><option value="greece" data-copy="greece">{{greece}}</option><option value="global" data-copy="global">{{global}}</option></select></label>
+        </div>
+        <details id="settings" class="settings"><summary data-copy="settings">{{settings}}</summary>
+          <div class="toggles">
+            <label><input id="rotate" type="checkbox" checked><span data-copy="rotate">{{rotate}}</span></label>
+            <label><input id="effects" type="checkbox" checked><span data-copy="effects">{{effects}}</span></label>
+            <label><input id="graphics" type="checkbox" checked><span data-copy="graphics">{{graphics}}</span></label>
+            <label><input id="low" type="checkbox"><span data-copy="low">{{low}}</span></label>
+            <label><input id="eco" type="checkbox"><span data-copy="eco">{{eco}}</span></label>
+          </div>
+          <label class="buffer-setting"><span data-copy="bufferLength">{{bufferLength}}</span><select id="buffer-setting"><option value="120" data-copy="twoMinutes">{{twoMinutes}}</option><option value="150" data-copy="initialMinutes" selected>{{initialMinutes}}</option><option value="300" data-copy="fiveMinutes">{{fiveMinutes}}</option></select></label>
+          <p data-copy="mobileText">{{mobileText}}</p>
+        </details>
+      </div>
+    </section>
+    <aside class="panel" aria-labelledby="orchestra-heading">
+      <div class="panel-head"><h2 id="orchestra-heading" data-copy="orchestra">{{orchestra}}</h2><button type="button" id="refresh" class="small-icon" title="{{dataCheck}}" data-label="dataCheck" aria-label="{{dataCheck}}">↻</button></div>
+      <dl class="counts"><div><dt data-copy="stations">{{stations}}</dt><dd id="total-count">0</dd></div><div><dt data-copy="greek">{{greek}}</dt><dd id="greek-count">0</dd></div><div><dt data-copy="international">{{international}}</dt><dd id="world-count">0</dd></div></dl>
+      <div id="station-list" class="station-list"><p data-copy="noRows">{{noRows}}</p></div>
+      <div id="station-details" class="details"><p data-copy="selectStation">{{selectStation}}</p></div>
+      <dl class="health"><div><dt data-copy="lastUpdate">{{lastUpdate}}</dt><dd id="last-update">—</dd></div><div><dt data-copy="nextUpdate">{{nextUpdate}}</dt><dd id="next-update">—</dd></div><div><dt data-copy="buffer">{{buffer}}</dt><dd id="buffer">—</dd></div><div><dt data-copy="status">{{status}}</dt><dd id="connection">—</dd></div></dl>
+    </aside>
+  </div>
+  <section aria-labelledby="reading-title"><h2 class="reading-title" id="reading-title" data-copy="readingTitle">{{readingTitle}}</h2><div class="reading">
+    <div class="reading-column">
+      <details id="about"><summary><span aria-hidden="true" class="reading-icon">◎</span><span data-copy="about">{{about}}</span></summary><div class="reading-body"><p data-copy="aboutText">{{aboutText}}</p></div></details>
+      <details id="how"><summary><span aria-hidden="true" class="reading-icon">↗</span><span data-copy="how">{{how}}</span></summary><div class="reading-body"><p data-copy="howText">{{howText}}</p><p class="reading-callout" data-copy="sequence">{{sequence}}</p><a class="reading-link" id="guide-link" href="@BASE@docs/GUIDE-EL.html" data-copy="fullGuide">{{fullGuide}}</a></div></details>
+      <details id="play-guide"><summary><span aria-hidden="true" class="reading-icon">◇</span><span data-copy="howPlay">{{howPlay}}</span></summary><div class="reading-body"><p data-copy="voyageHelp">{{voyageHelp}}</p><p data-copy="mobileText">{{mobileText}}</p><a class="reading-link" id="card-guide" href="@BASE@docs/GUIDE-EL.html" data-copy="fullGuide">{{fullGuide}}</a></div></details>
+      <details id="channels"><summary><span aria-hidden="true" class="reading-icon">♫</span><span data-copy="channelsTitle">{{channelsTitle}}</span></summary><div class="reading-body"><p data-copy="channelsBody">{{channelsBody}}</p></div></details>
+      <details id="randomness"><summary><span aria-hidden="true" class="reading-icon">∞</span><span data-copy="randomTitle">{{randomTitle}}</span></summary><div class="reading-body"><p data-copy="randomBody">{{randomBody}}</p></div></details>
+      <details id="leaderboard-info"><summary><span aria-hidden="true" class="reading-icon">≡</span><span data-copy="a1Rank">{{a1Rank}}</span></summary><div class="reading-body"><p data-copy="rankBody">{{rankBody}}</p><a class="reading-link" id="card-rank" href="@BASE@leaderboard.html" data-copy="a1Rank">{{a1Rank}}</a></div></details>
+      <details id="infinity"><summary><span aria-hidden="true" class="reading-icon">∞</span><span data-copy="infinity">{{infinity}}</span></summary><div class="reading-body"><p data-copy="infinityBody">{{infinityBody}}</p></div></details>
+    </div><div class="reading-column">
+      <details id="science"><summary><span aria-hidden="true" class="reading-icon">◉</span><span data-copy="science">{{science}}</span></summary><div class="reading-body"><p data-copy="scienceText">{{scienceText}}</p><p data-copy="disclaimer">{{disclaimer}}</p></div></details>
+      <details id="pythagoras"><summary><span aria-hidden="true" class="reading-icon">△</span><span data-copy="pythTitle">{{pythTitle}}</span></summary><div class="reading-body"><p data-copy="pythBody">{{pythBody}}</p><a class="reading-link" href="@BASE@docs/RESEARCH-EL.html" data-copy="a1Research">{{a1Research}}</a></div></details>
+      <details id="recordings"><summary><span aria-hidden="true" class="reading-icon">≈</span><span data-copy="seismicTitle">{{seismicTitle}}</span></summary><div class="reading-body"><p data-copy="seismicBody">{{seismicBody}}</p></div></details>
+      <details id="verification"><summary><span aria-hidden="true" class="reading-icon">✓</span><span data-copy="verification">{{verification}}</span></summary><div class="reading-body"><p data-copy="proofText">{{proofText}}</p>
+      <div class="proof"><button type="button" id="export" data-copy="export">{{export}}</button><label class="file-label"><span data-copy="verifyFile">{{verifyFile}}</span><input id="verify" type="file" accept="application/json,.json"></label></div><p id="proof-status" role="status"></p></div></details>
+      <details id="agents"><summary><span aria-hidden="true" class="reading-icon">✦</span><span data-copy="pyAgents">{{pyAgents}}</span></summary><div class="reading-body"><p data-copy="agentBody">{{agentBody}}</p><a class="reading-link" id="card-agents" href="@BASE@docs/AGENTS-EL.html" data-copy="pyAgents">{{pyAgents}}</a> <a class="reading-link" href="@BASE@rank/openapi.json">OpenAPI</a></div></details>
+      <details id="sources"><summary><span aria-hidden="true" class="reading-icon">↗</span><span data-copy="sources">{{sources}}</span></summary><div class="reading-body"><ul><li><a href="https://eida.gein.noa.gr/">NOA / EIDA</a> · <a href="https://doi.org/10.7914/SN/HL">HL</a> · <a href="https://doi.org/10.7914/SN/HT">HT</a></li><li><a href="https://service.earthscope.org/fdsnws/">EarthScope</a> · <a href="https://doi.org/10.7914/SN/IU">GSN / IU</a></li><li><a href="https://doi.org/10.15778/RESIF.CL">EPOS France / CL</a> · <a href="https://orfeus-eu.org/data/eida/">ORFEUS / EIDA</a></li><li><a href="https://doi.org/10.14470/TR560404">GEOFON / GFZ</a> · <a href="https://doi.org/10.7914/SN/CI">SCEDC / Caltech</a></li></ul><a class="reading-link" href="@BASE@docs/RESEARCH-EL.html" data-copy="a1Research">{{a1Research}}</a></div></details>
+      <details id="privacy"><summary><span aria-hidden="true" class="reading-icon">◇</span><span data-copy="privacy">{{privacy}}</span></summary><div class="reading-body"><p data-copy="privacyText">{{privacyText}}</p><p data-copy="rightsBody">{{rightsBody}}</p></div></details>
+    </div>
+  </div></section>
+  <div class="share-row"><button type="button" id="share" data-copy="share">{{share}}</button><a id="facebook-share" target="_blank" rel="noopener noreferrer">Facebook</a><a id="x-share" target="_blank" rel="noopener noreferrer">X</a><span id="share-status" role="status"></span></div>
+  <section class="support-area" aria-label="{{supportHeading}}" data-label="supportHeading">
+    <div class="support-cards">
+      <article class="support-card" id="support-creativity" hidden>
+        <h2 data-copy="creativity">{{creativity}}</h2>
+        <p data-copy="creativityText">{{creativityText}}</p>
+        <button type="button" class="support-action support-primary" id="donate-button" aria-expanded="false" aria-controls="donate" data-copy="donate">{{donate}}</button>
+      </article>
+      <article class="support-card" id="professional">
+        <h2 data-copy="solutions">{{solutions}}</h2>
+        <p class="support-subtitle" data-copy="solutionsSince">{{solutionsSince}}</p>
+        <p data-copy="solutionsText">{{solutionsText}}</p>
+        <a class="support-action" href="https://dos.gr/">dos.gr</a>
+      </article>
+    </div>
+    <details class="support-options" id="donate" hidden>
+      <summary data-copy="options">{{options}}</summary>
+      <div id="payment-options" class="payment-options"></div>
+      <p class="support-note" data-copy="supportNote">{{supportNote}}</p>
+    </details>
+  </section>
+</main>
+<footer>
+  <div class="footer-inner">
+    <div><a class="brand" href="#listen" aria-label="{{brand}}" data-label="brand"><img src="@BASE@assets/apple-touch-icon.png" width="34" height="34" alt=""><b data-copy="brand">{{brand}}</b></a><p data-copy="developed">{{developed}}</p><p><span data-copy="by">{{by}}</span> <a href="https://dos.gr/">dOs.Gr</a></p></div>
+    <div class="foot-links"><a id="foot-health" href="@BASE@health.html" data-copy="rankHealth">{{rankHealth}}</a><a id="foot-guide" href="@BASE@docs/GUIDE-EL.html" data-copy="howPlay">{{howPlay}}</a><a id="foot-rank" href="@BASE@leaderboard.html" data-copy="a1Rank">{{a1Rank}}</a><a id="foot-top" href="@BASE@leaderboard.html#top" data-copy="a1Top">{{a1Top}}</a><a id="foot-export" href="@BASE@leaderboard.html#downloads" data-copy="a1Download">{{a1Download}}</a><a id="foot-agent" href="@BASE@docs/AGENTS-EL.html" data-copy="pyAgents">{{pyAgents}}</a><a href="#sources" data-copy="sources">{{sources}}</a><a href="#donate" id="footer-donate" data-copy="donate">{{donate}}</a><a href="@BASE@rank/openapi.json">OpenAPI</a><a href="@BASE@docs/RESEARCH-EL.html" data-copy="a1Research">{{a1Research}}</a><a href="#privacy" data-copy="privacy">{{privacy}}</a><a href="@BASE@@README@" id="docs-link" data-copy="docs">{{docs}}</a><a href="@BASE@docs/GALLERY.html" data-copy="pyGallery">{{pyGallery}}</a><a href="@BASE@CHANGELOG.md" data-copy="changes">{{changes}}</a><a href="@BASE@docs/SEISMORADIO-PYTHAGORAS-source.zip" data-copy="code" download>{{code}}</a><a href="@BASE@docs/ASSETS.md" data-copy="licenses">{{licenses}}</a><a href="@BASE@LICENSE">AGPL v3</a><a href="@BASE@docs/LICENSE-CONTENT">CC BY-SA 4.0</a><a href="https://dos.gr/" data-copy="contact">{{contact}}</a><span>v1.0.0</span></div>
+    <p id="rank-status" role="status" hidden></p>
+    <section class="footer-credits">
+      <p><span data-copy="creatorCredit">{{creatorCredit}}</span> | <a href="https://lyk.gr/">Lyk.Gr</a></p>
+      <p data-copy="gptCredit">{{gptCredit}}</p>
+      <p>(ↄ) <a href="https://en.wikipedia.org/wiki/Copyleft">Copyleft</a> 2026–27 — <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a> / Λυκ · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+      <p class="repository">🔗 <a data-official-repository hidden>GitHub</a> <a href="https://github.com/dosgr/SEISMORADIO">SEISMORADIO v2.0.2 · GitHub</a> · <a href="https://dos.gr/seismoradio/">SEISMORADIO</a></p>
+      <a href="https://science.nasa.gov/earth/earth-observatory/" data-copy="credit">{{credit}}</a>
+    </section>
+  </div>
+</footer>
+<script src="@BASE@src/support-config.js"></script>
+<script type="module" src="@BASE@src/app.js?v=1.0.0"></script>
+<script type="module" src="@BASE@src/rank-health.mjs"></script>
+</body></html>

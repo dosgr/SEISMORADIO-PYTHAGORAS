@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+*.pyc
+api/.collector.lock
+api/*.tmp
+.DS_Store
+docs/SEISMORADIO-source.zip
+.env
+.env.*
+*.pem
+*.key
+api/latest.json

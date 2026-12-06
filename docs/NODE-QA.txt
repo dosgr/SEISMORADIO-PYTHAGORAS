@@ -1,0 +1,41 @@
+
+> seismoradio-pythagoras@0.1.0-prototype.1 test
+> node --test tests/*.test.mjs
+
+✔ strict validated archives, all modes and at least five international streams (1.258556ms)
+✔ partial coverage is rejected and stale inputs retain honest status (1.183012ms)
+✔ quiet and elevated Samos observations affect controlled musical outputs (53.814648ms)
+✔ evidence verifies raw bytes, feature values and rule-based notes (41.48589ms)
+✔ SeedLink framing retains only the original miniSEED bytes (0.533363ms)
+✔ 24h virtual musical clock, retained and recovered frames — ambient (256.59965ms)
+✔ 24h virtual musical clock, retained and recovered frames — symphony (371.356655ms)
+✔ 24h virtual musical clock, retained and recovered frames — space (976.885508ms)
+✔ Geometry and audition share the stored score, with deterministic and sensitive seeds (16.742674ms)
+✔ Every puzzle is solvable and invalid guesses fail across channels and archive selections (24.771815ms)
+✔ BigInt levels grow structurally, with bounded segments and validated page IDs (2.034805ms)
+✔ Agent checkpoint replay regrades answers, advances segments and rejects duplicate submissions (2.189989ms)
+ambient 24h section range 199.5 266.9 s; score gap 0.000 s
+symphony 24h section range 200.7 266.3 s; score gap 0.000 s
+space 24h section range 203.5 266.5 s; score gap 0.000 s
+traditional 24h section range 204.4 270.4 s; score gap 0.003 s
+bouzouki 24h section range 201.4 263.7 s; score gap 0.000 s
+✔ ambient keeps a lead, meter and theme through complete sections and seismic updates (332.023337ms)
+✔ symphony keeps a lead, meter and theme through complete sections and seismic updates (395.665262ms)
+✔ space keeps a lead, meter and theme through complete sections and seismic updates (610.531494ms)
+✔ traditional keeps a lead, meter and theme through complete sections and seismic updates (521.857584ms)
+✔ bouzouki keeps a lead, meter and theme through complete sections and seismic updates (434.059603ms)
+✔ updated measurements change performance details without changing the active form (2.386626ms)
+✔ measurement refresh keeps the committed timeline and does not extend late notes (1.934444ms)
+✔ current, 2.0.1 and 2.0.0 phrase evidence still verify from original miniSEED (63.144389ms)
+✔ production donations preserve enabled methods and keep PayPal hidden (7.918099ms)
+✔ one switch enables the existing production PayPal destination and QR (0.599874ms)
+✔ malformed or unexpected donation targets and remote QR sources are excluded (0.387694ms)
+✔ an outage retains actual last data and a new valid relay window recovers automatically (98.876391ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2653.009478

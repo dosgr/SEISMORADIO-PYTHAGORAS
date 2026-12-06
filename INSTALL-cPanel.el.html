@@ -1,0 +1,144 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="./src/style.css"><link rel="stylesheet" href="./src/information.css"><title>Εγκατάσταση Upload &amp; Extract · v1.0.0</title></head><body class="information">
+<a class="skip" href="#content">Μετάβαση στο περιεχόμενο</a><header class="top"><div class="top-inner">
+<a class="brand" href="./" target="_blank" rel="noopener noreferrer"><img src="./assets/apple-touch-icon.png" width="36" height="36" alt=""><b>Σεισμοράδιο Πυθαγόρας ∞</b></a>
+</div></header><main id="content" class="information-main"><section id="εγκατάσταση-upload--extract--v100" class="level1">
+<h1>Εγκατάσταση Upload &amp; Extract · v1.0.0</h1>
+<p><a href="INSTALL-cPanel.en.html" target="_blank" rel="noopener noreferrer">English installation guide</a> · <a
+href="health.html?lang=el" target="_blank" rel="noopener noreferrer">Έλεγχος εγκατάστασης</a></p>
+<section id="cpanel--whm-και-shared-hosting" class="level2">
+<h2>cPanel / WHM και shared hosting</h2>
+<ol type="1">
+<li>Κατέβασε το
+<code>SEISMORADIO-PYTHAGORAS-v1.0.0-cPanel-Install.zip</code>.</li>
+<li>Άνοιξε στο File Manager το Document Root του
+<code>pythagoras.dos.gr</code>. Ανέβασε το ZIP εκεί και πάτησε
+<strong>Extract</strong>. Το <code>index.html</code>, το
+<code>en/</code> και το <code>rank/</code> πρέπει να βρίσκονται ακριβώς
+μέσα στον φάκελο. Εμφάνισε τα κρυφά αρχεία ώστε να βεβαιωθείς ότι
+μεταφέρθηκαν τα <code>.htaccess</code>.</li>
+<li>Άνοιξε τη σελίδα. Στην ενότητα <strong>Έλεγχος εγκατάστασης</strong>
+εμφανίζεται η κατάσταση PHP και ιδιωτικής αποθήκευσης. Με κατάλληλο
+hosting ο πρώτος έλεγχος δημιουργεί αυτόματα τον ιδιωτικό φάκελο και
+ελέγχει εγγραφή, ανάγνωση και ατομική μετονομασία.</li>
+<li>Δοκίμασε με <code>?recordings=archive</code>, πάτησε
+<strong>Παιχνίδι</strong> και παίξε έναν γύρο. Για κατάταξη δοκίμασε
+<strong>Γύρος κατάταξης</strong>, δημοσίευση και απόσυρση. Τα Top 10
+ξεκινούν άδεια, μέχρι να δημοσιευτούν αποτελέσματα.</li>
+</ol>
+<p>Χρειάζεται ήδη ενεργή <strong>PHP 8.1+ 64-bit</strong>, με JSON,
+PCRE, Hash, Filter, <code>random_bytes</code>, <code>flock</code>,
+<code>fsync</code> και βασικές συναρτήσεις αρχείων διαθέσιμες. Προτίμησε
+υποστηριζόμενη έκδοση PHP, όπως 8.3 ή 8.4. Τα συνήθη πακέτα PHP τα
+παρέχουν. Αν εμφανιστεί PHP incompatible, άλλαξε την έκδοση από τον
+επιλογέα PHP του πίνακα. Χρειάζεται εγγράψιμος ιδιωτικός φάκελος και
+τοπικό filesystem όπου λειτουργούν flock και atomic rename. Για μεγάλες
+εξαγωγές χρειάζεται διαθέσιμος χώρος στον προσωρινό κατάλογο PHP. Το
+παιχνίδι, η μουσική και τα τοπικά ρεκόρ λειτουργούν και σε static
+hosting. Η κοινή κατάταξη και το απομακρυσμένο Agent API ενεργοποιούνται
+από την PHP.</p>
+<p>Η εγκατάσταση υποστηρίζει domain, subdomain ή υποφάκελο. Τα
+λειτουργικά URLs και τα API είναι σχετικά με τη θέση εγκατάστασης. Τα
+SEO metadata του έτοιμου ZIP έχουν επίσημη canonical διεύθυνση
+<code>https://pythagoras.dos.gr/</code>. Για άλλο domain, μπορείς
+προαιρετικά να αλλάξεις τις απόλυτες canonical/hreflang/Open Graph τιμές
+στα δύο HTML. Για το GitHub checkout, το προαιρετικό εργαλείο ανάπτυξης
+είναι
+<code>python3 tools/build_pages.py --base-url https://example.org/folder/</code>.
+Δεν χρειάζεται να το τρέξει ο εγκαταστάτης.</p>
+</section>
+<section id="ιδιωτική-αποθήκευση-και-επίλυση-προβλημάτων"
+class="level2">
+<h2>Ιδιωτική αποθήκευση και επίλυση προβλημάτων</h2>
+<p><strong>Προεπιλογή.</strong> Η PHP αναζητά φάκελο με όνομα
+<code>.pythagoras-…</code> στον γονέα του δημόσιου document root.
+Αναγνωρίζει το εξωτερικό <code>public_html</code> ακόμη και όταν το
+addon domain έχει δική του ρίζα πιο χαμηλά. Με την προεπιλεγμένη
+διαδρομή το πρώτο άνοιγμα αρκεί εφόσον το hosting επιτρέπει εγγραφή
+εκεί.</p>
+<p><strong>Αν το hosting περιορίζει την προεπιλεγμένη διαδρομή</strong>,
+δημιούργησε με το File Manager έναν κενό φάκελο δικό σου, έξω από τις
+ρίζες <strong>όλων</strong> των vhosts και aliases. Στο
+<code>rank/config.php</code> άλλαξε το <code>privatePath</code> από
+<code>null</code> σε απόλυτη διαδρομή του λογαριασμού σου. Η εφαρμογή
+δημιουργεί καταλόγους με δικαιώματα 0700 και αρχεία με 0600. Ορισμένες
+εγκαταστάσεις έχουν περιορισμό <code>open_basedir</code>, τον οποίο
+πρέπει να καλύπτει η ιδιωτική διαδρομή.</p>
+<p><strong>Εναλλακτικός προστατευμένος φάκελος.</strong> Αν επιτρέπεται
+εγγραφή μόνο μέσα στο web root, άφησε <code>privatePath</code> σε
+<code>null</code>, όρισε <code>allowProtectedWebroot</code> σε
+<code>true</code> και <code>publicOrigin</code> στο ακριβές HTTPS
+origin, π.χ. <code>https://example.org</code>. Η εφαρμογή δοκιμάζει
+πρώτα την εξωτερική διαδρομή. Σε αποτυχία εξετάζει αποκλειστικά το
+<code>rank/private-store/</code>. Πριν γράψει δεδομένα κάνει HTTPS
+έλεγχο με ένα γνωστό δημόσιο αρχείο και έναν αβλαβή ιδιωτικό δείκτη που
+πρέπει να επιστρέψει 403 ή 404. Αν ο δείκτης σερβίρεται ή το hosting δεν
+επιτρέπει το HTTPS self-check, η κατάταξη αρνείται να αρχικοποιηθεί.
+Απαιτείται επαληθεύσιμο HTTPS, δυνατότητα τοπικής εξερχόμενης σύνδεσης
+της PHP στο ίδιο hostname και διαθέσιμος PHP worker για το δεύτερο
+αίτημα. Το θετικό αποτέλεσμα επανελέγχεται κάθε πέντε λεπτά. Ο
+εξωτερικός φάκελος παραμένει η προτιμώμενη λύση.</p>
+<ul>
+<li><strong>Apache / LiteSpeed:</strong> Ο φάκελος
+<code>rank/private-store/</code> περιέχει <code>.htaccess</code> με
+<code>Require all denied</code>. Βεβαιώσου ότι ο server τιμά τον κανόνα.
+Η προαιρετική αναδιατύπωση των παλιών URLs καλύπτεται από mod_rewrite
+όπου υπάρχει. Το API χρησιμοποιεί απευθείας αρχεία
+<code>.php</code>.</li>
+<li><strong>Nginx / PHP-FPM:</strong> Τα αρχεία <code>.htaccess</code>
+δεν εφαρμόζονται. Χρησιμοποίησε το συνήθες PHP location του vhost.
+Πρόσθεσε κανόνες
+<code>location ^~ /rank/private-store/ { deny all; }</code>, αντίστοιχα
+για <code>rank/lib/</code> και <code>rank/corpus/</code>. Προσάρμοσε το
+prefix στον δικό σου φάκελο. Οι κανόνες <code>^~</code> πρέπει να
+προηγούνται σημασιολογικά του γενικού regex PHP. Για PHP requests το
+<code>SCRIPT_FILENAME</code> πρέπει να δείχνει στο πραγματικό υπάρχον
+αρχείο.</li>
+<li><strong>Plesk / DirectAdmin / Virtualmin:</strong> Χρησιμοποίησε τον
+document root του site, την ενεργή PHP και τον έλεγχο της εφαρμογής. Το
+αν εφαρμόζεται <code>.htaccess</code> εξαρτάται από τον web server που
+εξυπηρετεί το συγκεκριμένο αίτημα.</li>
+<li><strong>Προέλευση και διαπιστευτήρια:</strong> Αν υπάρχει proxy TLS
+και ο έλεγχος origin αποτυγχάνει, βάλε το πραγματικό HTTPS origin στο
+<code>publicOrigin</code>. Τα SDK στέλνουν Bearer και συμβατό βοηθητικό
+header για περιβάλλοντα όπου το FastCGI δεν προωθεί το Authorization.
+Δεν απαιτείται να ανοίξεις θύρα.</li>
+</ul>
+</section>
+<section id="backup-και-μεταφορά" class="level2">
+<h2>Backup και μεταφορά</h2>
+<ol type="1">
+<li>Όρισε προσωρινά <code>maintenance=true</code> στο
+<code>rank/config.php</code> και άφησε τα ενεργά αιτήματα να τελειώσουν.
+Η κοινή υπηρεσία επιστρέφει 503 και το προσωπικό παιχνίδι
+συνεχίζει.</li>
+<li>Από τον File Manager φτιάξε <strong>ιδιωτικό</strong> αντίγραφο
+ολόκληρου του φακέλου δεδομένων. Διατήρησε δικαιώματα ιδιοκτήτη. Οι
+<code>owners/</code> και <code>sessions/</code> περιέχουν κατατάξεις και
+ιδιωτικά διαπιστευτήρια σε μορφή hash. Τα <code>cache/</code> και
+<code>rate/</code> μπορούν να ξαναδημιουργηθούν. Μη χρησιμοποιείς
+δημόσιο σύνδεσμο για backup.</li>
+<li>Αντέγραψε την ίδια έκδοση της εφαρμογής στον νέο φάκελο ή server.
+Απόθεσε τα δεδομένα σε ιδιωτικό φάκελο και όρισε εκεί το
+<code>privatePath</code>. Προσάρμοσε <code>publicOrigin</code> αν είχε
+δηλωθεί. Άνοιξε <strong>Έλεγχο εγκατάστασης</strong>, άφησε
+<code>maintenance=false</code> και επιβεβαίωσε κατάταξη, εξαγωγή και
+Ανάκτηση συνεδρίας.</li>
+<li>Η μεταφορά περιλαμβάνει τα δεδομένα της PHP έκδοσης. Οι παλιές
+δοκιμαστικές καταχωρίσεις SQLite είναι χωριστό benchmark. Οι τοπικές
+προτιμήσεις και τα ιδιωτικά ρεκόρ του browser ακολουθούν το origin και
+την τοπική διαδρομή. Εξήγαγε πρώτα έργα που θέλεις να μεταφέρεις. Τα ήδη
+εκδοθέντα διαπιστευτήρια παραμένουν έγκυρα όταν μεταφέρεις ολόκληρη την
+ιδιωτική αποθήκευση, εντός της διάρκειας της συνεδρίας.</li>
+</ol>
+<p>Η εφαρμογή ανοίγει στη ρίζα του subdomain. Η αγγλική έκδοση βρίσκεται
+στο <code>en/</code>. Για δοκιμές σε άλλο υποφάκελο αρκεί ένα ξεχωριστό
+Extract και ο έλεγχος εγκατάστασης.</p>
+<p><a href="https://www.php.net/supported-versions.php" target="_blank" rel="noopener noreferrer">Ελεύθερα
+υποστηριζόμενες εκδόσεις PHP</a> · <a
+href="https://httpd.apache.org/docs/2.4/mod/mod_authz_core.html" target="_blank" rel="noopener noreferrer">Apache
+Require</a> · <a
+href="https://nginx.org/en/docs/http/ngx_http_access_module.html" target="_blank" rel="noopener noreferrer">Nginx
+access rules</a></p>
+</section>
+</section>
+</main></body></html>

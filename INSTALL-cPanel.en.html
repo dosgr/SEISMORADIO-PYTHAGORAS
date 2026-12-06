@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="./src/style.css"><link rel="stylesheet" href="./src/information.css"><title>Upload &amp; Extract installation · v1.0.0</title></head><body class="information">
+<a class="skip" href="#content">Skip to content</a><header class="top"><div class="top-inner">
+<a class="brand" href="./en/" target="_blank" rel="noopener noreferrer"><img src="./assets/apple-touch-icon.png" width="36" height="36" alt=""><b>Seismoradio Pythagoras ∞</b></a>
+</div></header><main id="content" class="information-main"><section id="upload--extract-installation--v100" class="level1">
+<h1>Upload &amp; Extract installation · v1.0.0</h1>
+<p><a href="INSTALL-cPanel.el.html" target="_blank" rel="noopener noreferrer">Ελληνικά</a> · <a
+href="health.html?lang=en" target="_blank" rel="noopener noreferrer">Installation check</a></p>
+<section id="cpanel--whm-and-shared-hosting" class="level2">
+<h2>cPanel / WHM and shared hosting</h2>
+<ol type="1">
+<li>Download
+<code>SEISMORADIO-PYTHAGORAS-v1.0.0-cPanel-Install.zip</code>.</li>
+<li>Open the document root of <code>pythagoras.dos.gr</code> in File
+Manager. Upload and extract the ZIP there. Put <code>index.html</code>,
+<code>en/</code> and <code>rank/</code> directly in that folder. Show
+hidden files so you can verify the <code>.htaccess</code> files survived
+extraction.</li>
+<li>Open the site and follow <strong>Installation check</strong>. It
+reports PHP and private-storage status. On compatible hosting the first
+check creates the private directories and tests writing, reading and
+atomic replacement.</li>
+<li>Try <code>?recordings=archive</code>, select <strong>Play</strong>
+and run a round. For rankings, try a <strong>Leaderboard run</strong>,
+opt-in publication and withdrawal. Public tables start empty until
+someone publishes a result.</li>
+</ol>
+<p>The host needs <strong>64-bit PHP 8.1+</strong>, with JSON, PCRE,
+Hash, Filter, <code>random_bytes</code>, <code>flock</code>,
+<code>fsync</code> and ordinary file functions available. Use a
+currently supported PHP release, such as 8.3 or 8.4. These functions are
+supplied by standard PHP packages. If PHP fails the check, select a
+compatible version in the hosting panel. A writable private directory on
+a local filesystem with working flock and atomic rename is required.
+Large exports also use PHP's writable temporary directory. Static
+hosting still plays the music, personal game and local records. The
+public leaderboard and remote Agent API use PHP.</p>
+<p>The runtime works on a domain, subdomain or subdirectory and uses
+relative app and API URLs. The release ZIP contains official
+canonical/hreflang/Open Graph values for
+<code>https://pythagoras.dos.gr/</code>. Adjust the two language pages'
+absolute SEO URLs for a different site if desired. The optional GitHub
+development command is
+<code>python3 tools/build_pages.py --base-url https://example.org/folder/</code>.
+It is unnecessary for installation.</p>
+</section>
+<section id="private-storage-and-troubleshooting" class="level2">
+<h2>Private storage and troubleshooting</h2>
+<p><strong>Default.</strong> PHP places a <code>.pythagoras-…</code>
+directory in the parent of the public document root. It also detects an
+enclosing <code>public_html</code> when an addon domain's document root
+is nested below it. On hosting that allows writing there, opening the
+page is enough.</p>
+<p><strong>If hosting restricts the default path</strong>, create an
+empty 0700 directory in your hosting account outside the roots of
+<strong>all</strong> virtual hosts and aliases. Set its absolute path as
+<code>privatePath</code> in <code>rank/config.php</code>. The app
+creates private directories with mode 0700 and files with mode 0600. The
+hosting <code>open_basedir</code> setting must allow the selected
+directory.</p>
+<p><strong>Protected web-root fallback.</strong> If the account can only
+write within the web root, leave <code>privatePath</code> set to
+<code>null</code>, set <code>allowProtectedWebroot</code> to
+<code>true</code> and set <code>publicOrigin</code> to the exact HTTPS
+origin, such as <code>https://example.org</code>. The app tries outside
+storage first, then considers only <code>rank/private-store/</code>.
+Before storing records it performs an HTTPS check that compares a known
+public file with a harmless private canary, which must receive HTTP 403
+or 404. A publicly served canary or an unavailable self-check prevents
+initialization. This mode needs trusted TLS, PHP outbound access to the
+same hostname and a free PHP worker for the second request. Successful
+verification expires after five minutes. Prefer storage outside the web
+root.</p>
+<ul>
+<li><strong>Apache / LiteSpeed:</strong> Keep <code>.htaccess</code>
+under <code>rank/private-store/</code> with
+<code>Require all denied</code> and verify the host honors it. Optional
+aliases for the old extensionless API are handled by mod_rewrite when
+available. The packaged clients use direct <code>.php</code>
+endpoints.</li>
+<li><strong>Nginx / PHP-FPM:</strong> Nginx ignores
+<code>.htaccess</code>. Use the host's normal PHP location. Add
+<code>location ^~ /rank/private-store/ { deny all; }</code> and
+equivalent rules for <code>rank/lib/</code> and
+<code>rank/corpus/</code>. Match the installed URL prefix. The
+<code>^~</code> rules take precedence over a generic PHP regex location.
+PHP requests must receive a <code>SCRIPT_FILENAME</code> pointing to an
+existing file.</li>
+<li><strong>Plesk / DirectAdmin / Virtualmin:</strong> Use the site's
+document root and active PHP configuration, then open the app's
+installation check. Whether <code>.htaccess</code> applies depends on
+which web server handles that request.</li>
+<li><strong>Origins and tokens:</strong> For an HTTPS proxy with origin
+errors, set the exact public HTTPS origin in <code>publicOrigin</code>.
+SDKs send Bearer and a compatible fallback header for hosting that drops
+Authorization. The installation uses the existing HTTP/HTTPS ports.</li>
+</ul>
+</section>
+<section id="backup-and-migration" class="level2">
+<h2>Backup and migration</h2>
+<ol type="1">
+<li>Set <code>maintenance=true</code> in <code>rank/config.php</code>
+and let outstanding requests finish. Shared endpoints return 503 while
+personal play continues.</li>
+<li>Back up the entire private data directory with File Manager and keep
+the package private. <code>owners/</code> and <code>sessions/</code>
+contain public best scores and private credential hashes.
+<code>cache/</code> and <code>rate/</code> may be recreated. Preserve
+ownership and private permissions.</li>
+<li>Extract the same app version at the new location. Copy data outside
+HTTP access, point <code>privatePath</code> at it and update
+<code>publicOrigin</code> if set. Turn maintenance off, open
+<strong>Installation check</strong>, then verify a leaderboard read,
+export and session resume.</li>
+<li>The file store migrates the PHP edition's data. Earlier SQLite
+prototype results belong to a separate benchmark. Browser preferences
+and local personal records stay scoped to the origin and local path.
+Export artworks before moving if you want to carry them over.
+Credentials copied with the complete private store remain usable within
+the session's validity window.</li>
+</ol>
+<p>The application opens at the subdomain root, with English at
+<code>en/</code>. To try another subdirectory, use a separate extraction
+and run the installation check.</p>
+<p><a href="https://www.php.net/supported-versions.php" target="_blank" rel="noopener noreferrer">Supported PHP
+releases</a> · <a
+href="https://httpd.apache.org/docs/2.4/mod/mod_authz_core.html" target="_blank" rel="noopener noreferrer">Apache
+authorization</a> · <a
+href="https://nginx.org/en/docs/http/ngx_http_access_module.html" target="_blank" rel="noopener noreferrer">Nginx
+access rules</a></p>
+</section>
+</section>
+</main></body></html>

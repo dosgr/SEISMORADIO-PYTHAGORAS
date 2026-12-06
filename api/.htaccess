@@ -1,0 +1,6 @@
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=8, stale-while-revalidate=12"
+</IfModule>

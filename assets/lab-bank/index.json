@@ -1,0 +1,1120 @@
+{
+  "piano": [
+    {
+      "root": 45,
+      "file": "piano-45-0-A2.mp3",
+      "layer": 0,
+      "source": "https://raw.githubusercontent.com/Tonejs/audio/master/salamander/A2.mp3",
+      "filename": "A2.mp3",
+      "license": "CC-BY-3.0",
+      "inputSha256": "20601d890f44a3c22499c7b61f52e571795df1fe5a01fac553dded7b6379e1d4",
+      "sha256": "5eb4209b912f1af29d4e9f24539c4ac6f784f686640ccd2d728a6e02054400e3"
+    },
+    {
+      "root": 48,
+      "file": "piano-48-0-C3.mp3",
+      "layer": 0,
+      "source": "https://raw.githubusercontent.com/Tonejs/audio/master/salamander/C3.mp3",
+      "filename": "C3.mp3",
+      "license": "CC-BY-3.0",
+      "inputSha256": "bb70dd921d81b3dda561c19b5c029292ae5a6fba1947e364bf274218ce19a9d1",
+      "sha256": "d629359f3ae5d68d8b0cc4e0b3a317fc152212edf83cf4693884103836ee7f0f"
+    },
+    {
+      "root": 51,
+      "file": "piano-51-0-Ds3.mp3",
+      "layer": 0,
+      "source": "https://raw.githubusercontent.com/Tonejs/audio/master/salamander/Ds3.mp3",
+      "filename": "Ds3.mp3",
+      "license": "CC-BY-3.0",
+      "inputSha256": "4fe73ea3f2c59a1dbfb35cff1d9d8a9e38cb12ef39a91a13083729544cdafed5",
+      "sha256": "3542817f8cc3542336549c1907e80826cf0e407e868e7b654c12e8edcbb9a9fa"
+    },
+    {
+      "root": 54,
+      "file": "piano-54-0-Fs3.mp3",
+      "layer": 0,
+      "source": "https://raw.githubusercontent.com/Tonejs/audio/master/salamander/Fs3.mp3",
+      "filename": "Fs3.mp3",
+      "license": "CC-BY-3.0",
+      "inputSha256": "960fefd90f56608b7edf958dadfeca893cff5744ab9034d61e419401fe45ce9c",
+      "sha256": "d74010c414cac16087149562959b069a70f3ae8c45cd4851320314e69d1fb68f"
+    },
+    {
+      "root": 57,
+      "file": "piano-57-0-A3.mp3",
+      "layer": 0,
+      "source": "https://raw.githubusercontent.com/Tonejs/audio/master/salamander/A3.mp3",
+      "filename": "A3.mp3",
+      "license": "CC-BY-3.0",
+      "inputSha256": "8e108fe228e34e32f6b4e61efff732eec53058a9e6f05a8d8e719598b132c4f9",
+      "sha256": "d53e60328bfcb426c3eefacf54438cecd5ef59f32f237e897d62345f96fa42c2"
+    },
+    {
+      "root": 60,
+      "file": "piano-60-0-C4.mp3",
+      "layer": 0,
+      "source": "https://raw.githubusercontent.com/Tonejs/audio/master/salamander/C4.mp3",
+      "filename": "C4.mp3",
+      "license": "CC-BY-3.0",
+      "inputSha256": "689eaa4c2fd7f29a2cc0e386eec462156d523a87d701269e5e2458e66056f4f6",
+      "sha256": "05abcee0354d1ed017c9826366379c3e42c88fc32985c15f92e0c62e70b74020"
+    },
+    {
+      "root": 63,
+      "file": "piano-63-0-Ds4.mp3",
+      "layer": 0,
+      "source": "https://raw.githubusercontent.com/Tonejs/audio/master/salamander/Ds4.mp3",
+      "filename": "Ds4.mp3",
+      "license": "CC-BY-3.0",
+      "inputSha256": "663e8bb3e2d0fa23a30526dcd7ab0e42609c193c07025647ef46badcf81ec211",
+      "sha256": "b26090829417527dcc04c4aa0fbdba0ffe7b86b5a9d0290949af3cbd10cfb9ac"
+    },
+    {
+      "root": 66,
+      "file": "piano-66-0-Fs4.mp3",
+      "layer": 0,
+      "source": "https://raw.githubusercontent.com/Tonejs/audio/master/salamander/Fs4.mp3",
+      "filename": "Fs4.mp3",
+      "license": "CC-BY-3.0",
+      "inputSha256": "613652f5c96e35736ce6a46bc4ddb6ba1076d1fb16a35a4c22c14e67efdde57c",
+      "sha256": "dad61c5a5908ccf5ad15e310432a78f1f7330c4346d5937a752c9cc0159b97bb"
+    },
+    {
+      "root": 69,
+      "file": "piano-69-0-A4.mp3",
+      "layer": 0,
+      "source": "https://raw.githubusercontent.com/Tonejs/audio/master/salamander/A4.mp3",
+      "filename": "A4.mp3",
+      "license": "CC-BY-3.0",
+      "inputSha256": "a62df24a2c84cea8d18c1fa8aca7c18c877ba2b76a00a591256fa74d3ce54ac3",
+      "sha256": "9aa2c9914be20a01eb738394aaf914179821af67f7c1762dd68a213be65b6167"
+    },
+    {
+      "root": 72,
+      "file": "piano-72-0-C5.mp3",
+      "layer": 0,
+      "source": "https://raw.githubusercontent.com/Tonejs/audio/master/salamander/C5.mp3",
+      "filename": "C5.mp3",
+      "license": "CC-BY-3.0",
+      "inputSha256": "2f5b0f7422063010fb379e684bfdf2daa3911dcd2251413d79fa2a53029fdc30",
+      "sha256": "95011201a404cb76dc1f7c592870f1032c6e547a4342129d5e106028b5c6d203"
+    },
+    {
+      "root": 75,
+      "file": "piano-75-0-Ds5.mp3",
+      "layer": 0,
+      "source": "https://raw.githubusercontent.com/Tonejs/audio/master/salamander/Ds5.mp3",
+      "filename": "Ds5.mp3",
+      "license": "CC-BY-3.0",
+      "inputSha256": "bf71096e653ab7ceca3914b9fd44d8c27fe83c162564c5db34bd06b94eb14b8c",
+      "sha256": "ebcc65783906d08ee1813459d56715fa1c4de51cb43497e145a3112ae4d1d225"
+    },
+    {
+      "root": 78,
+      "file": "piano-78-0-Fs5.mp3",
+      "layer": 0,
+      "source": "https://raw.githubusercontent.com/Tonejs/audio/master/salamander/Fs5.mp3",
+      "filename": "Fs5.mp3",
+      "license": "CC-BY-3.0",
+      "inputSha256": "ed2fdf543274ea72ddd4eb634a16356531a5f4040b2a60d34fb12a5c72cbf22f",
+      "sha256": "6ce821e259d6b575c71329c1d20c06fe8391d0da07e2d0c6d67c7b102192e871"
+    },
+    {
+      "root": 81,
+      "file": "piano-81-0-A5.mp3",
+      "layer": 0,
+      "source": "https://raw.githubusercontent.com/Tonejs/audio/master/salamander/A5.mp3",
+      "filename": "A5.mp3",
+      "license": "CC-BY-3.0",
+      "inputSha256": "9e5cee1fe9cf68b7193623d46a27c8956e572c1ff234ca0e11599b556050dec6",
+      "sha256": "7c5b6692685f40cb1cdeb78391256d9504d9952480a69effbc716796767bdca0"
+    },
+    {
+      "root": 84,
+      "file": "piano-84-0-C6.mp3",
+      "layer": 0,
+      "source": "https://raw.githubusercontent.com/Tonejs/audio/master/salamander/C6.mp3",
+      "filename": "C6.mp3",
+      "license": "CC-BY-3.0",
+      "inputSha256": "0d3232edd13ba69fd5caf4a295060ae0fd533b8a1433ae0a038644d70715c907",
+      "sha256": "235a8fa1713a5ff6c4422671392275e3561481b2ffa2495a7397ec0544e91fa6"
+    }
+  ],
+  "harp": [
+    {
+      "root": 55,
+      "file": "harp-55-1-G3_mf1.mp3",
+      "layer": 1,
+      "source": "https://freepats.zenvoid.org/OrchestralStrings/harp.html",
+      "filename": "G3_mf1.flac",
+      "license": "CC0-1.0",
+      "inputSha256": "afea37036cf8987d6b7a21684fbff9ed24a3287245889e2886c7379d53a21bb4",
+      "sha256": "77672fd8e15cc020921a233373a61079d256dac0709568c6c8289924cc083a01"
+    },
+    {
+      "root": 55,
+      "file": "harp-55-4-G3_f1.mp3",
+      "layer": 4,
+      "source": "https://freepats.zenvoid.org/OrchestralStrings/harp.html",
+      "filename": "G3_f1.flac",
+      "license": "CC0-1.0",
+      "inputSha256": "f0d3480eaa6b784068e59a9d40443448280e8ac55945db88915e3a40e6a65078",
+      "sha256": "148f6cfebed5195ea8e5f5cd81535b272ab0075db0c74ffa7f386a7c9efddcb6"
+    },
+    {
+      "root": 62,
+      "file": "harp-62-1-D4_mf1.mp3",
+      "layer": 1,
+      "source": "https://freepats.zenvoid.org/OrchestralStrings/harp.html",
+      "filename": "D4_mf1.flac",
+      "license": "CC0-1.0",
+      "inputSha256": "ec8057967159ece1046554a40c3ad24fad493acc274f703b54f69b357be3b972",
+      "sha256": "c0617051f23230443636a9f65f21aaa337cc949b26ad0ea941bdddd57255bbe6"
+    },
+    {
+      "root": 65,
+      "file": "harp-65-1-F4_mf1.mp3",
+      "layer": 1,
+      "source": "https://freepats.zenvoid.org/OrchestralStrings/harp.html",
+      "filename": "F4_mf1.flac",
+      "license": "CC0-1.0",
+      "inputSha256": "b4b80d6d85306260d797e1fd3bbc3e79ed39f27e18baf77018b219589096f177",
+      "sha256": "9592792bbf8930d3d168d9d6e5a8135e90fb1483ef1191b3b7ac52bb1879dc8b"
+    },
+    {
+      "root": 65,
+      "file": "harp-65-4-F4_f1.mp3",
+      "layer": 4,
+      "source": "https://freepats.zenvoid.org/OrchestralStrings/harp.html",
+      "filename": "F4_f1.flac",
+      "license": "CC0-1.0",
+      "inputSha256": "e12f6e98f3737aecf304312e32fc413f2a42afa3d96c2434c9c9e50befd82187",
+      "sha256": "5dd37b77de1e217fdf321efe2b34615d09dfba8b169cd37514efa88e71290a8c"
+    },
+    {
+      "root": 72,
+      "file": "harp-72-4-C5_f1.mp3",
+      "layer": 4,
+      "source": "https://freepats.zenvoid.org/OrchestralStrings/harp.html",
+      "filename": "C5_f1.flac",
+      "license": "CC0-1.0",
+      "inputSha256": "6a94d5e4c63544e18cc66133bffec8bbbd2d1cc5dc2668327f3e2d8d094c1c30",
+      "sha256": "51bf2c0744a2ca2c284c06266322d939003be9e52fda9ef9be03125f40346d80"
+    },
+    {
+      "root": 79,
+      "file": "harp-79-1-G5_mf1.mp3",
+      "layer": 1,
+      "source": "https://freepats.zenvoid.org/OrchestralStrings/harp.html",
+      "filename": "G5_mf1.flac",
+      "license": "CC0-1.0",
+      "inputSha256": "36a8dbffba6f40e0918b36fd87e9f482e3ba70422734d3e2133a7b879f1225a4",
+      "sha256": "5718b309db6a86558f7ebbf381e24a86e5267da31df4b62f9b4d2cce1a53db23"
+    },
+    {
+      "root": 79,
+      "file": "harp-79-4-G5_f1.mp3",
+      "layer": 4,
+      "source": "https://freepats.zenvoid.org/OrchestralStrings/harp.html",
+      "filename": "G5_f1.flac",
+      "license": "CC0-1.0",
+      "inputSha256": "6f20f32389677187841591ca2837c4a339d8076a396bb04daea9305b9fbaccc8",
+      "sha256": "54c1cb6ddd259bf77162e53b48d8a76d85108281d2aabe038cd03365069f343d"
+    },
+    {
+      "root": 86,
+      "file": "harp-86-1-D6_mf1.mp3",
+      "layer": 1,
+      "source": "https://freepats.zenvoid.org/OrchestralStrings/harp.html",
+      "filename": "D6_mf1.flac",
+      "license": "CC0-1.0",
+      "inputSha256": "1bc51098bed12892641c3fad6afa0eeb8d9c680d9c5ed39173525538ea3f3038",
+      "sha256": "8205a74a11109a2fb9ccfa451f3d2f761d24d157bc05c09273edcdae72138b6b"
+    },
+    {
+      "root": 86,
+      "file": "harp-86-4-D6_f1.mp3",
+      "layer": 4,
+      "source": "https://freepats.zenvoid.org/OrchestralStrings/harp.html",
+      "filename": "D6_f1.flac",
+      "license": "CC0-1.0",
+      "inputSha256": "643ab27edd97a81f9978e54b53034a77a66682581f788c15a34cd1a764062536",
+      "sha256": "7ca05661d39dbb9945a08c181cae404cc442418a2a43a0978153fc3f17ebad93"
+    }
+  ],
+  "cello": [
+    {
+      "root": 38,
+      "file": "cello-38-1-susvib_D2_v1_1.mp3",
+      "layer": 1,
+      "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_D2_v1_1.wav",
+      "filename": "susvib_D2_v1_1.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "e8640dec9febc6e39fcf06b19d2c95a85d5ff8c38f13c9879e69f551eaf38ab8",
+      "sha256": "4657eb04214d9bf3e3f603c0688c3d1d3101158c099161441d3250d22617c8eb",
+      "loopStart": 0.55,
+      "loopEnd": 2.1
+    },
+    {
+      "root": 38,
+      "file": "cello-38-3-susvib_D2_v3_1.mp3",
+      "layer": 3,
+      "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_D2_v3_1.wav",
+      "filename": "susvib_D2_v3_1.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "fc946615cd6550570c8f05d61c0d59b9079bf9daba8bf25be7943487fea5a7ae",
+      "sha256": "e87991678c817ddf57ff97f194c7e30752213adfab47b2eeae51971f30981f97",
+      "loopStart": 0.55,
+      "loopEnd": 2.1
+    },
+    {
+      "root": 41,
+      "file": "cello-41-1-susvib_F2_v1_1.mp3",
+      "layer": 1,
+      "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_F2_v1_1.wav",
+      "filename": "susvib_F2_v1_1.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "162054eab4ba118924f8f8986cf1b17ccfd65211d1945743ffbae30b4953f901",
+      "sha256": "390bead3b3d3f158483c813b69cea6941f0f5701379f7364af82dc1f40e7b28f",
+      "loopStart": 0.55,
+      "loopEnd": 2.1
+    },
+    {
+      "root": 41,
+      "file": "cello-41-3-susvib_F2_v3_1.mp3",
+      "layer": 3,
+      "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_F2_v3_1.wav",
+      "filename": "susvib_F2_v3_1.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "d965197faf2e6ab8675f1d65505e5ba934a5ab769412d314bad94133e18f24d0",
+      "sha256": "f5a5c1e434cf67a2c529caaed6953952d56f8bd548388b67cc50f7ca7d67cc25",
+      "loopStart": 0.55,
+      "loopEnd": 2.1
+    },
+    {
+      "root": 45,
+      "file": "cello-45-1-susvib_A2_v1_1.mp3",
+      "layer": 1,
+      "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_A2_v1_1.wav",
+      "filename": "susvib_A2_v1_1.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284",
+      "sha256": "146ff36fa03048c5d0e8a6d77e1927c6fd28c620d0600b54762265cc7da20acb",
+      "loopStart": 0.55,
+      "loopEnd": 2.1
+    },
+    {
+      "root": 45,
+      "file": "cello-45-3-susvib_A2_v3_1.mp3",
+      "layer": 3,
+      "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_A2_v3_1.wav",
+      "filename": "susvib_A2_v3_1.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "b7f226f19b9616abe5fa4a27ef50116667e19eb0127f30eacfa6d1a83e9149f0",
+      "sha256": "65b39819cadc9eefe4483c174bc72e03764afcd4b4d763fa41412a4860fbca4c",
+      "loopStart": 0.55,
+      "loopEnd": 2.1
+    },
+    {
+      "root": 48,
+      "file": "cello-48-1-susvib_C3_v1_1.mp3",
+      "layer": 1,
+      "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_C3_v1_1.wav",
+      "filename": "susvib_C3_v1_1.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "a614ee7ca821b44660236e47b89620cf914ec6ad27a99bc0d9764f47dbe512e1",
+      "sha256": "9a3a00200cf91bac45cb2d2377d8bacb2ddb0d5e50329167838eb0f01b189a93",
+      "loopStart": 0.55,
+      "loopEnd": 2.1
+    },
+    {
+      "root": 48,
+      "file": "cello-48-3-susvib_C3_v3_1.mp3",
+      "layer": 3,
+      "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_C3_v3_1.wav",
+      "filename": "susvib_C3_v3_1.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "51e884d54eea3bf4ba7ee35289a09f15ddb6a52cd849248d01bf18477ccbd07b",
+      "sha256": "d42057b224ab28eb54909c979a948802454127b5b1e8420b91c898e4bb1e600c",
+      "loopStart": 0.55,
+      "loopEnd": 2.1
+    },
+    {
+      "root": 52,
+      "file": "cello-52-1-susvib_E3_v1_1.mp3",
+      "layer": 1,
+      "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_E3_v1_1.wav",
+      "filename": "susvib_E3_v1_1.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "d2f961e30bf64021cf4acbd88e0e7a1fd1840943ae78c62a711bcce3d109216e",
+      "sha256": "1db20160859426f6aae190e6e345e03293e8893e162ea20da41f61a3342a1a5a",
+      "loopStart": 0.55,
+      "loopEnd": 2.1
+    },
+    {
+      "root": 52,
+      "file": "cello-52-3-susvib_E3_v3_1.mp3",
+      "layer": 3,
+      "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_E3_v3_1.wav",
+      "filename": "susvib_E3_v3_1.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "24a7ffdc23087026c4ef2d421441253c71490df9cf0757e93ffb14b4e61481ef",
+      "sha256": "ea58112d8a1de23a909373b8bfbb93d30ba15d54e41cf9cd0e23ab0df046b5d8",
+      "loopStart": 0.55,
+      "loopEnd": 2.1
+    },
+    {
+      "root": 55,
+      "file": "cello-55-1-susvib_G3_v1_1.mp3",
+      "layer": 1,
+      "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_G3_v1_1.wav",
+      "filename": "susvib_G3_v1_1.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "8d658346b8d2054fd534b3222b5d7a23196d22a83a68c3a04ffb76b21853a3db",
+      "sha256": "897313f80a82a81aa7722470a9b40747ac06c17f36edf8ef8725bf9b5070eb2f",
+      "loopStart": 0.55,
+      "loopEnd": 2.1
+    },
+    {
+      "root": 55,
+      "file": "cello-55-3-susvib_G3_v3_1.mp3",
+      "layer": 3,
+      "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_G3_v3_1.wav",
+      "filename": "susvib_G3_v3_1.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "17df597c259a849870aa25e9fbfa6093371851f83ba7b9deb9cb9e1ec11463a7",
+      "sha256": "727328d3c05a9e987a482b52b5e8c8938aadc64f783297da7554d52eed98fb98",
+      "loopStart": 0.55,
+      "loopEnd": 2.1
+    },
+    {
+      "root": 59,
+      "file": "cello-59-1-susvib_B3_v1_1.mp3",
+      "layer": 1,
+      "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_B3_v1_1.wav",
+      "filename": "susvib_B3_v1_1.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "bd25d66c1c4e73f5827bf3b931244e51ec8388594d8004529a762be81258097f",
+      "sha256": "3c62b108d5edcfe02fe5b7d7ee854dd1e4e0f7d7cccb9abeb635cf5ea9f72e46",
+      "loopStart": 0.55,
+      "loopEnd": 2.1
+    },
+    {
+      "root": 59,
+      "file": "cello-59-3-susvib_B3_v3_1.mp3",
+      "layer": 3,
+      "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_B3_v3_1.wav",
+      "filename": "susvib_B3_v3_1.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "1c8b571516ac503df871bbea74756dfc3813b4bc10a76921d231afb0175cdbf1",
+      "sha256": "efbf91a4174dcdd1100852884bc27fa15982ebd76b7384672ef50e75cfa45126",
+      "loopStart": 0.55,
+      "loopEnd": 2.1
+    },
+    {
+      "root": 62,
+      "file": "cello-62-1-susvib_D4_v1_1.mp3",
+      "layer": 1,
+      "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_D4_v1_1.wav",
+      "filename": "susvib_D4_v1_1.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "b4aa3a7fec1f0e783fa560f493868c17045feb271738e3d6834d1b00594b1c38",
+      "sha256": "033c48d21d2a5b1234f1ab030ae80d531e2fdff41d97390079f72552f0c572c2",
+      "loopStart": 0.55,
+      "loopEnd": 2.1
+    },
+    {
+      "root": 62,
+      "file": "cello-62-3-susvib_D4_v3_1.mp3",
+      "layer": 3,
+      "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_D4_v3_1.wav",
+      "filename": "susvib_D4_v3_1.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "2ea7f580738dbcf143b9c9f72703071aa7a8f6bfa33cdd2c2e5da961df1805bb",
+      "sha256": "dad56ba5e66054ddaaed10f50f2eb6c201bc2c5a11d483e78cf1269676d26ec2",
+      "loopStart": 0.55,
+      "loopEnd": 2.1
+    },
+    {
+      "root": 65,
+      "file": "cello-65-1-susvib_F4_v1_1.mp3",
+      "layer": 1,
+      "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_F4_v1_1.wav",
+      "filename": "susvib_F4_v1_1.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "a9888547b4b684c7649a882e693d61964848f18401a18e4646a8449b40c08bad",
+      "sha256": "35303666a175ae5d12e15fec45f45640a46130aecc7e523fb6c845b71fe2a2d5",
+      "loopStart": 0.55,
+      "loopEnd": 2.1
+    },
+    {
+      "root": 65,
+      "file": "cello-65-3-susvib_F4_v3_1.mp3",
+      "layer": 3,
+      "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_F4_v3_1.wav",
+      "filename": "susvib_F4_v3_1.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "24ea4a0f892cb60c4a52d6a5b1ef8281e4e9a9f78b5f938e078da7cbbfd5ba19",
+      "sha256": "4c4495f248186f6335c4a755dd3d4d0c2c22ea5cb8e7b0a0a7a797499de712b0",
+      "loopStart": 0.55,
+      "loopEnd": 2.1
+    }
+  ],
+  "clarinet": [
+    {
+      "root": 50,
+      "file": "clarinet-50-0-D3.mp3",
+      "layer": 0,
+      "source": "https://freepats.zenvoid.org/Reed/clarinet.html",
+      "filename": "D3.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "67c5f96244078779cb88e948e8b6a6ffbcc3b4d96d7acb7e2fa12243f11a1535",
+      "sha256": "af05dfb3436e0d2066cad36dcc0c78eb94f6db060f1768718e181db236aab8ea"
+    },
+    {
+      "root": 53,
+      "file": "clarinet-53-0-F3.mp3",
+      "layer": 0,
+      "source": "https://freepats.zenvoid.org/Reed/clarinet.html",
+      "filename": "F3.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "2a726a6bc61ab421f4a4590e2180f2d0403fd77cb52cf8facdc057b1cab5021d",
+      "sha256": "5789143dbd2b64283d120fefcd621f997a8c8d81c1f23deeb46e7d57d7e87e76"
+    },
+    {
+      "root": 58,
+      "file": "clarinet-58-0-Bb3.mp3",
+      "layer": 0,
+      "source": "https://freepats.zenvoid.org/Reed/clarinet.html",
+      "filename": "Bb3.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "f4353478e4ddd0ce26a34aa5fd164cdbbf971e0cea0ffa52e18fd265758fb427",
+      "sha256": "184bb42fe31448ea29fd51a987cda7572757bdc36d4872d826aca772ac519d83"
+    },
+    {
+      "root": 62,
+      "file": "clarinet-62-0-D4.mp3",
+      "layer": 0,
+      "source": "https://freepats.zenvoid.org/Reed/clarinet.html",
+      "filename": "D4.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "dfd80224df466dcae32b23791214f27e1f0aec179c593700723f3b726b05ca76",
+      "sha256": "a8d7d6ba05b35164a0234eecac5c8b4f40896f57794fce278f43fd584d939fe2"
+    },
+    {
+      "root": 65,
+      "file": "clarinet-65-0-F4.mp3",
+      "layer": 0,
+      "source": "https://freepats.zenvoid.org/Reed/clarinet.html",
+      "filename": "F4.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "c174923ce98e187209ae492c7c4ee322f4e204f55d1bf7ca1d60d869c8719132",
+      "sha256": "50508330fa82c301a5ee43f1e62128ac21ddc8f457b3b75f8afc601c6a904409"
+    },
+    {
+      "root": 70,
+      "file": "clarinet-70-0-Bb4.mp3",
+      "layer": 0,
+      "source": "https://freepats.zenvoid.org/Reed/clarinet.html",
+      "filename": "Bb4.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "c8b2b5e6c5e960129d7d7a70f16dcaedd69cd7d2308eb848e0545045119d1c9b",
+      "sha256": "fd78fcb83441a7400e71560cf195689eec6cb8401491c4455ccfdc59e38ebaf6"
+    },
+    {
+      "root": 74,
+      "file": "clarinet-74-0-D5.mp3",
+      "layer": 0,
+      "source": "https://freepats.zenvoid.org/Reed/clarinet.html",
+      "filename": "D5.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "ba7340fe96231c1f4f420fd3781c26297a547c514821897befc2ec6308b42148",
+      "sha256": "167262a104b31be9233a5ab37d0fdfdce4c5b766be40d5a5fd3c6d7736542df2"
+    },
+    {
+      "root": 77,
+      "file": "clarinet-77-0-F5.mp3",
+      "layer": 0,
+      "source": "https://freepats.zenvoid.org/Reed/clarinet.html",
+      "filename": "F5.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "d1469ad09c4c1655b3875861de92f2ebc45f5b04e00599b1cd3413a24b73fd04",
+      "sha256": "c77011dcebf80ac223fa1598909163c45b6fa9bd60bf1426b323ae897ad3842f"
+    },
+    {
+      "root": 82,
+      "file": "clarinet-82-0-Bb5.mp3",
+      "layer": 0,
+      "source": "https://freepats.zenvoid.org/Reed/clarinet.html",
+      "filename": "Bb5.wav",
+      "license": "CC0-1.0",
+      "inputSha256": "463eda20e33b908ec581d7b08c2ac041f699ac04319045ff2cd63bddda5d7eba",
+      "sha256": "89d9eb29a3532046c07760ddd3076570b5204b0da7c442cfc6973416c7fd0c8a"
+    }
+  ],
+  "bouzouki": [
+    {
+      "root": 55,
+      "file": "bouzouki-55-1-553590.mp3",
+      "layer": 1,
+      "source": "https://freesound.org/people/JustMog/sounds/553590/",
+      "filename": "553590-55-1.mp3",
+      "license": "CC0-1.0",
+      "inputSha256": "ece4179a2b0a0b339d111a23a3a0a5598f6e8ca23f5ec20d5bbb1b12bf3589fb",
+      "sha256": "215e03f2a3e5186d62ac91e4a207ef79852130cca8a844fce306664950940a9b"
+    },
+    {
+      "root": 62,
+      "file": "bouzouki-62-3-553579.mp3",
+      "layer": 3,
+      "source": "https://freesound.org/people/JustMog/sounds/553579/",
+      "filename": "553579-62-3.mp3",
+      "license": "CC0-1.0",
+      "inputSha256": "a2b7a23f1f4172746fa44f0abc878167df42971b34f7badddd4f8e3931ff66d6",
+      "sha256": "78a8948cd93336a982d4c9a900194fb89fc6f26550e8fda86a843b3d33a205ae"
+    },
+    {
+      "root": 64,
+      "file": "bouzouki-64-1-553596.mp3",
+      "layer": 1,
+      "source": "https://freesound.org/people/JustMog/sounds/553596/",
+      "filename": "553596-64-1.mp3",
+      "license": "CC0-1.0",
+      "inputSha256": "96bff2118f0d392a7481582693e6fdb92fab6c6f43805227210b8eefdcf66dc1",
+      "sha256": "a68d0c45c3122a67985658b171cbeacc41f9f15a8db78323ebcf001fb3cb15f9"
+    },
+    {
+      "root": 64,
+      "file": "bouzouki-64-1-553597.mp3",
+      "layer": 1,
+      "source": "https://freesound.org/people/JustMog/sounds/553597/",
+      "filename": "553597-64-1.mp3",
+      "license": "CC0-1.0",
+      "inputSha256": "74885da2c0c3e57aa16220a3f362dd64a5e286ba7096e0f75832abf951c14fe1",
+      "sha256": "f8ca828a252ee77807b588a94ce547761b71678f845aa5dc71570c1dac62542e"
+    },
+    {
+      "root": 64,
+      "file": "bouzouki-64-3-553594.mp3",
+      "layer": 3,
+      "source": "https://freesound.org/people/JustMog/sounds/553594/",
+      "filename": "553594-64-3.mp3",
+      "license": "CC0-1.0",
+      "inputSha256": "baf61f30a8556d1207f3ddd14772eccf0ac351512863d8aacae0a8221a284168",
+      "sha256": "4e5d46fe2aa4fad1b378e8ead5fd6e4c19a36e41ac4081f6841b369284271071"
+    },
+    {
+      "root": 64,
+      "file": "bouzouki-64-3-553595.mp3",
+      "layer": 3,
+      "source": "https://freesound.org/people/JustMog/sounds/553595/",
+      "filename": "553595-64-3.mp3",
+      "license": "CC0-1.0",
+      "inputSha256": "6cf962775e52d47cf2906b2f321b91ee9aff679aba614efec64a3a71f687c9e1",
+      "sha256": "281ee46c5158eadf67c75e9a1ea70e636053f08d0ae3026d7ba1590aec3671ca"
+    },
+    {
+      "root": 67,
+      "file": "bouzouki-67-1-553589.mp3",
+      "layer": 1,
+      "source": "https://freesound.org/people/JustMog/sounds/553589/",
+      "filename": "553589-67-1.mp3",
+      "license": "CC0-1.0",
+      "inputSha256": "ce5c1d0506393314d34d959b887ab1b41cdaa9de3e0d466c172d6cc1ada50765",
+      "sha256": "fa0bdd8ef8d31951403ab7ee1ad1688d51f9513960c663d3ad8004ac1c6437c5"
+    }
+  ],
+  "flogera": [
+    {
+      "root": 62,
+      "file": "flogera-62-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "ec330d98b06eae13cc3e254098cd6b4e24d4710c2d5a379592fd9e4f662f8e1a",
+      "loopStart": 0.41,
+      "loopEnd": 2.31
+    },
+    {
+      "root": 69,
+      "file": "flogera-69-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "c729cfe4b9344a0c2c1c31b3e0b51d0332d1af2d75e39c975af993ba47866238",
+      "loopStart": 0.41,
+      "loopEnd": 2.31
+    },
+    {
+      "root": 76,
+      "file": "flogera-76-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "a0304364fa2fe7da63b8ff670a79c68de1b35dea191b97ba036befed0daa1ef3",
+      "loopStart": 0.41,
+      "loopEnd": 2.31
+    },
+    {
+      "root": 83,
+      "file": "flogera-83-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "0d72b2b1953fbcf6ed775b1da06f82bd30f78c5ab95c931f86256261593c4439",
+      "loopStart": 0.41,
+      "loopEnd": 2.31
+    }
+  ],
+  "laouto": [
+    {
+      "root": 45,
+      "file": "laouto-45-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "cd74a7b292ca7757824b4e4faa63cd2a7d2408e5d2d9361c9b7443efb404c647"
+    },
+    {
+      "root": 51,
+      "file": "laouto-51-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "c6a538b703909d1fcf7a37f7040a7ac2a2df6edf4bad5a607b63a20438e248df"
+    },
+    {
+      "root": 57,
+      "file": "laouto-57-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "dade7d3d14f27e0eed509a93343660f97e4ac442e951879ff42cb34fa4b3e9ee"
+    },
+    {
+      "root": 63,
+      "file": "laouto-63-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "70ea0ad5f74dade641790ae00deae1472b6df4004f5780496b48616f19f40338"
+    },
+    {
+      "root": 69,
+      "file": "laouto-69-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "b16c40215ca89e92d1f8a2d2b2b4904ad8b8f48ff6173f58551bb9df010e32ee"
+    }
+  ],
+  "santouri": [
+    {
+      "root": 60,
+      "file": "santouri-60-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "a6e6e62f21896f2df5efb6d99c81885f733acdc81baa410e2a5e8a61ad177ea7"
+    },
+    {
+      "root": 66,
+      "file": "santouri-66-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "78aa512715b316ec24bf6c6a1f334fe92c0e23985ba189b77bf06e456a58dfe1"
+    },
+    {
+      "root": 72,
+      "file": "santouri-72-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "1ebaf8bd1137f0b217fa82771d812637087d6c39d10b2adad1423df7b88dbc75"
+    },
+    {
+      "root": 78,
+      "file": "santouri-78-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "0c60d5d6dd185c0a74469761c69b6e6a204486b3c1d7b57720bfc48d7d5c9e6b"
+    },
+    {
+      "root": 84,
+      "file": "santouri-84-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "001de73780996faf2375c10433b029f8592ff9884777ec0c29d5282101703381"
+    }
+  ],
+  "daouli": [
+    {
+      "root": 36,
+      "file": "daouli-36-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "49f00e059b9d7d6dda7b44055809d5eb6dc4339e15fe8555def3a3c998e26a31"
+    }
+  ],
+  "baglamas": [
+    {
+      "root": 60,
+      "file": "baglamas-60-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "35766be3fcb34472237e84b5592c713032049b72a123400fdffaf772cdf96900"
+    },
+    {
+      "root": 66,
+      "file": "baglamas-66-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "decb29761019f8578aa8324a62e0f45edd1699ec070ed914bc7b573c9a25d236"
+    },
+    {
+      "root": 72,
+      "file": "baglamas-72-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "28ee3a658985ef32c31151fa442138e5e9670a60288b22469aeed94f35c25e7c"
+    },
+    {
+      "root": 78,
+      "file": "baglamas-78-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "b99150a7b58f3d1fadbc0824a36518e56caabf5e20d0ee4a8e2f65393f72a9b5"
+    },
+    {
+      "root": 84,
+      "file": "baglamas-84-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "921d1d4092153bc825dc394900b9e51fd8a1c2f4a3fd225f99af3bb2cdfe6b88"
+    }
+  ],
+  "tzouras": [
+    {
+      "root": 55,
+      "file": "tzouras-55-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "a6ca33b363fab5f8c7c030d7af4959d2684ea1da07277ac6b9e982a744ea59d6"
+    },
+    {
+      "root": 61,
+      "file": "tzouras-61-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "0c70197bf06d5c05e44a7576c589570d0ea192bef2e63bb090ac7cab466459cf"
+    },
+    {
+      "root": 67,
+      "file": "tzouras-67-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "c4bf2f3d80aab66a1461244dddcb711adfa8d0fbf1c0e8e0ce2ca9d34e752825"
+    },
+    {
+      "root": 73,
+      "file": "tzouras-73-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "a1222f598f82a65d01166cd4ca0f829b21bf46d09e76cdba14d141493767d0da"
+    },
+    {
+      "root": 79,
+      "file": "tzouras-79-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "caed7c909c3524a990e02b5904223e231e325882f30a57f24fe398b1bbce5064"
+    }
+  ],
+  "guitar": [
+    {
+      "root": 43,
+      "file": "guitar-43-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "e9b32d852a61804735479a9487a01582993b23a336c750baf956844794854908"
+    },
+    {
+      "root": 49,
+      "file": "guitar-49-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "4f73e71b27d993c215fe49d7a483446fa6127d735144388b83fefe226bc4bfa7"
+    },
+    {
+      "root": 55,
+      "file": "guitar-55-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "6e22395bf17def3853494089f2b62aa5cba712d8c13da7d3eeb58d302bb2120b"
+    },
+    {
+      "root": 61,
+      "file": "guitar-61-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "33cc62c99999c6d868a5cb7d11ff487417369b338e6d8481a1f2d0b2fe528253"
+    },
+    {
+      "root": 67,
+      "file": "guitar-67-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "89765297694edf70cb6249f0e74e1d9fb80bb47a8fd07129b9c3a812d9454ccf"
+    }
+  ],
+  "accordion": [
+    {
+      "root": 48,
+      "file": "accordion-48-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "e62948c40972e7304935def2478364d6a7b4a1055160174eb55eba7ee1276daf",
+      "loopStart": 0.41,
+      "loopEnd": 2.31
+    },
+    {
+      "root": 55,
+      "file": "accordion-55-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "cd66289be829badccb4ff5af7259093ef7a9337409110a4a1fa0993ec6e06f51",
+      "loopStart": 0.41,
+      "loopEnd": 2.31
+    },
+    {
+      "root": 62,
+      "file": "accordion-62-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "4f0dbb0492bf2f36204b7273ebf8c1129e7ae3edda82c8e3c462b77aa9e71ee2",
+      "loopStart": 0.41,
+      "loopEnd": 2.31
+    },
+    {
+      "root": 69,
+      "file": "accordion-69-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "2e12dd946fd0c2e705d5339702e4cc31ae6d45af550e923a8118ad3c5420c4d1",
+      "loopStart": 0.41,
+      "loopEnd": 2.31
+    },
+    {
+      "root": 76,
+      "file": "accordion-76-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "e8dd465d64f7936a62f9f58fd197e0bf7aca727d827bda880011d2594d5adceb",
+      "loopStart": 0.41,
+      "loopEnd": 2.31
+    }
+  ],
+  "bass": [
+    {
+      "root": 33,
+      "file": "bass-33-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "b8f62f52eced7681a150496ebf87c57d98fa5605bed298d47b386a6f8e4f0650"
+    },
+    {
+      "root": 39,
+      "file": "bass-39-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "010283dc3eca35b734574846c06c8a8476012379455bab5a016358155429d480"
+    },
+    {
+      "root": 45,
+      "file": "bass-45-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "418c508fbcdb49fedb21d058418065d5d118dcf120b1266096d5245d2e441637"
+    },
+    {
+      "root": 51,
+      "file": "bass-51-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "0d3dffaaae1ea6d08069930601a3ea0c24ebf5a1a141a27f9375037631d61216"
+    }
+  ],
+  "glass": [
+    {
+      "root": 57,
+      "file": "glass-57-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "796ebee132fb6418af2d9c6cfee74af35caaf121636767356d29e998e36d3066"
+    },
+    {
+      "root": 63,
+      "file": "glass-63-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "b7d379b74b08c8556b063a766a0dc606290f90f7b1c30b68361b02f73ceb06f0"
+    },
+    {
+      "root": 69,
+      "file": "glass-69-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "72bf3294cea250874d28369e21ac4c5fdf845c2cb9bcbd41ae6f6b4131b36644"
+    },
+    {
+      "root": 75,
+      "file": "glass-75-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "65bf6fe90f3298839bade2c8f449a5496eb52ec29ed75aa6851ecf7790920f99"
+    },
+    {
+      "root": 81,
+      "file": "glass-81-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "1171d0e4c7d48c984abfeb05f36702956b550339241077128260821c18f4434c"
+    }
+  ],
+  "orbit": [
+    {
+      "root": 48,
+      "file": "orbit-48-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "cfbd5b005c1fe73871d5352b7f80850830711fd59f36710841401f8eac30c4c5",
+      "loopStart": 0.41,
+      "loopEnd": 2.31
+    },
+    {
+      "root": 55,
+      "file": "orbit-55-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "95ed36884dba21c72316c8dc2e8892bdf55eda613e474480a345179c943a6a93",
+      "loopStart": 0.41,
+      "loopEnd": 2.31
+    },
+    {
+      "root": 62,
+      "file": "orbit-62-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "5d02c4789e1b7849cd5a9e0c968952c5c81a703ae819e46a52df6a611dc96d3c",
+      "loopStart": 0.41,
+      "loopEnd": 2.31
+    },
+    {
+      "root": 69,
+      "file": "orbit-69-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "434e2a42ab27673a81f5e496e1f847569fb40afdf4ceb40ef60c7ca2a62c829e",
+      "loopStart": 0.41,
+      "loopEnd": 2.31
+    },
+    {
+      "root": 76,
+      "file": "orbit-76-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "d62a581b9b9be223ca83b9845ca17ccbe13a1f1b3c4ec020ca28ac93fc185a58",
+      "loopStart": 0.41,
+      "loopEnd": 2.31
+    }
+  ],
+  "pluck": [
+    {
+      "root": 55,
+      "file": "pluck-55-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "5ad3da68085526a501f02ff7b895c381871f7a97d3693ca626d2a94878300762"
+    },
+    {
+      "root": 61,
+      "file": "pluck-61-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "47387384b04c4ca5551f5512eb3c2ab2b5627c29fd6e17cc267e7b331c012602"
+    },
+    {
+      "root": 67,
+      "file": "pluck-67-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "7ee3ddaea8c3ab9e898f19c5cfde050c8d08aef35d682ae8f55bfb2608d25b82"
+    },
+    {
+      "root": 73,
+      "file": "pluck-73-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "1c7ff0fae754be9520a9cf28a64aa6ed4796cd556b7cf6da93dcec4d2e57636f"
+    },
+    {
+      "root": 79,
+      "file": "pluck-79-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "68ee0bd528d638c836bc737d07157d08ffa17cde8568b29e7843a84da1c105b8"
+    },
+    {
+      "root": 85,
+      "file": "pluck-85-model.mp3",
+      "layer": 0,
+      "source": "Original additive/resonant model, lab/build-bank.py",
+      "license": "CC0-1.0 (generated samples)",
+      "sha256": "bdf96aef16c0704215c67c9ec9f0e4f7d816e33b0dea3ae0ef02a9c0aabad89e"
+    }
+  ]
+}

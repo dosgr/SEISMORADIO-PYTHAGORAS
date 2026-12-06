@@ -1,0 +1,112 @@
+[
+  {
+    "file": "HL-Samos-quiet.mseed",
+    "mode": "historical",
+    "phase": "quiet",
+    "url": "https://eida.gein.noa.gr/fdsnws/dataselect/1/query?network=HL&station=ATH%2CARG%2CTHL%2CAPE%2CITM%2CKZN&location=--&channel=HHZ&starttime=2020-10-30T11%3A47%3A45&endtime=2020-10-30T11%3A48%3A30&nodata=404",
+    "event": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000c7y0/executive",
+    "citation": "https://doi.org/10.7914/SN/HL",
+    "captured": "2026-12-04T00:01:12.244118+00:00",
+    "sha256": "08fc11daea1009e212f58e6117bf134e73459d1b3f13b6caca7f5620cff0ffa1",
+    "bytes": 33280,
+    "channels": [
+      {
+        "id": "HL.ATH..HHZ",
+        "count": 4501,
+        "rms": 89.031,
+        "start": "2020-10-30T11:47:45.000000Z",
+        "end": "2020-10-30T11:48:30.000000Z"
+      },
+      {
+        "id": "HL.ARG..HHZ",
+        "count": 4501,
+        "rms": 66.537,
+        "start": "2020-10-30T11:47:45.000000Z",
+        "end": "2020-10-30T11:48:30.000000Z"
+      },
+      {
+        "id": "HL.THL..HHZ",
+        "count": 4501,
+        "rms": 29.96,
+        "start": "2020-10-30T11:47:45.000000Z",
+        "end": "2020-10-30T11:48:30.000000Z"
+      },
+      {
+        "id": "HL.APE..HHZ",
+        "count": 4501,
+        "rms": 77.267,
+        "start": "2020-10-30T11:47:45.000000Z",
+        "end": "2020-10-30T11:48:30.000000Z"
+      },
+      {
+        "id": "HL.ITM..HHZ",
+        "count": 4501,
+        "rms": 62.72,
+        "start": "2020-10-30T11:47:45.000000Z",
+        "end": "2020-10-30T11:48:30.000000Z"
+      },
+      {
+        "id": "HL.KZN..HHZ",
+        "count": 4501,
+        "rms": 36.368,
+        "start": "2020-10-30T11:47:45.000000Z",
+        "end": "2020-10-30T11:48:30.000000Z"
+      }
+    ]
+  },
+  {
+    "file": "HL-Samos-event.mseed",
+    "mode": "historical",
+    "phase": "event",
+    "url": "https://eida.gein.noa.gr/fdsnws/dataselect/1/query?network=HL&station=ATH%2CARG%2CTHL%2CAPE%2CITM%2CKZN&location=--&channel=HHZ&starttime=2020-10-30T11%3A51%3A50&endtime=2020-10-30T11%3A52%3A35&nodata=404",
+    "event": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000c7y0/executive",
+    "citation": "https://doi.org/10.7914/SN/HL",
+    "captured": "2026-12-04T00:01:12.353197+00:00",
+    "sha256": "d8fad2d15676523c25128ed8b4ed304546cf010f5262868124017a13b041d962",
+    "bytes": 56320,
+    "channels": [
+      {
+        "id": "HL.ATH..HHZ",
+        "count": 4501,
+        "rms": 142328.479,
+        "start": "2020-10-30T11:51:50.000000Z",
+        "end": "2020-10-30T11:52:35.000000Z"
+      },
+      {
+        "id": "HL.ARG..HHZ",
+        "count": 4501,
+        "rms": 142045.928,
+        "start": "2020-10-30T11:51:50.000000Z",
+        "end": "2020-10-30T11:52:35.000000Z"
+      },
+      {
+        "id": "HL.THL..HHZ",
+        "count": 4501,
+        "rms": 3084.376,
+        "start": "2020-10-30T11:51:50.000000Z",
+        "end": "2020-10-30T11:52:35.000000Z"
+      },
+      {
+        "id": "HL.APE..HHZ",
+        "count": 4501,
+        "rms": 3106591.959,
+        "start": "2020-10-30T11:51:50.000000Z",
+        "end": "2020-10-30T11:52:35.000000Z"
+      },
+      {
+        "id": "HL.ITM..HHZ",
+        "count": 4501,
+        "rms": 9191.834,
+        "start": "2020-10-30T11:51:50.000000Z",
+        "end": "2020-10-30T11:52:35.000000Z"
+      },
+      {
+        "id": "HL.KZN..HHZ",
+        "count": 4501,
+        "rms": 42.569,
+        "start": "2020-10-30T11:51:50.000000Z",
+        "end": "2020-10-30T11:52:35.000000Z"
+      }
+    ]
+  }
+]

@@ -1,0 +1,35 @@
+.information{color-scheme:dark;min-height:100vh}
+.information .top-inner{width:min(1120px,100% - 2rem)}
+.information-main{width:min(94%,960px);margin:clamp(1.3rem,4vw,3rem) auto 4rem;min-width:0;color:#d6e3f0}
+.information-main h1{font-size:clamp(1.85rem,5vw,3rem);line-height:1.1;color:#f1f8ff;margin:0 0 .9rem}
+.information-main h2{color:#9eebdf;font-size:clamp(1.2rem,3vw,1.58rem);line-height:1.25;margin:.1rem 0 .7rem}
+.information-main h3{color:#d2eef4;margin:1.2rem 0 .58rem}
+.information-main p,.information-main li{max-width:76ch;line-height:1.66}
+.information-main p{margin:.5rem 0 .9rem}
+.information-main a{color:#86e9db;text-decoration:underline;text-underline-offset:.2em}
+.information-main section.level2,.information-main .level1,.doc-toc,.tutorial-box{border:1px solid #304457;border-radius:12px;background:#0d192a}
+.information-main section.level2{padding:clamp(.85rem,3.8vw,1.55rem);margin:1rem 0}
+.information-main .level1{padding:clamp(1rem,4vw,2.25rem)}
+.information-main .level1 hr{border:0;border-top:1px solid #33475b;margin:1.55rem 0}
+.information-main .level1 section.level2{margin:0;padding:0;border:0;background:transparent}
+.information-main .dedication .level1 section.level2:first-of-type ul{columns:2;column-gap:2.4rem;padding-inline-start:1.2rem}
+.information-main .dedication li{break-inside:avoid;margin:.38rem 0}
+.information-main .dedication p:has(> strong:only-child){border-inline-start:3px solid #71d7c8;padding:.35rem 0 .35rem .9rem;color:#e5f7fb}
+.information-main .dedication .level1 section:last-child p:last-child{font-size:.9rem;color:#b9c9de}
+.doc-toc{padding:.75rem 1rem;margin:1rem 0}
+.doc-toc>ul{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;list-style:none;padding:0;margin:.4rem 0}
+.information-main figure{margin:1rem 0;max-width:100%}
+.information-main img{max-width:100%;border-radius:9px}
+.information-main .tinted{color:#8cece0}
+.information-main table{border-collapse:collapse;display:block;max-width:100%;overflow:auto}
+.information-main th,.information-main td{padding:.55rem .68rem;text-align:start;border-bottom:1px solid #344858;vertical-align:top;overflow-wrap:anywhere}
+.information-main th{background:#173043;color:#b9f4f3}
+.information-main pre{overflow:auto;background:#091320;padding:.8rem;border:1px solid #304457;border-radius:7px}
+.information-main code{color:#b6f2e7;overflow-wrap:anywhere}
+.tutorial-box{padding:.8rem;margin:.75rem 0}
+.tutorial-controls{display:flex;flex-wrap:wrap;gap:.48rem;margin:.55rem 0}
+.tutorial-controls button{min-width:44px;min-height:44px;padding:.4rem .8rem;border-radius:7px;background:#1b3444;color:#edfaff;border:1px solid #456581;cursor:pointer}
+.tutorial-controls [aria-pressed=true]{border-color:#7ce6d7;background:#285c58}
+.information :where(a,button,summary):focus-visible{outline:2px solid #76e3d4;outline-offset:3px}
+@media(max-width:630px){.information-main .dedication .level1 section.level2:first-of-type ul{columns:1}.information .top-inner{gap:.4rem}.information .brand{min-width:0;white-space:normal}}
+@media(prefers-reduced-motion:reduce){.information{scroll-behavior:auto}}

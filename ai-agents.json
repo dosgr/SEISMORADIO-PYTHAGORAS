@@ -1,0 +1,12 @@
+{
+  "name": "SEISMORADIO PYTHAGORAS ∞",
+  "version": "1.0.0",
+  "languages": ["el", "en"],
+  "status": "stable",
+  "capabilities": "./rank/capabilities.php",
+  "openapi": "./rank/openapi.json",
+  "schemas": "./rank/schemas.json",
+  "results": "./rank/leaderboard.php",
+  "exports": "./rank/export.php",
+  "guides": {"el": "./docs/AGENTS-EL.html", "en": "./docs/AGENTS-EN.html"}
+}

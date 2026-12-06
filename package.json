@@ -1,0 +1,11 @@
+{
+  "name": "seismoradio-pythagoras",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "dev": "python3 tools/dev_server.py",
+    "benchmark": "node tools/measure-pythagoras.mjs"
+  }
+}

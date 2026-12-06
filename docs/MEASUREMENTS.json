@@ -1,0 +1,221 @@
+{
+  "method": "192 consecutive real-miniSEED-derived phrases/channel; deterministic geometry samples, not one million independent recordings",
+  "total": 1000000,
+  "samplesPerChannel": 192,
+  "uniqueSignatures": 999964,
+  "diversityMs": 13989,
+  "stats": [
+    {
+      "channel": "ambient",
+      "count": 200000,
+      "signatures": 200000,
+      "motifEdgeLists": 196404,
+      "visibleRecipes": 199995
+    },
+    {
+      "channel": "symphony",
+      "count": 200000,
+      "signatures": 200000,
+      "motifEdgeLists": 198049,
+      "visibleRecipes": 188719
+    },
+    {
+      "channel": "space",
+      "count": 200000,
+      "signatures": 199968,
+      "motifEdgeLists": 182187,
+      "visibleRecipes": 199564
+    },
+    {
+      "channel": "traditional",
+      "count": 200000,
+      "signatures": 199999,
+      "motifEdgeLists": 199725,
+      "visibleRecipes": 194670
+    },
+    {
+      "channel": "bouzouki",
+      "count": 200000,
+      "signatures": 199997,
+      "motifEdgeLists": 195701,
+      "visibleRecipes": 199969
+    }
+  ],
+  "matched": [
+    {
+      "channel": "ambient",
+      "pairs": 32,
+      "changedBySeed": 32,
+      "changedBySource": 27
+    },
+    {
+      "channel": "symphony",
+      "pairs": 32,
+      "changedBySeed": 32,
+      "changedBySource": 30
+    },
+    {
+      "channel": "space",
+      "pairs": 32,
+      "changedBySeed": 32,
+      "changedBySource": 26
+    },
+    {
+      "channel": "traditional",
+      "pairs": 32,
+      "changedBySeed": 32,
+      "changedBySource": 30
+    },
+    {
+      "channel": "bouzouki",
+      "pairs": 32,
+      "changedBySeed": 32,
+      "changedBySource": 27
+    }
+  ],
+  "structured": [
+    {
+      "mode": "harmony",
+      "level": "1",
+      "solved": 80,
+      "attempts": 80,
+      "operationsPerSegment": 0,
+      "maxPages": 0,
+      "maxChallengeBytes": 5288,
+      "exampleFirstBytes": 5086,
+      "solverAndGradeP95ms": 0.0147
+    },
+    {
+      "mode": "memory",
+      "level": "1",
+      "solved": 80,
+      "attempts": 80,
+      "operationsPerSegment": 0,
+      "maxPages": 0,
+      "maxChallengeBytes": 5272,
+      "exampleFirstBytes": 5074,
+      "solverAndGradeP95ms": 0.0037
+    },
+    {
+      "mode": "rhythm",
+      "level": "1",
+      "solved": 80,
+      "attempts": 80,
+      "operationsPerSegment": 0,
+      "maxPages": 0,
+      "maxChallengeBytes": 5367,
+      "exampleFirstBytes": 5167,
+      "solverAndGradeP95ms": 0.0043
+    },
+    {
+      "mode": "quiz",
+      "level": "1",
+      "solved": 80,
+      "attempts": 80,
+      "operationsPerSegment": 0,
+      "maxPages": 0,
+      "maxChallengeBytes": 5282,
+      "exampleFirstBytes": 5084,
+      "solverAndGradeP95ms": 0.0019
+    },
+    {
+      "mode": "infinity",
+      "level": "1",
+      "solved": 80,
+      "attempts": 80,
+      "operationsPerSegment": 5,
+      "maxPages": 1,
+      "maxChallengeBytes": 5566,
+      "exampleFirstBytes": 5287,
+      "solverAndGradeP95ms": 0.006
+    },
+    {
+      "mode": "infinity",
+      "level": "10",
+      "solved": 80,
+      "attempts": 80,
+      "operationsPerSegment": 7,
+      "maxPages": 1,
+      "maxChallengeBytes": 5627,
+      "exampleFirstBytes": 5426,
+      "solverAndGradeP95ms": 0.0035
+    },
+    {
+      "mode": "infinity",
+      "level": "100",
+      "solved": 80,
+      "attempts": 80,
+      "operationsPerSegment": 11,
+      "maxPages": 2,
+      "maxChallengeBytes": 5810,
+      "exampleFirstBytes": 5612,
+      "solverAndGradeP95ms": 0.005
+    },
+    {
+      "mode": "infinity",
+      "level": "1000",
+      "solved": 80,
+      "attempts": 80,
+      "operationsPerSegment": 15,
+      "maxPages": 2,
+      "maxChallengeBytes": 5997,
+      "exampleFirstBytes": 5798,
+      "solverAndGradeP95ms": 0.0056
+    },
+    {
+      "mode": "infinity",
+      "level": "10000",
+      "solved": 80,
+      "attempts": 80,
+      "operationsPerSegment": 19,
+      "maxPages": 3,
+      "maxChallengeBytes": 6184,
+      "exampleFirstBytes": 5983,
+      "solverAndGradeP95ms": 0.0029
+    },
+    {
+      "mode": "infinity",
+      "level": "1000000",
+      "solved": 80,
+      "attempts": 80,
+      "operationsPerSegment": 27,
+      "maxPages": 4,
+      "maxChallengeBytes": 6350,
+      "exampleFirstBytes": 6348,
+      "solverAndGradeP95ms": 0.0086
+    },
+    {
+      "mode": "infinity",
+      "level": "1000001",
+      "solved": 80,
+      "attempts": 80,
+      "operationsPerSegment": 27,
+      "maxPages": 4,
+      "maxChallengeBytes": 6350,
+      "exampleFirstBytes": 6348,
+      "solverAndGradeP95ms": 0.0047
+    },
+    {
+      "mode": "infinity",
+      "level": "9007199254740993",
+      "solved": 80,
+      "attempts": 80,
+      "operationsPerSegment": 30,
+      "maxPages": 10,
+      "maxChallengeBytes": 6497,
+      "exampleFirstBytes": 6495,
+      "solverAndGradeP95ms": 0.0033
+    },
+    {
+      "mode": "infinity",
+      "level": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "solved": 80,
+      "attempts": 80,
+      "operationsPerSegment": 30,
+      "maxPages": 16,
+      "maxChallengeBytes": 6737,
+      "exampleFirstBytes": 6735,
+      "solverAndGradeP95ms": 0.0042
+    }
+  ]
+}

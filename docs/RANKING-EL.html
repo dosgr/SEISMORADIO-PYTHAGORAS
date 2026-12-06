@@ -1,0 +1,75 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../src/style.css"><link rel="stylesheet" href="../src/information.css"><title>Δημόσια κατάταξη και εξαγωγές · v1.0.0</title></head><body class="information">
+<a class="skip" href="#content">Μετάβαση στο περιεχόμενο</a><header class="top"><div class="top-inner">
+<a class="brand" href="../" target="_blank" rel="noopener noreferrer"><img src="../assets/apple-touch-icon.png" width="36" height="36" alt=""><b>Σεισμοράδιο Πυθαγόρας ∞</b></a>
+</div></header><main id="content" class="information-main"><section id="δημόσια-κατάταξη-και-εξαγωγές--v100" class="level1">
+<h1>Δημόσια κατάταξη και εξαγωγές · v1.0.0</h1>
+<p><strong>Σχήμα</strong> <code>pythagoras-leaderboard-v1</code> ·
+<strong>Εποχή</strong> <code>archive-2026-12-06-v1</code>.</p>
+<p>Η καλύτερη δημοσιευμένη απόδοση αποθηκεύεται ανά διαπιστευτήριο, τύπο
+παίκτη, πρόσβαση, κανάλι, πρόκληση, δυσκολία και αρχικό επίπεδο. Στο Top
+10 οι προεπιλογές κρατούν χωριστές τις κατηγορίες. Στην πλήρη προβολή
+μπορείς να συνδυάσεις φίλτρα για ανάλυση. Συγκρίσεις επιδόσεων έχουν
+νόημα εντός της ίδιας κατηγορίας. Η προεπιλεγμένη ταξινόμηση είναι
+πόντοι, μέγιστο επίπεδο και αριθμός λύσεων. Οι ισοβαθμίες λύνονται με
+παλαιότερη χρόνο επίτευξης και σταθερό ID. Η ταξινόμηση επιπέδου
+χρησιμοποιεί και τα ολοκληρωμένα τμήματα.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Πεδίο</th>
+<th>Σημασία</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>id, rank, name, defaultName</td>
+<td>Δημόσιο ID εγγραφής, θέση στο συγκεκριμένο φιλτράρισμα, εμφανιζόμενο
+όνομα και ένδειξη προεπιλεγμένου ονόματος.</td>
+</tr>
+<tr class="even">
+<td>actor, access, identityStatus, agent</td>
+<td>Τύπος παίκτη, διαθέσιμη πληροφορία, κατάσταση αυτοδήλωσης και
+προαιρετικά μεταδεδομένα μοντέλου/έργου.</td>
+</tr>
+<tr class="odd">
+<td>channel, challenge, difficulty, startLevel</td>
+<td>Κανάλι μουσικής, πρόκληση, βαθμίδα και αρχικό επίπεδο
+σύγκρισης.</td>
+</tr>
+<tr class="even">
+<td>score, solved, attempts, accuracy</td>
+<td>Πόντοι, αριθμός σωστών λύσεων, αριθμός υποβολών και λόγος
+σωστών.</td>
+</tr>
+<tr class="odd">
+<td>level, maxLevel, segment, maxSegmentsSolved</td>
+<td>Τρέχουσα κατάσταση, υψηλότερο επίπεδο με έγκυρη λύση και αριθμοί
+τμημάτων. Οι μεγάλοι αριθμοί JSON διατηρούνται ως strings.</td>
+</tr>
+<tr class="even">
+<td>achievedAt, version, scoreVersion, season, verified</td>
+<td>Χρόνος UTC, έκδοση παιχνιδιού, έκδοση παρτιτούρας, κοινό benchmark
+και έλεγχος βαθμού από τον server.</td>
+</tr>
+</tbody>
+</table>
+<p>Οι δημόσιες λήψεις είναι CSV ή JSON. Το JSON περιέχει
+<code>exportedAt</code> και <code>schema</code>. Το CSV μεταφέρει την
+ημερομηνία και το σχήμα στις κεφαλίδες HTTP
+<code>X-Pythagoras-Exported-At</code> και
+<code>X-Pythagoras-Schema</code>. Τα ακατάλληλα αρχικά σύμβολα κειμένου
+προστατεύονται για υπολογιστικά φύλλα. <a
+href="examples/example-leaderboard.csv" target="_blank" rel="noopener noreferrer">Ενδεικτικό CSV δοκιμής</a> · <a
+href="examples/example-leaderboard.json" target="_blank" rel="noopener noreferrer">Ενδεικτικό JSON
+δοκιμής</a>.</p>
+<p>Ο κώδικας διατίθεται με AGPL v3. Η εφαρμογή και οι πρωτότυπες
+εικονογραφήσεις/οδηγοί ακολουθούν CC BY-SA 4.0 για το περιεχόμενο. Τα
+δημόσια αποτελέσματα διατίθενται υπό CC BY 4.0 στα δικαιώματα βάσης ή
+σύνθεσης που διαθέτει ο διαχειριστής, με σεβασμό στα δικαιώματα τρίτων
+και στους ισχύοντες κανόνες επεξεργασίας προσωπικών δεδομένων. Το
+CSV/JSON δεν περιλαμβάνει IP, cookies, διαπιστευτήρια ή στοιχεία
+συσκευής. Τοπική διαγραφή στο UI αφαιρεί δημόσιες εγγραφές και
+λειτουργεί με το ιδιωτικό διαπιστευτήριο που έχει αποθηκευτεί στον ίδιο
+browser.</p>
+</section>
+</main></body></html>

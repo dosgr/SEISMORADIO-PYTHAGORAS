@@ -1,0 +1,18 @@
+# Πηγές, άδειες και προέλευση
+
+Η μηχανή και η εφαρμογή διανέμονται με **GNU AGPL v3**. Η τεκμηρίωση του έργου με **CC BY-SA 4.0**. Οι άδειες των τρίτων παρακάτω εφαρμόζονται στα δικά τους δείγματα, υλικό και αποτυπώματα. Οι πρωτότυποι συνθετικοί ήχοι του εργαστηρίου και η συνθετική κρουστική απόκριση αποδίδονται με **CC0 1.0**. Οι μουσικές παρτιτούρες παράγονται από τις καταγραφές και τη γραμματική του έργου.
+
+| Υλικό | Προέλευση, άδεια και επεξεργασία |
+| --- | --- |
+| FluidR3 GM | Frank Wen και συνεισφέροντες, αρχική τράπεζα του SEISMORADIO. MIT, με πλήρες κείμενο στο [vendor/FluidR3-LICENSE.txt](../vendor/FluidR3-LICENSE.txt). |
+| Salamander Grand Piano V3 | Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Επιλεγμένα MP3 από τη [διανομή Tone.js](https://github.com/Tonejs/audio/tree/master/salamander), πρωτογενής τεκμηρίωση [FreePats](https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html). Κοπή έως 5 s και νέα κωδικοποίηση. Τα συγκεκριμένα αρχεία είναι μία δυναμική λήψη ανά ρίζα. |
+| Concert Harp | Versilian Studios LLC / VCSL, ερμηνεία K. Smith, προετοιμασία Roberto για FreePats. [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Επιλογή και μετατροπή μερικών δειγμάτων της [τράπεζας δύο στρώσεων](https://freepats.zenvoid.org/OrchestralStrings/harp.html). Η φωτογραφία στην ιστοσελίδα έχει χωριστή άδεια και δεν διανέμεται. |
+| Cello Section | Versilian Studios LLC και συνεισφέροντες VSCO 2 Community Edition, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Επιλογή παρατεταμένων φθόγγων με δοξάρι και vibrato σε δύο εντάσεις, μονοφωνική μίξη, περικοπή, κωδικοποίηση και περιοχή sustain από την [πηγή](https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib). |
+| Clarinet | Tyler Dence, ηχολήπτης, Kaili Dence, ερμηνεία. [FreePats Clarinet](https://freepats.zenvoid.org/Reed/clarinet.html), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Επιλογή, περικοπή και κωδικοποίηση. Τα μεταδεδομένα sustain κρατούνται όταν χωράνε στην επεξεργασμένη λήψη. |
+| JustMog Bouzouki | JustMog, [Freesound Bouzouki](https://freesound.org/people/JustMog/packs/31055/). Τα επιμέρους χρησιμοποιούμενα αρχεία επαληθεύτηκαν ως [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Χρησιμοποιούνται οι δημόσιες προεπισκοπήσεις υψηλότερης ποιότητας MP3, με αντιστοίχιση ρίζας, περικοπή και κωδικοποίηση. Δεν χρησιμοποιήθηκε ή αναδιανεμήθηκε αδειοδοτικά αδιευκρίνιστος εξωτερικός συλλέκτης πακέτων. |
+| Ηλεκτρονική σύνθεση και μοντέλα ελληνικών συνοδευτικών | Πρωτότυπος προσθετικός ήχος με αποσβενόμενες αρμονικές, ελαφρά διπλά κουρδίσματα και μοντελοποιημένο χτύπημα. Ο κώδικας είναι στο `tools/build-bank.py`. Δεν δηλώνονται ως ηχογραφήσεις πραγματικών οργάνων. |
+| Μηχανή ήχου | Web Audio API και εργαλεία ανάπτυξης Node, Python, NumPy, SciPy και FFmpeg. Το ZIP εγκατάστασης δεν ενσωματώνει διανομές των εργαλείων. |
+| Καταγραφές | [DATA.md](../docs/DATA.md), `data/archive/fixture-manifest.json` και `tests/fixtures/Samos-manifest.json`. Οι καταγραφές του Σάμου προέρχονται από NOA/EIDA, δίκτυο HL, [DOI δικτύου](https://doi.org/10.7914/SN/HL). Η απόδοση παρτιτούρας διατηρεί τους αρχικούς χρόνους UTC και τους συνδέσμους πηγής. |
+| Υλικό βάσης | [NOTICE.md](../NOTICE.md) και [ASSETS.md](../docs/ASSETS.md), συμπεριλαμβανομένων του αποκωδικοποιητή miniSEED και λοιπού υλικού που ήδη διατίθεται με τη v1.0.0. |
+
+Το `assets/lab-bank/index.json` κρατά εγγραφή ανά δείγμα με πηγή, όνομα εισόδου, άδεια, ρίζα, στρώση και SHA-256. Τα αρχικά URL των μεμονωμένων προεπισκοπήσεων Freesound καταγράφονται στο `assets/lab-bank/bouzouki-sources.json`. Ο player φορτώνει τα δείγματα τοπικά.

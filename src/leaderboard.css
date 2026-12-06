@@ -1,0 +1,14 @@
+#standing-app{padding:1.75rem 0 3.5rem;color:#e5f1fb}
+#standing-app h1{font-size:clamp(2rem,4vw,3rem);margin:.7rem 0}
+#standing-app h2{margin:1.8rem 0 .7rem}#standing-app h3{margin:.15rem 0 .8rem}
+#standing-app nav,.rank-links,.rank-filters,#standing-app button{display:flex;gap:.55rem;flex-wrap:wrap}
+#standing-app nav a,.rank-links a,#standing-app button,.rank-filters input,.rank-filters select{border:1px solid #536e87;background:#142236;color:#e5f1fb;border-radius:8px;padding:.45rem .7rem;max-width:100%}
+.rank-filters label{display:grid;align-content:center;gap:.27rem}.rank-filters{margin:.5rem 0;align-items:end}
+.rank-filters input{width:15ch}#standing-app button{display:inline-flex;margin:.15rem;cursor:pointer}#standing-app button:disabled{opacity:.5}
+.top-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.top-grid article{min-width:0;background:#101b2c;border:1px solid #35526e;border-radius:12px;padding:1rem}
+.rank-overflow{overflow:auto;max-width:100%}
+.rank-overflow table{border-collapse:collapse;min-width:100%;font-size:.84rem}.rank-overflow th,.rank-overflow td{border-bottom:1px solid #35526e;text-align:left;padding:.4rem .5rem;overflow-wrap:anywhere;max-width:17ch}
+.rank-overflow th{color:#8debd9}.rank-overflow tr:nth-child(even){background:#182438}
+#standing-app a{color:#a7eff4}#standing-app a:focus-visible,#standing-app button:focus-visible{outline:2px solid #f4d18e}
+@media(max-width:700px){.top-grid{grid-template-columns:1fr}}

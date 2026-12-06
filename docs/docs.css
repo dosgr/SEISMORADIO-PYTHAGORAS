@@ -1,0 +1,32 @@
+:root{color-scheme:light;--text:#12243a;--sub:#415970;--rule:#bfd0de;--accent:#087569}
+body{margin:0 auto;padding:2.5rem clamp(1.05rem,4vw,3rem) 4rem;max-width:1070px;font:1rem/1.53 "Noto Sans",system-ui,sans-serif;color:var(--text);background:#fafcfe}
+h1,h2,h3{font-family:"Noto Sans",system-ui,sans-serif;line-height:1.15;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,4.7vw,3.8rem);margin:.4em 0 .25em;color:#18384b}
+h2{font-size:clamp(1.35rem,3vw,2.2rem);margin:.55rem 0 1.15rem;color:var(--accent)}
+h3{font-size:clamp(1.15rem,2.1vw,1.65rem);margin-top:2rem;padding-top:.45rem;border-top:1px solid var(--rule)}
+a{color:#006458;text-underline-offset:.18em} p,li{max-width:95ch}
+table{width:100%;margin:1rem 0 1.6rem;border-collapse:collapse;font-size:.95em}
+td,th{padding:.5rem .65rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+th{background:#e5f1f3;color:#193e4f}tr:nth-child(even) td{background:#f0f5f8}
+code{font: .84em ui-monospace,monospace;background:#e8f4f4;border-radius:.2em;overflow-wrap:anywhere}
+pre{overflow:auto;background:#e8f4f4;padding:.8rem}pre code{font-size:.82rem}
+figure{margin:0}figure img{display:block;width:100%;border-radius:8px}figcaption{font-size:.87rem;margin:.5rem 0 1rem}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+@media(max-width:650px){.gallery{grid-template-columns:1fr}table{display:block;overflow-x:auto}td,th{min-width:8ch}}
+@media print{
+  @page{size:A4;margin:16mm 15mm 17mm}
+  html{font-size:10pt}body{max-width:none;padding:0;background:#fff}
+  h1{font-size:24pt}h2{font-size:17pt}h3{font-size:13pt;margin-top:1.6em}
+  h1,h2,h3{break-after:avoid}tr,figure{break-inside:avoid}
+  table{display:table;overflow:visible;font-size:8.6pt;break-inside:auto}
+  thead{display:table-header-group}
+  td,th{padding:4pt 5pt;min-width:0}
+  .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media print{
+  @page{
+    @bottom-left{content:"SEISMORADIO PYTHAGORAS ∞";font:8pt system-ui;color:#415970}
+    @bottom-right{content:counter(page) " / " counter(pages);font:8pt system-ui;color:#415970}
+  }
+}

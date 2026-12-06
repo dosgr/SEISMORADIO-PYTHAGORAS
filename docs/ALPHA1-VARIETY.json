@@ -1,0 +1,233 @@
+{
+  "totalSamples": 1000000,
+  "method": "Geometric quotient fixes transposition and pitch reflection; reflection/reversal/cycle normalization matches mode. Timing, scale, color, line style and artwork are excluded. Abstract topology retains equality of time-labelled visits or missing-edge masks on a cycle.",
+  "elapsedSeconds": 18.23,
+  "differences": [
+    {
+      "channel": "ambient",
+      "kind": "copy",
+      "tested": 66667,
+      "created": 66667,
+      "geometricClasses": 454,
+      "abstractPatterns": 5
+    },
+    {
+      "channel": "ambient",
+      "kind": "complete",
+      "tested": 66667,
+      "created": 66667,
+      "geometricClasses": 470,
+      "abstractPatterns": 19
+    },
+    {
+      "channel": "ambient",
+      "kind": "melody",
+      "tested": 66667,
+      "created": 66667,
+      "geometricClasses": 899,
+      "abstractPatterns": 427
+    },
+    {
+      "channel": "symphony",
+      "kind": "copy",
+      "tested": 66667,
+      "created": 66667,
+      "geometricClasses": 467,
+      "abstractPatterns": 5
+    },
+    {
+      "channel": "symphony",
+      "kind": "complete",
+      "tested": 66667,
+      "created": 66667,
+      "geometricClasses": 488,
+      "abstractPatterns": 19
+    },
+    {
+      "channel": "symphony",
+      "kind": "melody",
+      "tested": 66667,
+      "created": 66667,
+      "geometricClasses": 804,
+      "abstractPatterns": 394
+    },
+    {
+      "channel": "space",
+      "kind": "copy",
+      "tested": 66667,
+      "created": 66667,
+      "geometricClasses": 377,
+      "abstractPatterns": 5
+    },
+    {
+      "channel": "space",
+      "kind": "complete",
+      "tested": 66667,
+      "created": 66667,
+      "geometricClasses": 420,
+      "abstractPatterns": 20
+    },
+    {
+      "channel": "space",
+      "kind": "melody",
+      "tested": 66667,
+      "created": 66667,
+      "geometricClasses": 785,
+      "abstractPatterns": 441
+    },
+    {
+      "channel": "traditional",
+      "kind": "copy",
+      "tested": 66667,
+      "created": 66667,
+      "geometricClasses": 462,
+      "abstractPatterns": 5
+    },
+    {
+      "channel": "traditional",
+      "kind": "complete",
+      "tested": 66666,
+      "created": 66666,
+      "geometricClasses": 315,
+      "abstractPatterns": 19
+    },
+    {
+      "channel": "traditional",
+      "kind": "melody",
+      "tested": 66666,
+      "created": 66666,
+      "geometricClasses": 702,
+      "abstractPatterns": 320
+    },
+    {
+      "channel": "bouzouki",
+      "kind": "copy",
+      "tested": 66666,
+      "created": 66666,
+      "geometricClasses": 511,
+      "abstractPatterns": 5
+    },
+    {
+      "channel": "bouzouki",
+      "kind": "complete",
+      "tested": 66666,
+      "created": 66666,
+      "geometricClasses": 672,
+      "abstractPatterns": 19
+    },
+    {
+      "channel": "bouzouki",
+      "kind": "melody",
+      "tested": 66666,
+      "created": 66666,
+      "geometricClasses": 848,
+      "abstractPatterns": 407
+    }
+  ],
+  "difficulty": [
+    {
+      "level": "1",
+      "segments": "1",
+      "rows": 4,
+      "width": 2,
+      "registers": 1,
+      "modulus": 7,
+      "tested": 10,
+      "solved": 10,
+      "maxBranching": 2,
+      "maxGates": 0,
+      "p95ms": 0.21
+    },
+    {
+      "level": "10",
+      "segments": "2",
+      "rows": 6,
+      "width": 3,
+      "registers": 1,
+      "modulus": 7,
+      "tested": 10,
+      "solved": 10,
+      "maxBranching": 3,
+      "maxGates": 6,
+      "p95ms": 0.17
+    },
+    {
+      "level": "100",
+      "segments": "13",
+      "rows": 7,
+      "width": 3,
+      "registers": 1,
+      "modulus": 7,
+      "tested": 10,
+      "solved": 10,
+      "maxBranching": 3,
+      "maxGates": 6,
+      "p95ms": 0.17
+    },
+    {
+      "level": "1000",
+      "segments": "126",
+      "rows": 9,
+      "width": 4,
+      "registers": 1,
+      "modulus": 13,
+      "tested": 10,
+      "solved": 10,
+      "maxBranching": 4,
+      "maxGates": 10,
+      "p95ms": 0.86
+    },
+    {
+      "level": "10000",
+      "segments": "1251",
+      "rows": 11,
+      "width": 5,
+      "registers": 2,
+      "modulus": 13,
+      "tested": 10,
+      "solved": 10,
+      "maxBranching": 5,
+      "maxGates": 17,
+      "p95ms": 38.57
+    },
+    {
+      "level": "1000001",
+      "segments": "125001",
+      "rows": 14,
+      "width": 7,
+      "registers": 2,
+      "modulus": 13,
+      "tested": 10,
+      "solved": 10,
+      "maxBranching": 7,
+      "maxGates": 37,
+      "p95ms": 25.91
+    },
+    {
+      "level": "9007199254740993",
+      "segments": "1125899906842625",
+      "rows": 22,
+      "width": 7,
+      "registers": 2,
+      "modulus": 17,
+      "tested": 10,
+      "solved": 10,
+      "maxBranching": 7,
+      "maxGates": 55,
+      "p95ms": 176.5
+    },
+    {
+      "level": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "segments": "125000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "rows": 22,
+      "width": 7,
+      "registers": 2,
+      "modulus": 17,
+      "tested": 10,
+      "solved": 10,
+      "maxBranching": 7,
+      "maxGates": 54,
+      "p95ms": 59
+    }
+  ]
+}

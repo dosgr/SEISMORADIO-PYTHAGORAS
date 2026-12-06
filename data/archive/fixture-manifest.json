@@ -1,0 +1,418 @@
+{
+  "mode": "historical",
+  "format": "miniSEED",
+  "data": [
+    {
+      "file": "earth-greek-HT-blank-HHZ-3min.mseed",
+      "provider": "earth",
+      "source_url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=HT&station=AGG%2CALN%2CLIT&location=--&channel=HHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+      "window_start": "2026-12-03T23:55:15.000000Z",
+      "window_end": "2026-12-03T23:56:00.000000Z",
+      "capture_utc": "2026-12-03T23:59:34.419303+00:00",
+      "sha256": "e768bb0c1082f9b7545e940d9e1ed71ac1a8db3f95274236f7720323d7d10a02",
+      "license": "CC-BY-4.0",
+      "citation": "https://doi.org/10.7914/SN/HT",
+      "bytes": 12288,
+      "channels": [
+        {
+          "id": "HT.ALN..HHZ",
+          "latitude": 40.895699,
+          "longitude": 26.0497,
+          "name": "Αλεξανδρούπολη",
+          "country": "GR",
+          "full_window": true,
+          "rate_hz": 100.0,
+          "count": 4501,
+          "first_utc": "2026-12-03T23:55:15.000000Z",
+          "last_utc": "2026-12-03T23:56:00.000000Z"
+        },
+        {
+          "id": "HT.LIT..HHZ",
+          "latitude": 40.1008,
+          "longitude": 22.49,
+          "name": "Λιτόχωρο",
+          "country": "GR",
+          "full_window": true,
+          "rate_hz": 100.0,
+          "count": 4501,
+          "first_utc": "2026-12-03T23:55:15.000000Z",
+          "last_utc": "2026-12-03T23:56:00.000000Z"
+        }
+      ]
+    },
+    {
+      "file": "earth-greek-HL-blank-HHZ-3min.mseed",
+      "provider": "earth",
+      "source_url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=HL&station=ARG%2CITM%2CKEK%2CRDO&location=--&channel=HHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+      "window_start": "2026-12-03T23:55:15.000000Z",
+      "window_end": "2026-12-03T23:56:00.000000Z",
+      "capture_utc": "2026-12-03T23:59:34.470622+00:00",
+      "sha256": "fed386247e55043b20ec50b7b20ce76201923fa52c8073026c976d7aa5dc7433",
+      "license": "CC-BY-4.0",
+      "citation": "https://doi.org/10.7914/SN/HL",
+      "bytes": 17408,
+      "channels": [
+        {
+          "id": "HL.ARG..HHZ",
+          "latitude": 36.213558,
+          "longitude": 28.12122,
+          "name": "Αρχάγγελος",
+          "country": "GR",
+          "full_window": true,
+          "rate_hz": 100.0,
+          "count": 4501,
+          "first_utc": "2026-12-03T23:55:15.000000Z",
+          "last_utc": "2026-12-03T23:56:00.000000Z"
+        },
+        {
+          "id": "HL.ITM..HHZ",
+          "latitude": 37.178719,
+          "longitude": 21.92522,
+          "name": "Ιθώμη",
+          "country": "GR",
+          "full_window": true,
+          "rate_hz": 100.0,
+          "count": 4501,
+          "first_utc": "2026-12-03T23:55:15.000000Z",
+          "last_utc": "2026-12-03T23:56:00.000000Z"
+        },
+        {
+          "id": "HL.KEK..HHZ",
+          "latitude": 39.7127,
+          "longitude": 19.79623,
+          "name": "Κέρκυρα",
+          "country": "GR",
+          "full_window": true,
+          "rate_hz": 100.0,
+          "count": 4501,
+          "first_utc": "2026-12-03T23:55:15.000000Z",
+          "last_utc": "2026-12-03T23:56:00.000000Z"
+        },
+        {
+          "id": "HL.RDO..HHZ",
+          "latitude": 41.145031,
+          "longitude": 25.53553,
+          "name": "Ροδόπη (RDO)",
+          "country": "GR",
+          "full_window": true,
+          "rate_hz": 100.0,
+          "count": 4501,
+          "first_utc": "2026-12-03T23:55:15.000000Z",
+          "last_utc": "2026-12-03T23:56:00.000000Z"
+        }
+      ]
+    },
+    {
+      "file": "earth-global-IU-00-BHZ-3min.mseed",
+      "provider": "earth",
+      "source_url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=IU&station=ANMO%2CMAJO%2CSNZO%2CKONO%2CCOLA&location=00&channel=BHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+      "window_start": "2026-12-03T23:55:15.000000Z",
+      "window_end": "2026-12-03T23:56:00.000000Z",
+      "capture_utc": "2026-12-03T23:59:34.256850+00:00",
+      "sha256": "356f7921aee3b825ffc2132e4fbfede56c28a8290dc888da9baec8dd1144b35c",
+      "license": "Open-access GSN; consult data credit requirements",
+      "citation": "https://doi.org/10.7914/SN/IU",
+      "bytes": 12800,
+      "channels": [
+        {
+          "id": "IU.ANMO.00.BHZ",
+          "latitude": 34.94591,
+          "longitude": -106.4572,
+          "name": "Αλμπουκέρκη",
+          "country": "US",
+          "full_window": true,
+          "rate_hz": 40.0,
+          "count": 1800,
+          "first_utc": "2026-12-03T23:55:15.019538Z",
+          "last_utc": "2026-12-03T23:55:59.994538Z"
+        },
+        {
+          "id": "IU.COLA.00.BHZ",
+          "latitude": 64.873566,
+          "longitude": -147.861772,
+          "name": "COLA",
+          "country": "US",
+          "full_window": true,
+          "rate_hz": 40.0,
+          "count": 1800,
+          "first_utc": "2026-12-03T23:55:15.019538Z",
+          "last_utc": "2026-12-03T23:55:59.994538Z"
+        },
+        {
+          "id": "IU.KONO.00.BHZ",
+          "latitude": 59.6521,
+          "longitude": 9.5946,
+          "name": "KONO",
+          "country": "NO",
+          "full_window": true,
+          "rate_hz": 40.0,
+          "count": 1800,
+          "first_utc": "2026-12-03T23:55:15.019539Z",
+          "last_utc": "2026-12-03T23:55:59.994539Z"
+        },
+        {
+          "id": "IU.MAJO.00.BHZ",
+          "latitude": 36.54567,
+          "longitude": 138.20406,
+          "name": "Ματσουσίρο",
+          "country": "JP",
+          "full_window": true,
+          "rate_hz": 40.0,
+          "count": 1800,
+          "first_utc": "2026-12-03T23:55:15.019539Z",
+          "last_utc": "2026-12-03T23:55:59.994539Z"
+        },
+        {
+          "id": "IU.SNZO.00.BHZ",
+          "latitude": -41.3087,
+          "longitude": 174.7043,
+          "name": "Ουέλλινγκτον",
+          "country": "NZ",
+          "full_window": true,
+          "rate_hz": 40.0,
+          "count": 1800,
+          "first_utc": "2026-12-03T23:55:15.019539Z",
+          "last_utc": "2026-12-03T23:55:59.994539Z"
+        }
+      ]
+    },
+    {
+      "file": "noa-greek-HL-blank-HHZ-12min.mseed",
+      "provider": "noa",
+      "source_url": "https://eida.gein.noa.gr/fdsnws/dataselect/1/query?network=HL&station=ATH%2CITM%2CKZN%2CAPE%2CARG%2CTHL&location=--&channel=HHZ&starttime=2026-12-03T23%3A46%3A15&endtime=2026-12-03T23%3A47%3A00&nodata=404",
+      "window_start": "2026-12-03T23:46:15.000000Z",
+      "window_end": "2026-12-03T23:47:00.000000Z",
+      "capture_utc": "2026-12-03T23:59:45.007214+00:00",
+      "sha256": "d794bc63e0fd52284e748577e8cd0c7f0b38fda97cbdddc53e98efa31948e77c",
+      "license": "CC-BY-4.0",
+      "citation": "https://doi.org/10.7914/SN/HL",
+      "bytes": 32768,
+      "channels": [
+        {
+          "id": "HL.ATH..HHZ",
+          "latitude": 37.97384,
+          "longitude": 23.71767,
+          "name": "Αθήνα",
+          "country": "GR",
+          "full_window": true,
+          "rate_hz": 100.0,
+          "count": 4501,
+          "first_utc": "2026-12-03T23:46:15.000000Z",
+          "last_utc": "2026-12-03T23:47:00.000000Z"
+        },
+        {
+          "id": "HL.ARG..HHZ",
+          "latitude": 36.21356,
+          "longitude": 28.12122,
+          "name": "Ρόδος",
+          "country": "GR",
+          "full_window": true,
+          "rate_hz": 100.0,
+          "count": 4501,
+          "first_utc": "2026-12-03T23:46:15.000000Z",
+          "last_utc": "2026-12-03T23:47:00.000000Z"
+        },
+        {
+          "id": "HL.THL..HHZ",
+          "latitude": 39.56468,
+          "longitude": 22.0144,
+          "name": "Θεσσαλία",
+          "country": "GR",
+          "full_window": true,
+          "rate_hz": 100.0,
+          "count": 4501,
+          "first_utc": "2026-12-03T23:46:15.000000Z",
+          "last_utc": "2026-12-03T23:47:00.000000Z"
+        },
+        {
+          "id": "HL.APE..HHZ",
+          "latitude": 37.07274,
+          "longitude": 25.52301,
+          "name": "Απείρανθος",
+          "country": "GR",
+          "full_window": true,
+          "rate_hz": 100.0,
+          "count": 4501,
+          "first_utc": "2026-12-03T23:46:15.000000Z",
+          "last_utc": "2026-12-03T23:47:00.000000Z"
+        },
+        {
+          "id": "HL.ITM..HHZ",
+          "latitude": 37.17872,
+          "longitude": 21.92522,
+          "name": "Ιθώμη",
+          "country": "GR",
+          "full_window": true,
+          "rate_hz": 100.0,
+          "count": 4501,
+          "first_utc": "2026-12-03T23:46:15.000000Z",
+          "last_utc": "2026-12-03T23:47:00.000000Z"
+        },
+        {
+          "id": "HL.KZN..HHZ",
+          "latitude": 40.30331,
+          "longitude": 21.78209,
+          "name": "Κοζάνη",
+          "country": "GR",
+          "full_window": true,
+          "rate_hz": 100.0,
+          "count": 4501,
+          "first_utc": "2026-12-03T23:46:15.000000Z",
+          "last_utc": "2026-12-03T23:47:00.000000Z"
+        }
+      ]
+    },
+    {
+      "file": "epos-greek-CL-01-HHZ-3min.mseed",
+      "provider": "epos",
+      "source_url": "https://seisdata.epos-france.fr/fdsnws/dataselect/1/query?network=CL&station=MALA%2CPANR%2CZIRI&location=01&channel=HHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+      "window_start": "2026-12-03T23:55:15.000000Z",
+      "window_end": "2026-12-03T23:56:00.000000Z",
+      "capture_utc": "2026-12-03T23:59:38.309181+00:00",
+      "sha256": "337980175a7a8fc68c8381f6b04262ba28dea103ed54d26006076bf78c6e1293",
+      "license": "CC-BY-4.0",
+      "citation": "https://doi.org/10.15778/RESIF.CL",
+      "bytes": 27648,
+      "channels": [
+        {
+          "id": "CL.MALA.01.HHZ",
+          "latitude": 38.39341,
+          "longitude": 21.87263,
+          "name": "Μαλαμάτα",
+          "country": "GR",
+          "full_window": true,
+          "rate_hz": 100.0,
+          "count": 4501,
+          "first_utc": "2026-12-03T23:55:15.000000Z",
+          "last_utc": "2026-12-03T23:56:00.000000Z"
+        },
+        {
+          "id": "CL.PANR.01.HHZ",
+          "latitude": 38.37352,
+          "longitude": 22.24975,
+          "name": "PANR",
+          "country": "GR",
+          "full_window": true,
+          "rate_hz": 100.0,
+          "count": 4501,
+          "first_utc": "2026-12-03T23:55:15.000000Z",
+          "last_utc": "2026-12-03T23:56:00.000000Z"
+        },
+        {
+          "id": "CL.ZIRI.01.HHZ",
+          "latitude": 38.305141,
+          "longitude": 21.947648,
+          "name": "ZIRI",
+          "country": "GR",
+          "full_window": true,
+          "rate_hz": 100.0,
+          "count": 4501,
+          "first_utc": "2026-12-03T23:55:15.000000Z",
+          "last_utc": "2026-12-03T23:56:00.000000Z"
+        }
+      ]
+    },
+    {
+      "file": "epos-greek-CL-00-HHZ-3min.mseed",
+      "provider": "epos",
+      "source_url": "https://seisdata.epos-france.fr/fdsnws/dataselect/1/query?network=CL&station=TRIZ%2CPSAM%2CROD3&location=00&channel=HHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+      "window_start": "2026-12-03T23:55:15.000000Z",
+      "window_end": "2026-12-03T23:56:00.000000Z",
+      "capture_utc": "2026-12-03T23:59:38.350459+00:00",
+      "sha256": "e70afc9097c82d35b5cd926880f6a5ef3fb412423e093eacdf244eda02d854b3",
+      "license": "CC-BY-4.0",
+      "citation": "https://doi.org/10.15778/RESIF.CL",
+      "bytes": 18432,
+      "channels": [
+        {
+          "id": "CL.PSAM.00.HHZ",
+          "latitude": 38.321847,
+          "longitude": 22.184239,
+          "name": "PSAM",
+          "country": "GR",
+          "full_window": true,
+          "rate_hz": 100.0,
+          "count": 4501,
+          "first_utc": "2026-12-03T23:55:15.000000Z",
+          "last_utc": "2026-12-03T23:56:00.000000Z"
+        },
+        {
+          "id": "CL.ROD3.00.HHZ",
+          "latitude": 38.30811,
+          "longitude": 21.89204,
+          "name": "ROD3",
+          "country": "GR",
+          "full_window": true,
+          "rate_hz": 100.0,
+          "count": 4501,
+          "first_utc": "2026-12-03T23:55:15.000000Z",
+          "last_utc": "2026-12-03T23:56:00.000000Z"
+        },
+        {
+          "id": "CL.TRIZ.00.HHZ",
+          "latitude": 38.36543,
+          "longitude": 22.07272,
+          "name": "Τριζόνια",
+          "country": "GR",
+          "full_window": true,
+          "rate_hz": 100.0,
+          "count": 4501,
+          "first_utc": "2026-12-03T23:55:15.000000Z",
+          "last_utc": "2026-12-03T23:56:00.000000Z"
+        }
+      ]
+    },
+    {
+      "file": "epos-greek-CL-00-EHZ-3min.mseed",
+      "provider": "epos",
+      "source_url": "https://seisdata.epos-france.fr/fdsnws/dataselect/1/query?network=CL&station=AIOA%2CTEME&location=00&channel=EHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+      "window_start": "2026-12-03T23:55:15.000000Z",
+      "window_end": "2026-12-03T23:56:00.000000Z",
+      "capture_utc": "2026-12-03T23:59:41.674451+00:00",
+      "sha256": "968899574e386d437d21bcd2dfabedc58c1025bec6bbcbd2c60c581f2d8a4764",
+      "license": "CC-BY-4.0",
+      "citation": "https://doi.org/10.15778/RESIF.CL",
+      "bytes": 6144,
+      "channels": [
+        {
+          "id": "CL.TEME.00.EHZ",
+          "latitude": 38.23165,
+          "longitude": 22.11811,
+          "name": "Τέμενη",
+          "country": "GR",
+          "full_window": true,
+          "rate_hz": 100.0,
+          "count": 4501,
+          "first_utc": "2026-12-03T23:55:15.000000Z",
+          "last_utc": "2026-12-03T23:56:00.000000Z"
+        }
+      ]
+    },
+    {
+      "file": "epos-greek-CL-06-HHZ-3min.mseed",
+      "provider": "epos",
+      "source_url": "https://seisdata.epos-france.fr/fdsnws/dataselect/1/query?network=CL&station=MG06&location=06&channel=HHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+      "window_start": "2026-12-03T23:55:15.000000Z",
+      "window_end": "2026-12-03T23:56:00.000000Z",
+      "capture_utc": "2026-12-03T23:59:44.745648+00:00",
+      "sha256": "0ff8c54fea964f527e4ab670970ca09f0bd1dc1e8febad1e5ed8de3f2ecaa7da",
+      "license": "CC-BY-4.0",
+      "citation": "https://doi.org/10.15778/RESIF.CL",
+      "bytes": 6144,
+      "channels": [
+        {
+          "id": "CL.MG06.06.HHZ",
+          "latitude": 38.412867,
+          "longitude": 21.946234,
+          "name": "MG06",
+          "country": "GR",
+          "full_window": true,
+          "rate_hz": 100.0,
+          "count": 4501,
+          "first_utc": "2026-12-03T23:55:15.000000Z",
+          "last_utc": "2026-12-03T23:56:00.000000Z"
+        }
+      ]
+    }
+  ]
+}

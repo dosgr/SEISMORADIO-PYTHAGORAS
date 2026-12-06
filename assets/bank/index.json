@@ -1,0 +1,304 @@
+{
+  "piano": [
+    {
+      "root": 43,
+      "file": "piano-43.mp3"
+    },
+    {
+      "root": 48,
+      "file": "piano-48.mp3"
+    },
+    {
+      "root": 53,
+      "file": "piano-53.mp3"
+    },
+    {
+      "root": 58,
+      "file": "piano-58.mp3"
+    },
+    {
+      "root": 63,
+      "file": "piano-63.mp3"
+    },
+    {
+      "root": 68,
+      "file": "piano-68.mp3"
+    },
+    {
+      "root": 73,
+      "file": "piano-73.mp3"
+    },
+    {
+      "root": 78,
+      "file": "piano-78.mp3"
+    },
+    {
+      "root": 83,
+      "file": "piano-83.mp3"
+    }
+  ],
+  "harp": [
+    {
+      "root": 54,
+      "file": "harp-54.mp3"
+    },
+    {
+      "root": 60,
+      "file": "harp-60.mp3"
+    },
+    {
+      "root": 66,
+      "file": "harp-66.mp3"
+    },
+    {
+      "root": 72,
+      "file": "harp-72.mp3"
+    },
+    {
+      "root": 78,
+      "file": "harp-78.mp3"
+    },
+    {
+      "root": 84,
+      "file": "harp-84.mp3"
+    },
+    {
+      "root": 90,
+      "file": "harp-90.mp3"
+    }
+  ],
+  "strings": [
+    {
+      "root": 50,
+      "file": "strings-50.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    },
+    {
+      "root": 55,
+      "file": "strings-55.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    },
+    {
+      "root": 60,
+      "file": "strings-60.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    },
+    {
+      "root": 65,
+      "file": "strings-65.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    },
+    {
+      "root": 70,
+      "file": "strings-70.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    },
+    {
+      "root": 75,
+      "file": "strings-75.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    },
+    {
+      "root": 80,
+      "file": "strings-80.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    }
+  ],
+  "violin": [
+    {
+      "root": 58,
+      "file": "violin-58.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    },
+    {
+      "root": 63,
+      "file": "violin-63.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    },
+    {
+      "root": 68,
+      "file": "violin-68.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    },
+    {
+      "root": 73,
+      "file": "violin-73.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    },
+    {
+      "root": 78,
+      "file": "violin-78.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    },
+    {
+      "root": 83,
+      "file": "violin-83.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    }
+  ],
+  "cello": [
+    {
+      "root": 36,
+      "file": "cello-36.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    },
+    {
+      "root": 41,
+      "file": "cello-41.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    },
+    {
+      "root": 46,
+      "file": "cello-46.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    },
+    {
+      "root": 51,
+      "file": "cello-51.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    },
+    {
+      "root": 56,
+      "file": "cello-56.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    },
+    {
+      "root": 61,
+      "file": "cello-61.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    },
+    {
+      "root": 66,
+      "file": "cello-66.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    }
+  ],
+  "horn": [
+    {
+      "root": 48,
+      "file": "horn-48.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    },
+    {
+      "root": 53,
+      "file": "horn-53.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    },
+    {
+      "root": 58,
+      "file": "horn-58.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    },
+    {
+      "root": 63,
+      "file": "horn-63.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    },
+    {
+      "root": 68,
+      "file": "horn-68.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    },
+    {
+      "root": 73,
+      "file": "horn-73.mp3",
+      "loopStart": 0.88,
+      "loopEnd": 2.62
+    }
+  ],
+  "pizzicato": [
+    {
+      "root": 44,
+      "file": "pizzicato-44.mp3"
+    },
+    {
+      "root": 50,
+      "file": "pizzicato-50.mp3"
+    },
+    {
+      "root": 56,
+      "file": "pizzicato-56.mp3"
+    },
+    {
+      "root": 62,
+      "file": "pizzicato-62.mp3"
+    },
+    {
+      "root": 68,
+      "file": "pizzicato-68.mp3"
+    },
+    {
+      "root": 74,
+      "file": "pizzicato-74.mp3"
+    }
+  ],
+  "timpani": [
+    {
+      "root": 41,
+      "file": "timpani-41.mp3"
+    },
+    {
+      "root": 45,
+      "file": "timpani-45.mp3"
+    },
+    {
+      "root": 49,
+      "file": "timpani-49.mp3"
+    },
+    {
+      "root": 53,
+      "file": "timpani-53.mp3"
+    },
+    {
+      "root": 57,
+      "file": "timpani-57.mp3"
+    }
+  ],
+  "drums": [
+    {
+      "root": 36,
+      "file": "drums-36.mp3"
+    },
+    {
+      "root": 39,
+      "file": "drums-39.mp3"
+    },
+    {
+      "root": 42,
+      "file": "drums-42.mp3"
+    },
+    {
+      "root": 46,
+      "file": "drums-46.mp3"
+    },
+    {
+      "root": 49,
+      "file": "drums-49.mp3"
+    }
+  ]
+}

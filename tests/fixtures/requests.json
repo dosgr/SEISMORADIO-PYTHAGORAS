@@ -1,0 +1,399 @@
+[
+  {
+    "name": "earth-greek-HT-blank-HHZ-3min",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=HT&station=AGG%2CALN%2CLIT&location=--&channel=HHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+    "start": "2026-12-03T23:59:27.474415+00:00",
+    "captured": "2026-12-03T23:59:34.419303+00:00",
+    "params": {
+      "network": "HT",
+      "station": "AGG,ALN,LIT",
+      "location": "--",
+      "channel": "HHZ",
+      "starttime": "2026-12-03T23:55:15",
+      "endtime": "2026-12-03T23:56:00",
+      "nodata": 404
+    },
+    "bytes": 12288,
+    "sha256": "e768bb0c1082f9b7545e940d9e1ed71ac1a8db3f95274236f7720323d7d10a02",
+    "curl": "200\t6.934379\thttps://service.earthscope.org/fdsnws/dataselect/1/query?network=HT&station=AGG%2CALN%2CLIT&location=--&channel=HHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+    "error": "",
+    "cors": [
+      "access-control-allow-origin: *"
+    ]
+  },
+  {
+    "name": "earth-greek-HT-blank-HHZ-12min",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=HT&station=AGG%2CALN%2CLIT&location=--&channel=HHZ&starttime=2026-12-03T23%3A46%3A15&endtime=2026-12-03T23%3A47%3A00&nodata=404",
+    "start": "2026-12-03T23:59:27.474879+00:00",
+    "captured": "2026-12-03T23:59:34.485844+00:00",
+    "params": {
+      "network": "HT",
+      "station": "AGG,ALN,LIT",
+      "location": "--",
+      "channel": "HHZ",
+      "starttime": "2026-12-03T23:46:15",
+      "endtime": "2026-12-03T23:47:00",
+      "nodata": 404
+    },
+    "bytes": 12288,
+    "sha256": "66e1a09edd09d8d9ae3b40a557b770fe0a2a35291155d1a18d16faf8c3e58bc7",
+    "curl": "200\t6.998368\thttps://service.earthscope.org/fdsnws/dataselect/1/query?network=HT&station=AGG%2CALN%2CLIT&location=--&channel=HHZ&starttime=2026-12-03T23%3A46%3A15&endtime=2026-12-03T23%3A47%3A00&nodata=404",
+    "error": "",
+    "cors": [
+      "access-control-allow-origin: *"
+    ]
+  },
+  {
+    "name": "earth-greek-HL-blank-HHZ-3min",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=HL&station=ARG%2CITM%2CKEK%2CRDO&location=--&channel=HHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+    "start": "2026-12-03T23:59:27.475076+00:00",
+    "captured": "2026-12-03T23:59:34.470622+00:00",
+    "params": {
+      "network": "HL",
+      "station": "ARG,ITM,KEK,RDO",
+      "location": "--",
+      "channel": "HHZ",
+      "starttime": "2026-12-03T23:55:15",
+      "endtime": "2026-12-03T23:56:00",
+      "nodata": 404
+    },
+    "bytes": 17408,
+    "sha256": "fed386247e55043b20ec50b7b20ce76201923fa52c8073026c976d7aa5dc7433",
+    "curl": "200\t6.986034\thttps://service.earthscope.org/fdsnws/dataselect/1/query?network=HL&station=ARG%2CITM%2CKEK%2CRDO&location=--&channel=HHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+    "error": "",
+    "cors": [
+      "access-control-allow-origin: *"
+    ]
+  },
+  {
+    "name": "earth-greek-HL-blank-HHZ-12min",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=HL&station=ARG%2CITM%2CKEK%2CRDO&location=--&channel=HHZ&starttime=2026-12-03T23%3A46%3A15&endtime=2026-12-03T23%3A47%3A00&nodata=404",
+    "start": "2026-12-03T23:59:27.475708+00:00",
+    "captured": "2026-12-03T23:59:34.454057+00:00",
+    "params": {
+      "network": "HL",
+      "station": "ARG,ITM,KEK,RDO",
+      "location": "--",
+      "channel": "HHZ",
+      "starttime": "2026-12-03T23:46:15",
+      "endtime": "2026-12-03T23:47:00",
+      "nodata": 404
+    },
+    "bytes": 18432,
+    "sha256": "1dfae9a6d6a91ad063cc5cb4048baf227132d18ef4e9b2e15f4f67d253a112aa",
+    "curl": "200\t6.965953\thttps://service.earthscope.org/fdsnws/dataselect/1/query?network=HL&station=ARG%2CITM%2CKEK%2CRDO&location=--&channel=HHZ&starttime=2026-12-03T23%3A46%3A15&endtime=2026-12-03T23%3A47%3A00&nodata=404",
+    "error": "",
+    "cors": [
+      "access-control-allow-origin: *"
+    ]
+  },
+  {
+    "name": "earth-global-IU-00-BHZ-3min",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=IU&station=ANMO%2CMAJO%2CSNZO%2CKONO%2CCOLA&location=00&channel=BHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+    "start": "2026-12-03T23:59:27.476357+00:00",
+    "captured": "2026-12-03T23:59:34.256850+00:00",
+    "params": {
+      "network": "IU",
+      "station": "ANMO,MAJO,SNZO,KONO,COLA",
+      "location": "00",
+      "channel": "BHZ",
+      "starttime": "2026-12-03T23:55:15",
+      "endtime": "2026-12-03T23:56:00",
+      "nodata": 404
+    },
+    "bytes": 12800,
+    "sha256": "356f7921aee3b825ffc2132e4fbfede56c28a8290dc888da9baec8dd1144b35c",
+    "curl": "200\t6.768602\thttps://service.earthscope.org/fdsnws/dataselect/1/query?network=IU&station=ANMO%2CMAJO%2CSNZO%2CKONO%2CCOLA&location=00&channel=BHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+    "error": "",
+    "cors": [
+      "access-control-allow-origin: *"
+    ]
+  },
+  {
+    "name": "earth-global-IU-00-BHZ-12min",
+    "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=IU&station=ANMO%2CMAJO%2CSNZO%2CKONO%2CCOLA&location=00&channel=BHZ&starttime=2026-12-03T23%3A46%3A15&endtime=2026-12-03T23%3A47%3A00&nodata=404",
+    "start": "2026-12-03T23:59:27.476593+00:00",
+    "captured": "2026-12-03T23:59:34.543965+00:00",
+    "params": {
+      "network": "IU",
+      "station": "ANMO,MAJO,SNZO,KONO,COLA",
+      "location": "00",
+      "channel": "BHZ",
+      "starttime": "2026-12-03T23:46:15",
+      "endtime": "2026-12-03T23:47:00",
+      "nodata": 404
+    },
+    "bytes": 13312,
+    "sha256": "67fe73cbd8018e653a6ea4b9349160d5a7a80587254f126df2564bd2b7f3163f",
+    "curl": "200\t7.055376\thttps://service.earthscope.org/fdsnws/dataselect/1/query?network=IU&station=ANMO%2CMAJO%2CSNZO%2CKONO%2CCOLA&location=00&channel=BHZ&starttime=2026-12-03T23%3A46%3A15&endtime=2026-12-03T23%3A47%3A00&nodata=404",
+    "error": "",
+    "cors": [
+      "access-control-allow-origin: *"
+    ]
+  },
+  {
+    "name": "noa-greek-HL-blank-HHZ-3min",
+    "url": "https://eida.gein.noa.gr/fdsnws/dataselect/1/query?network=HL&station=ATH%2CITM%2CKZN%2CAPE%2CARG%2CTHL&location=--&channel=HHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+    "start": "2026-12-03T23:59:34.257350+00:00",
+    "captured": "2026-12-03T23:59:41.832051+00:00",
+    "params": {
+      "network": "HL",
+      "station": "ATH,ITM,KZN,APE,ARG,THL",
+      "location": "--",
+      "channel": "HHZ",
+      "starttime": "2026-12-03T23:55:15",
+      "endtime": "2026-12-03T23:56:00",
+      "nodata": 404
+    },
+    "bytes": 358,
+    "sha256": "d534fc845609cdc0cfb541cc54175f3ab1ec2516504188d20e1bc6cff2b61438",
+    "curl": "404\t7.563174\thttps://eida.gein.noa.gr/fdsnws/dataselect/1/query?network=HL&station=ATH%2CITM%2CKZN%2CAPE%2CARG%2CTHL&location=--&channel=HHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+    "error": "",
+    "body": "Error 404: Not Found\n\nno metadata found\n\nUsage details are available from /fdsnws/dataselect/1/\n\nRequest:\n/fdsnws/dataselect/1/query?network=HL&statio",
+    "cors": [
+      "access-control-allow-origin: *"
+    ]
+  },
+  {
+    "name": "noa-greek-HL-blank-HHZ-12min",
+    "url": "https://eida.gein.noa.gr/fdsnws/dataselect/1/query?network=HL&station=ATH%2CITM%2CKZN%2CAPE%2CARG%2CTHL&location=--&channel=HHZ&starttime=2026-12-03T23%3A46%3A15&endtime=2026-12-03T23%3A47%3A00&nodata=404",
+    "start": "2026-12-03T23:59:34.419515+00:00",
+    "captured": "2026-12-03T23:59:45.007214+00:00",
+    "params": {
+      "network": "HL",
+      "station": "ATH,ITM,KZN,APE,ARG,THL",
+      "location": "--",
+      "channel": "HHZ",
+      "starttime": "2026-12-03T23:46:15",
+      "endtime": "2026-12-03T23:47:00",
+      "nodata": 404
+    },
+    "bytes": 32768,
+    "sha256": "d794bc63e0fd52284e748577e8cd0c7f0b38fda97cbdddc53e98efa31948e77c",
+    "curl": "200\t10.576695\thttps://eida.gein.noa.gr/fdsnws/dataselect/1/query?network=HL&station=ATH%2CITM%2CKZN%2CAPE%2CARG%2CTHL&location=--&channel=HHZ&starttime=2026-12-03T23%3A46%3A15&endtime=2026-12-03T23%3A47%3A00&nodata=404",
+    "error": "",
+    "cors": [
+      "access-control-allow-origin: *"
+    ]
+  },
+  {
+    "name": "noa2-greek-HL-blank-HHZ-12min",
+    "url": "https://eida2.gein.noa.gr/fdsnws/dataselect/1/query?network=HL&station=ATH%2CITM%2CKZN%2CAPE%2CARG%2CTHL&location=--&channel=HHZ&starttime=2026-12-03T23%3A46%3A15&endtime=2026-12-03T23%3A47%3A00&nodata=404",
+    "start": "2026-12-03T23:59:34.454364+00:00",
+    "captured": "2026-12-03T23:59:44.337802+00:00",
+    "params": {
+      "network": "HL",
+      "station": "ATH,ITM,KZN,APE,ARG,THL",
+      "location": "--",
+      "channel": "HHZ",
+      "starttime": "2026-12-03T23:46:15",
+      "endtime": "2026-12-03T23:47:00",
+      "nodata": 404
+    },
+    "bytes": 32768,
+    "sha256": "d794bc63e0fd52284e748577e8cd0c7f0b38fda97cbdddc53e98efa31948e77c",
+    "curl": "200\t9.873441\thttps://eida2.gein.noa.gr/fdsnws/dataselect/1/query?network=HL&station=ATH%2CITM%2CKZN%2CAPE%2CARG%2CTHL&location=--&channel=HHZ&starttime=2026-12-03T23%3A46%3A15&endtime=2026-12-03T23%3A47%3A00&nodata=404",
+    "error": "",
+    "cors": [
+      "access-control-allow-origin: *"
+    ]
+  },
+  {
+    "name": "epos-greek-CL-01-HHZ-3min",
+    "url": "https://seisdata.epos-france.fr/fdsnws/dataselect/1/query?network=CL&station=MALA%2CPANR%2CZIRI&location=01&channel=HHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+    "start": "2026-12-03T23:59:34.470848+00:00",
+    "captured": "2026-12-03T23:59:38.309181+00:00",
+    "params": {
+      "network": "CL",
+      "station": "MALA,PANR,ZIRI",
+      "location": "01",
+      "channel": "HHZ",
+      "starttime": "2026-12-03T23:55:15",
+      "endtime": "2026-12-03T23:56:00",
+      "nodata": 404
+    },
+    "bytes": 27648,
+    "sha256": "337980175a7a8fc68c8381f6b04262ba28dea103ed54d26006076bf78c6e1293",
+    "curl": "200\t3.828881\thttps://seisdata.epos-france.fr/fdsnws/dataselect/1/query?network=CL&station=MALA%2CPANR%2CZIRI&location=01&channel=HHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+    "error": "",
+    "cors": [
+      "access-control-allow-origin: *"
+    ]
+  },
+  {
+    "name": "epos-greek-CL-01-HHZ-12min",
+    "url": "https://seisdata.epos-france.fr/fdsnws/dataselect/1/query?network=CL&station=MALA%2CPANR%2CZIRI&location=01&channel=HHZ&starttime=2026-12-03T23%3A46%3A15&endtime=2026-12-03T23%3A47%3A00&nodata=404",
+    "start": "2026-12-03T23:59:34.486017+00:00",
+    "captured": "2026-12-03T23:59:38.308359+00:00",
+    "params": {
+      "network": "CL",
+      "station": "MALA,PANR,ZIRI",
+      "location": "01",
+      "channel": "HHZ",
+      "starttime": "2026-12-03T23:46:15",
+      "endtime": "2026-12-03T23:47:00",
+      "nodata": 404
+    },
+    "bytes": 28672,
+    "sha256": "01af1ad9b33afe1427e6091b896ddc91f594f90a639553934155a83a0fa1963e",
+    "curl": "200\t3.809134\thttps://seisdata.epos-france.fr/fdsnws/dataselect/1/query?network=CL&station=MALA%2CPANR%2CZIRI&location=01&channel=HHZ&starttime=2026-12-03T23%3A46%3A15&endtime=2026-12-03T23%3A47%3A00&nodata=404",
+    "error": "",
+    "cors": [
+      "access-control-allow-origin: *"
+    ]
+  },
+  {
+    "name": "epos-greek-CL-00-HHZ-3min",
+    "url": "https://seisdata.epos-france.fr/fdsnws/dataselect/1/query?network=CL&station=TRIZ%2CPSAM%2CROD3&location=00&channel=HHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+    "start": "2026-12-03T23:59:34.544251+00:00",
+    "captured": "2026-12-03T23:59:38.350459+00:00",
+    "params": {
+      "network": "CL",
+      "station": "TRIZ,PSAM,ROD3",
+      "location": "00",
+      "channel": "HHZ",
+      "starttime": "2026-12-03T23:55:15",
+      "endtime": "2026-12-03T23:56:00",
+      "nodata": 404
+    },
+    "bytes": 18432,
+    "sha256": "e70afc9097c82d35b5cd926880f6a5ef3fb412423e093eacdf244eda02d854b3",
+    "curl": "200\t3.796559\thttps://seisdata.epos-france.fr/fdsnws/dataselect/1/query?network=CL&station=TRIZ%2CPSAM%2CROD3&location=00&channel=HHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+    "error": "",
+    "cors": [
+      "access-control-allow-origin: *"
+    ]
+  },
+  {
+    "name": "epos-greek-CL-00-HHZ-12min",
+    "url": "https://seisdata.epos-france.fr/fdsnws/dataselect/1/query?network=CL&station=TRIZ%2CPSAM%2CROD3&location=00&channel=HHZ&starttime=2026-12-03T23%3A46%3A15&endtime=2026-12-03T23%3A47%3A00&nodata=404",
+    "start": "2026-12-03T23:59:38.308639+00:00",
+    "captured": "2026-12-03T23:59:41.776804+00:00",
+    "params": {
+      "network": "CL",
+      "station": "TRIZ,PSAM,ROD3",
+      "location": "00",
+      "channel": "HHZ",
+      "starttime": "2026-12-03T23:46:15",
+      "endtime": "2026-12-03T23:47:00",
+      "nodata": 404
+    },
+    "bytes": 18432,
+    "sha256": "f37cfcda059eeb7f4ff5f76ed68b7ee0fa9ff4474d106a1743c07bbbb3c69ca7",
+    "curl": "200\t3.457729\thttps://seisdata.epos-france.fr/fdsnws/dataselect/1/query?network=CL&station=TRIZ%2CPSAM%2CROD3&location=00&channel=HHZ&starttime=2026-12-03T23%3A46%3A15&endtime=2026-12-03T23%3A47%3A00&nodata=404",
+    "error": "",
+    "cors": [
+      "access-control-allow-origin: *"
+    ]
+  },
+  {
+    "name": "epos-greek-CL-00-EHZ-3min",
+    "url": "https://seisdata.epos-france.fr/fdsnws/dataselect/1/query?network=CL&station=AIOA%2CTEME&location=00&channel=EHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+    "start": "2026-12-03T23:59:38.309423+00:00",
+    "captured": "2026-12-03T23:59:41.674451+00:00",
+    "params": {
+      "network": "CL",
+      "station": "AIOA,TEME",
+      "location": "00",
+      "channel": "EHZ",
+      "starttime": "2026-12-03T23:55:15",
+      "endtime": "2026-12-03T23:56:00",
+      "nodata": 404
+    },
+    "bytes": 6144,
+    "sha256": "968899574e386d437d21bcd2dfabedc58c1025bec6bbcbd2c60c581f2d8a4764",
+    "curl": "200\t3.355268\thttps://seisdata.epos-france.fr/fdsnws/dataselect/1/query?network=CL&station=AIOA%2CTEME&location=00&channel=EHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+    "error": "",
+    "cors": [
+      "access-control-allow-origin: *"
+    ]
+  },
+  {
+    "name": "epos-greek-CL-00-EHZ-12min",
+    "url": "https://seisdata.epos-france.fr/fdsnws/dataselect/1/query?network=CL&station=AIOA%2CTEME&location=00&channel=EHZ&starttime=2026-12-03T23%3A46%3A15&endtime=2026-12-03T23%3A47%3A00&nodata=404",
+    "start": "2026-12-03T23:59:38.350666+00:00",
+    "captured": "2026-12-03T23:59:41.777607+00:00",
+    "params": {
+      "network": "CL",
+      "station": "AIOA,TEME",
+      "location": "00",
+      "channel": "EHZ",
+      "starttime": "2026-12-03T23:46:15",
+      "endtime": "2026-12-03T23:47:00",
+      "nodata": 404
+    },
+    "bytes": 6144,
+    "sha256": "6cfa4ffa1a839df746381a3f39080fdf2e6356bb0a975e3c85e01f917d7161fa",
+    "curl": "200\t3.418081\thttps://seisdata.epos-france.fr/fdsnws/dataselect/1/query?network=CL&station=AIOA%2CTEME&location=00&channel=EHZ&starttime=2026-12-03T23%3A46%3A15&endtime=2026-12-03T23%3A47%3A00&nodata=404",
+    "error": "",
+    "cors": [
+      "access-control-allow-origin: *"
+    ]
+  },
+  {
+    "name": "epos-greek-CL-06-HHZ-3min",
+    "url": "https://seisdata.epos-france.fr/fdsnws/dataselect/1/query?network=CL&station=MG06&location=06&channel=HHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+    "start": "2026-12-03T23:59:41.674667+00:00",
+    "captured": "2026-12-03T23:59:44.745648+00:00",
+    "params": {
+      "network": "CL",
+      "station": "MG06",
+      "location": "06",
+      "channel": "HHZ",
+      "starttime": "2026-12-03T23:55:15",
+      "endtime": "2026-12-03T23:56:00",
+      "nodata": 404
+    },
+    "bytes": 6144,
+    "sha256": "0ff8c54fea964f527e4ab670970ca09f0bd1dc1e8febad1e5ed8de3f2ecaa7da",
+    "curl": "200\t3.061967\thttps://seisdata.epos-france.fr/fdsnws/dataselect/1/query?network=CL&station=MG06&location=06&channel=HHZ&starttime=2026-12-03T23%3A55%3A15&endtime=2026-12-03T23%3A56%3A00&nodata=404",
+    "error": "",
+    "cors": [
+      "access-control-allow-origin: *"
+    ]
+  },
+  {
+    "name": "epos-greek-CL-06-HHZ-12min",
+    "url": "https://seisdata.epos-france.fr/fdsnws/dataselect/1/query?network=CL&station=MG06&location=06&channel=HHZ&starttime=2026-12-03T23%3A46%3A15&endtime=2026-12-03T23%3A47%3A00&nodata=404",
+    "start": "2026-12-03T23:59:41.777010+00:00",
+    "captured": "2026-12-03T23:59:44.688008+00:00",
+    "params": {
+      "network": "CL",
+      "station": "MG06",
+      "location": "06",
+      "channel": "HHZ",
+      "starttime": "2026-12-03T23:46:15",
+      "endtime": "2026-12-03T23:47:00",
+      "nodata": 404
+    },
+    "bytes": 5632,
+    "sha256": "de740e8e4223cfe7258aa6592fe75a252f1a964a85af2bea7a0ff8f4932e0506",
+    "curl": "200\t2.901225\thttps://seisdata.epos-france.fr/fdsnws/dataselect/1/query?network=CL&station=MG06&location=06&channel=HHZ&starttime=2026-12-03T23%3A46%3A15&endtime=2026-12-03T23%3A47%3A00&nodata=404",
+    "error": "",
+    "cors": [
+      "access-control-allow-origin: *"
+    ]
+  },
+  {
+    "name": "scedc-global-CI-blank-HHZ-12min",
+    "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/query?network=CI&station=DEV%2CISA%2CSVD&location=--&channel=HHZ&starttime=2026-12-03T23%3A46%3A15&endtime=2026-12-03T23%3A47%3A00&nodata=404",
+    "start": "2026-12-03T23:59:41.777785+00:00",
+    "captured": "2026-12-03T23:59:45.722607+00:00",
+    "params": {
+      "network": "CI",
+      "station": "DEV,ISA,SVD",
+      "location": "--",
+      "channel": "HHZ",
+      "starttime": "2026-12-03T23:46:15",
+      "endtime": "2026-12-03T23:47:00",
+      "nodata": 404
+    },
+    "bytes": 28672,
+    "sha256": "09cec6c85a33d8693c61618e282fcb604da8c436c9ae318d165c96e5854413ee",
+    "curl": "200\t3.935224\thttps://service.scedc.caltech.edu/fdsnws/dataselect/1/query?network=CI&station=DEV%2CISA%2CSVD&location=--&channel=HHZ&starttime=2026-12-03T23%3A46%3A15&endtime=2026-12-03T23%3A47%3A00&nodata=404",
+    "error": "",
+    "cors": [
+      "access-control-allow-origin: *"
+    ]
+  }
+]
