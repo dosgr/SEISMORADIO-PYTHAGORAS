@@ -63,3 +63,32 @@ The work is dedicated to children and volunteers. [Dedication EN](https://pythag
 [AGPL v3 for the code](LICENSE) · [CC BY-SA 4.0 for original content](https://creativecommons.org/licenses/by-sa/4.0/) · [Third-party assets and terms](docs/ASSETS.md) · [Notices](NOTICE.md)
 
 [dOs.Gr](https://dos.gr/) · [Lyk.Gr](https://lyk.gr/) · [Donate](https://pythagoras.dos.gr/#support-creativity)
+
+
+## Citation / Βιβλιογραφική αναφορά
+
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24962170.svg)](https://doi.org/10.5281/zenodo.24962170)
+
+Use the DOI for the archived release you used. Για την παραπομπή σου χρησιμοποίησε το DOI της έκδοσης που χρησιμοποίησες. [Concept DOI](https://doi.org/10.5281/zenodo.24962170) · [CITATION.cff](CITATION.cff).
+
+### Archival & Preservation / Αρχειοθέτηση
+
+Versions ending in `-archive.1` are documented archival source variants with original neutral support icons. Each ZIP contains the original release, commit, and per-file checksums in `ARCHIVAL-VARIANT.md`.
+
+Οι εκδόσεις με κατάληξη `-archive.1` είναι τεκμηριωμένα αρχειακά αντίγραφα με ουδέτερα γραφικά υποστήριξης. Το αρχικό release, το commit και τα αποτυπώματα ανά αρχείο περιγράφονται στο `ARCHIVAL-VARIANT.md`.
+
+- [v1.0.0](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v1.0.0) · [v1.0.0-archive.1 — 10.5281/zenodo.24962171](https://doi.org/10.5281/zenodo.24962171)
+- [v1.0.1](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v1.0.1) · [v1.0.1-archive.1 — 10.5281/zenodo.24962251](https://doi.org/10.5281/zenodo.24962251)
+
+Kekempanos, L. (2026). *SEISMORADIO PYTHAGORAS ∞ – Σεισμοράδιο Πυθαγόρας ∞* (v1.0.1-archive.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24962251
+
+```bibtex
+@software{kekempanos2026seismoradiopythagoras,
+  author = {Kekempanos, Lykourgos},
+  title = {SEISMORADIO PYTHAGORAS ∞ – Σεισμοράδιο Πυθαγόρας ∞},
+  year = {2026},
+  version = {v1.0.1-archive.1},
+  doi = {10.5281/zenodo.24962251},
+  publisher = {Zenodo}
+}
+```
