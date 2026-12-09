@@ -74,7 +74,7 @@ for ($i=0;$i<$owners;$i++) {
         $rank=$i*$perOwner+$j;
         $role=$i%2?'human':'agent';
         $id=substr(hash('sha256',(string)$rank),0,24);
-        $rows[hash('sha256','fixture-'.$j)]=['id'=>$id,'actor'=>$role,'access'=>$role==='human'?'visual':'structured',
+        $rows[hash('sha256','fixture-'.$j)]=['id'=>$id,'actor'=>$role,'access'=>'visual',
             'channel'=>CHANNELS[$j%5],'challenge'=>$j%3?'copy':'infinity','difficulty'=>'normal','startLevel'=>'1',
             'name'=>($role==='human'?'Δοκιμή ':'Agent ').$i,'defaultName'=>false,'score'=>$rank,
             'solved'=>120,'attempts'=>128,'accuracy'=>0.9375,'level'=>$level,'maxLevel'=>$level,'maxSegmentsSolved'=>'120',
@@ -88,7 +88,7 @@ $elapsedFixture=round((hrtime(true)-$afterFixture)/1e6,1);
 $timer=hrtime(true);
 $top=$ranking->leaderboard([],true);
 $cold=round((hrtime(true)-$timer)/1e6,2);
-check($top['counts']===['results'=>$synthetic,'players'=>$owners,'humans'=>900,'agents'=>900],'bad counts');
+check($top['counts']===['results'=>$synthetic,'players'=>$owners,'humans'=>900,'agents'=>900,'assisted'=>0],'bad counts');
 check(array_column($top['rows'],'score')===range($synthetic-1,$synthetic-10),'Top 10 wrong');
 $timer=hrtime(true);
 $page=$ranking->leaderboard(['page'=>'71'],false);

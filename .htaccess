@@ -1,6 +1,8 @@
 Options -Indexes
 AddType application/javascript .js .mjs
 AddType application/json .json
+AddType application/manifest+json .webmanifest
+AddType application/octet-stream .mseed
 AddType application/xml .xml
 AddType image/webp .webp
 <IfModule mod_headers.c>

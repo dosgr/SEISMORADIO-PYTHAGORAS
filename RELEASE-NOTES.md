@@ -1,34 +1,18 @@
-# SEISMORADIO PYTHAGORAS ∞ v1.0.1
+# SEISMORADIO-PYTHAGORAS v2.0.0 — The Geometry of Music
+
+**Official stable release · 2026-12-09**  
+Build `atlas-earth-observatory-20261209-release`
 
 [Ελληνικά](https://pythagoras.dos.gr/) · [English](https://pythagoras.dos.gr/en/)
 
-**One Earth. Five Music Channels. Infinite Challenges.**\
-**The Earth composes. Mathematics reveals. You create.**\
-**Easy to Learn. Hard to Master. Impossible to Finish.**\
-**Born in Greece. Powered by Earth. Inspired by Pythagoras.**\
-**Open Source. Self-Hosted. Portable. Database-Free.**\
-**Download. Extract. Play.**
+- Νέα Infinite Orchestra με 36 κανάλια, 20 κανάλια Γαλήνης και προαιρετική Classic Engine με τα πέντε κλασικά κανάλια.
+- Προσωπική σύνθεση από πραγματικές κυματομορφές, ιστορική βιβλιοθήκη 2.462 παραθύρων και επαληθευμένη Offline προετοιμασία.
+- Δίγλωσσο, ανεξάρτητο παρατηρητήριο Ελλάδας και κόσμου με φίλτρα, χάρτη και τοπικό υπόβαθρο.
+- Καθαρή εγκατάσταση μέσω cPanel. Επαλήθευσε τα SHA-256 και κράτησε αντίγραφο των ρυθμίσεων και της ιδιωτικής κατάταξης πριν από τη διαγραφή.
 
-## Ελληνικά
+- Infinite Orchestra with 36 channels, 20 serenity channels and the five original channels in Classic Engine.
+- Personal music from authentic waveforms, a historical library of 2,462 windows and verified offline preparation.
+- An independent bilingual Greece and worldwide earthquake observatory, with filters and local map assets.
+- Clean cPanel installation. Verify the SHA-256 checksums and back up your settings and private ranking data where applicable.
 
-- Η Συμπλήρωση αγνοεί τις ακμές που ήδη υπάρχουν, χωρίς χρέωση κίνησης. Επισημαίνει την επόμενη ενέργεια, με σαφές υπόμνημα και ενεργό κουμπί «Έλεγχος» όταν συμπληρωθούν οι γραμμές.
-- Η Μελωδία δείχνει και παίζει κάθε βήμα, με επανάληψη στην προσωπική λειτουργία και θέση του πρώτου λάθους.
-- Ο κύκλος καταλαμβάνει περίπου 92% της περιοχής παιχνιδιού σε κινητά portrait. Τα μεγαλύτερα σημεία αφής, η εστίαση και οι διακριτοί τύποι γραμμής βελτιώνουν τον χειρισμό.
-- Αφιέρωση, οδηγοί και πληροφορίες ανοίγουν στην ίδια καρτέλα. Στις δοκιμές αποδείχθηκε ότι διατηρούνται η μουσική και η πρόοδος του γύρου.
-- Επαληθευμένη κατάταξη browser, Top 10, φίλτρα, CSV/JSON και απόσυρση. Τα εργαλεία AI μπορούν να δοκιμάσουν τα κανονικά χειριστήρια του browser. Το εξειδικευμένο δημόσιο Agent API παραμένει στον μελλοντικό σχεδιασμό.
-
-## English
-
-- Completing shapes gives immediate feedback, retains the selected point when an edge already exists and highlights Check at the right moment. Melody has individual audio and visual cues, replay and first-mismatch feedback.
-- The mobile portrait circle uses around 92% of the playfield. Larger targets, clearer focus and distinct line styles make the controls easier to use.
-- Dedication and guides open in-page. The tested navigation preserved playback and the current round.
-- Browser rankings include server verification, Top 10, filters, exports and score withdrawal. AI tools may attempt play through ordinary browser controls. The dedicated public Agent API is deferred.
-
-## Install · Εγκατάσταση
-
-Use the attached cPanel ZIP. For a clean upgrade back up the previous installation, then extract in the chosen document root. See the guides for rollback, hidden files and the health check. Test scope includes 100 consecutive assisted rounds, six without revealing the solution, Chromium/Firefox/WebKit on Linux and Apache with PHP 8.3.6-FPM. Mobile profiles were emulated. The public hosting environment and physical devices were outside the release QA.
-
-[Οδηγίες EL](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/blob/v1.0.1/INSTALL-cPanel.el.md) · [Installation EN](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/blob/v1.0.1/INSTALL-cPanel.en.md) · [QA EL](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/blob/v1.0.1/docs/QA-v1.0.1.el.md) · [QA EN](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/blob/v1.0.1/docs/QA-v1.0.1.en.md)
-
-**Ιδέα & δημιουργία: Λυκούργος Κεκεμπάνος | Lyk.Gr — Με τη συνδρομή GPT.**\
-**(ↄ) Copyleft 2026–27 — AGPL v3 / CC BY-SA 4.0**
+[Clean installation and rollback](docs/CLEAN-EN.md) · [Καθαρή εγκατάσταση και επαναφορά](docs/CLEAN-EL.md)

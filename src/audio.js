@@ -1,5 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import {createState,generatePhrase,version} from './phrase-score.mjs';
+import * as atlas from './orchestra/atlas.mjs';
+import * as classic from './phrase-score.mjs';
+const engines={classic,atlas};
+import {renderOrchestraNote} from './orchestra/orchestra-audio.mjs';
+
+import {atlasChannels} from './orchestra/atlas-catalog.mjs';
+import {relaxationPalettes} from './orchestra/relaxation.mjs';
+import {playbackGain} from './orchestra/playback-mix.mjs';
 
 const bankURL=new URL('../assets/bank/',import.meta.url);
 const phraseBankURL=new URL('../assets/lab-bank/',import.meta.url);
@@ -18,7 +25,7 @@ export class EarthAudio {
     this.onChange=onChange;
     this.rows=[];this.produced=[];this.activity=[];
     this.bank=new Map();this.layers=new Set();this.pending=[];this.channelStates=new Map();
-    this.channel='ambient';this.volume=.7;this.muted=false;this.bufferSeconds=150;
+    this.engine='atlas';this.activeEngine='atlas';this.stateKey=null;this.channel='ambient';this.program='original';this.volume=.7;this.muted=false;this.bufferSeconds=150;
     this.playing=false;this.token=0;this.initialSeed=crypto.getRandomValues(new Uint32Array(1))[0];
     this.quality='samples';this.savedWindow=48;this.generation=0;
   }
@@ -80,7 +87,11 @@ export class EarthAudio {
       return response.json();
     };
     const [newIndex,oldIndex]=await Promise.all(indexes.map(fetchIndex));
-    const entries=styles[channel].flatMap(instrument=>{
+    const atlas=atlasChannels[channel];
+    const identities=channel==='universal'?Object.keys(atlasChannels):relaxationPalettes[channel]??[channel];
+    const variants=identities.flatMap(id=>atlasChannels[id]?.orchestras??[]);
+    const voices=atlas?[...new Set(variants.flat())]:styles[channel];
+    const entries=voices.flatMap(instrument=>{
       const modern=newIndex[instrument];
       const samples=modern??oldIndex[instrument]??[];
       return samples.map(sample=>({sample,instrument,root:modern?phraseBankURL:bankURL}));
@@ -143,7 +154,7 @@ export class EarthAudio {
       bank=new Map();
     }
     if(token!==this.token||!this.playing) return;
-    if(align && this.layer && channel!==this.activeChannel) {
+    if(align && this.layer && (channel!==this.activeChannel||this.engine!==this.activeEngine)) {
       const now=this.context.currentTime;
       const frame=this.produced.findLast(item=>item.start<=now&&item.end>now&&item.generation===this.generation);
       let boundary=frame?.start;
@@ -157,6 +168,7 @@ export class EarthAudio {
     }
     this.bank=bank;
     this.activeChannel=channel;
+    this.activeEngine=this.engine;
     this.loadedChannel=bank.size?channel:null;
     this.quality=bank.size?'samples':'synthetic';
     this.transition();
@@ -166,6 +178,7 @@ export class EarthAudio {
   resetOdyssey(seed,state=null,channelStates=[]) {
     this.initialSeed=seed;
     this.state=state;
+    this.stateKey=state?this.engine+':'+state.channel:null;
     this.channelStates=new Map(channelStates);
     this.produced=[];
     this.queue=[];
@@ -174,16 +187,19 @@ export class EarthAudio {
   transition(fade=.95) {
     const now=this.context.currentTime;
     if(this.layer) this.release(this.layer,fade);
+    const targetGain=this.activeEngine==='classic'?1:playbackGain(this.channel,this.program);
     const layer={dry:this.context.createGain(),wet:this.context.createGain(),nodes:new Set()};
     for(const [node,target] of [[layer.dry,this.input],[layer.wet,this.room]]) {
-      node.gain.value=.001;node.gain.setTargetAtTime(1,now,.45);node.connect(target);
+      node.gain.value=.001;node.gain.setTargetAtTime(targetGain,now,.45);node.connect(target);
     }
     this.layer=layer;this.layers.add(layer);this.generation++;
     this.queue=[];this.pending=[];this.next=now+.10;
-    if(this.state?.channel!==this.channel) {
-      if(this.state) this.channelStates.set(this.state.channel,this.state);
-      this.state=this.channelStates.get(this.channel)??createState(this.initialSeed,this.channel);
-      this.channelStates.delete(this.channel);
+    const key=this.activeEngine+':'+this.channel;
+    if(this.stateKey!==key||!this.state) {
+      if(this.state&&this.stateKey)this.channelStates.set(this.stateKey,this.state);
+      this.state=this.channelStates.get(key)??engines[this.activeEngine].createState(this.initialSeed,this.channel,this.program);
+      this.stateKey=key;
+      this.channelStates.delete(key);
     }
   }
   release(layer,fade=.25) {
@@ -202,21 +218,30 @@ export class EarthAudio {
       this.onChange('waitingData');
     }
   }
-  pause() {
+  pause(fade=.25) {
     ++this.token;this.playing=false;this.controller?.abort();this.pending=[];
-    if(this.layer){this.release(this.layer);this.layer=null;}
+    if(this.layer){this.release(this.layer,fade);this.layer=null;}
     this.activity=[];this.queue=[];this.onChange('paused');
+  }
+  setProgram(program) {
+    if(this.program===program) return;
+    this.program=program;
+    this.queue=[];
+    if(this.engine==='atlas'&&this.activeEngine===this.engine&&this.layer&&this.playing&&this.channel===this.activeChannel) this.transition();
+    this.tick();
   }
   fill() {
     if(!this.rows.length||!this.state||!this.layer) return;
     const queue=this.queue;
-    let state=queue.at(-1)?.after||this.state;
+    const engine=engines[this.activeEngine];
+    let state=queue.at(-1)?.after||(this.activeEngine==='classic'?this.state:
+      {...this.state,program:this.program,listenerSeed:this.initialSeed});
     let time=queue.at(-1)?.end??this.next;
     while(time-this.next<this.bufferSeconds&&queue.length<130) {
       const inputs=this.rows.map(({id,normal,sha256,windowStart})=>({id,normal,sha256,windowStart}));
-      const result=generatePhrase(state,inputs);
+      const result=engine.generatePhrase(state,inputs);
       const next=time+result.phrase.duration;
-      queue.push({before:state,after:result.state,phrase:result.phrase,inputs,start:time,end:next,records:this.rows});
+      queue.push({algorithm:engine.version,before:state,after:result.state,phrase:result.phrase,inputs,start:time,end:next,records:this.rows});
       state=result.state;time=next;
     }
   }
@@ -265,6 +290,7 @@ export class EarthAudio {
   note(note,start,layer) {
     const engine=this.context;
     const origin=Math.max(start,engine.currentTime+.008);
+    if(renderOrchestraNote(engine,note,origin,layer)) return;
     const duration=note.duration, end=origin+duration;
     const sustain=sustained.has(note.instrument);
     const sample=this.sampleFor(note);
@@ -314,11 +340,12 @@ export class EarthAudio {
   }
   proof() {
     const sources=new Map();
-    const frames=this.produced.map(frame=>{
+    const algorithm=engines[this.activeEngine].version;
+    const frames=this.produced.filter(frame=>frame.algorithm===algorithm).slice(-48).map(frame=>{
       for(const item of frame.records) sources.set([item.id,item.windowStart,item.sha256].join(':'),item);
       return {before:frame.before,inputs:frame.inputs,phrase:frame.phrase};
     });
-    return {format:'SEISMORADIO evidence v2',algorithm:version,seed:this.initialSeed,
+    return {format:'SEISMORADIO evidence v2',algorithm,seed:this.initialSeed,
       generated:new Date().toISOString(),frames,sources:[...sources.values()]};
   }
 }

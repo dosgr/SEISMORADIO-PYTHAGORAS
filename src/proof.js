@@ -6,7 +6,12 @@ import {generatePhrase as generatePreviousPhrase,version as previousVersion} fro
 
 import {generatePhrase as generate201,version as version201} from './phrase-score-2.0.1.mjs';
 
-const generators=new Map([[version,generatePhrase],[version201,generate201],[previousVersion,generatePreviousPhrase]]);
+import {generatePhrase as generateOrchestra,version as orchestraVersion} from './orchestra/orchestra.mjs';
+
+import {generatePhrase as generateEnsemble,version as ensembleVersion} from './orchestra/ensemble.mjs';
+import {generatePhrase as generateAtlas,version as atlasVersion,generatePreviousAtlas,previousVersion as previousAtlasVersion} from './orchestra/atlas.mjs';
+
+const generators=new Map([[atlasVersion,generateAtlas],[previousAtlasVersion,generatePreviousAtlas],[ensembleVersion,generateEnsemble],[orchestraVersion,generateOrchestra],[version,generatePhrase],[version201,generate201],[previousVersion,generatePreviousPhrase]]);
 
 const frameKey=(row,phrases)=>phrases?[row.id,row.windowStart,row.sha256].join(':'):row.sha256;
 

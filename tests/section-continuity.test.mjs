@@ -135,3 +135,42 @@ test('current, 2.0.1 and 2.0.0 phrase evidence still verify from original miniSE
     assert.equal(await verifyProof(bundle),1);
   }
 });
+
+test('orchestra sound events verify from original miniSEED and reject a changed event',async()=>{
+  const orchestra=await import('../src/orchestra/orchestra.mjs');
+  const rows=snapshots[0];
+  const before=orchestra.createState(516,'traditional','meditation');
+  const chosen=inputs(rows);
+  const phrase=orchestra.generatePhrase(before,chosen).phrase;
+  const bundle=encodeProof({format:'SEISMORADIO evidence v2',algorithm:orchestra.version,
+    frames:[{before,inputs:chosen,phrase}],sources:rows});
+  assert.equal(await verifyProof(bundle),1);
+  bundle.frames[0].phrase.notes.find(note=>note.instrument==='soundscape').seed++;
+  await assert.rejects(verifyProof(bundle),/score/);
+});
+
+test('ensemble evidence reconstructs both extended tuning and counterline from original miniSEED',async()=>{
+  const ensemble=await import('../src/orchestra/ensemble.mjs');
+  const rows=snapshots[0], inputsForProof=inputs(rows);
+  let before=ensemble.createState(273,'space','meditation');
+  for(let i=0;i<20;i++)before=ensemble.generatePhrase(before,inputsForProof).state;
+  const {phrase}=ensemble.generatePhrase(before,inputsForProof);
+  const proof=encodeProof({format:'SEISMORADIO evidence v2',algorithm:ensemble.version,
+    sources:rows,frames:[{before,inputs:inputsForProof,phrase}]});
+  assert.equal(await verifyProof(proof),1);
+  proof.frames[0].phrase.tuning='unverifiable';
+  await assert.rejects(verifyProof(proof),/score/);
+});
+
+test('Atlas proof validates a Universal Orchestra transition from original miniSEED',async()=>{
+  const atlas=await import('../src/orchestra/atlas.mjs');
+  const rows=snapshots[0], records=inputs(rows);
+  let before=atlas.createState(198,'universal');
+  for(let i=0;i<8;i++)before=atlas.generatePhrase(before,records).state;
+  const {phrase}=atlas.generatePhrase(before,records);
+  const proof=encodeProof({format:'SEISMORADIO evidence v2',algorithm:atlas.version,
+    sources:rows,frames:[{before,inputs:records,phrase}]});
+  assert.equal(await verifyProof(proof),1);
+  proof.frames[0].phrase.genre='modified';
+  await assert.rejects(verifyProof(proof),/score/);
+});

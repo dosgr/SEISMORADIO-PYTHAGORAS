@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+import {atlasChannels} from '../orchestra/atlas-catalog.mjs';
 import {difficulties,extract,grade,levelOf,makePuzzle,modes,pitch,structure} from './model.mjs';
 import {image,palettes} from './art.mjs';
 import {mountPlayfield} from './playfield.mjs';
@@ -68,7 +69,7 @@ export function mountVoyage({audio,by,word,scope,getSeeds,restart,getSource,setM
   const mode=()=>modeBox.value||'odyssey';
   const difficulty=()=>diff.value||'normal';
   const activeChannel=()=>frame?.before.channel??audio.channel;
-  const playfield=mountPlayfield({by,scope,remember:()=>save.checked,reading:()=>document.body.classList.contains('reading-info'),cue:n=>audition([n]),settings:()=>({mode:mode(),difficulty:difficulty(),level:level.value.trim(),channel:activeChannel(),seed:getSeeds()[1]}),
+  const playfield=mountPlayfield({by,scope,remember:()=>save.checked,reading:()=>document.body.classList.contains('reading-info'),cue:(n,frequency)=>audition([n],frequency),settings:()=>({mode:mode(),difficulty:difficulty(),level:level.value.trim(),channel:activeChannel(),seed:getSeeds()[1]}),
     reward:received=>{
       if(!received?.shape)return;
       layers=[...layers.slice(-11),{...received,id:'tile-'+Date.now()+'-'+layers.length}];
@@ -97,13 +98,13 @@ export function mountVoyage({audio,by,word,scope,getSeeds,restart,getSource,setM
       if(values.length===12){const angle=n*Math.PI/6; b.style.setProperty('--x',50+39*Math.sin(angle)+'%');b.style.setProperty('--y',50-39*Math.cos(angle)+'%');}
     }
   }
-  function audition(values) {
+  function audition(values,frequency) {
     const ctx=audio.context;
     if(!ctx||ctx.state!=='running')return;
     values.forEach((n,i)=>{
       const start=ctx.currentTime+.03+(mode()==='memory'?i*.28:0);
       const osc=ctx.createOscillator(), gain=ctx.createGain();
-      osc.frequency.value=440*2**((n+60-69)/12);
+      osc.frequency.value=Number.isFinite(frequency)?frequency:440*2**((n+60-69)/12);
       gain.gain.setValueAtTime(.001,start);gain.gain.exponentialRampToValueAtTime(audio.muted?.001:.045*audio.volume+.001,start+.035);
       gain.gain.exponentialRampToValueAtTime(.001,start+.23);
       osc.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+.24);
@@ -243,7 +244,7 @@ export function mountVoyage({audio,by,word,scope,getSeeds,restart,getSource,setM
     const tag=f.generation+':'+f.phrase.index;
     if(!save.checked||lastSaved===tag)return;
     lastSaved=tag;
-    if(!store(saveKey,{seeds:getSeeds(),before:f.before,source:getSource(),difficulty:difficulty(),level:level.value,mode:mode()}))userWords('saveFailed');
+    if(!store(saveKey,{seeds:getSeeds(),before:f.before,algorithm:f.algorithm,source:getSource(),difficulty:difficulty(),level:level.value,mode:mode()}))userWords('saveFailed');
     syncSave();
   }
   function draw() {
@@ -251,9 +252,9 @@ export function mountVoyage({audio,by,word,scope,getSeeds,restart,getSource,setM
     const now=time();
     const audible=audio.playing&&audio.produced.find(f=>f.start<=now&&f.end>now&&f.generation===audio.generation);
     if(audible&&audible!==frame){
-      frame=audible;model=artModel(frame);const family=activeChannel();
+      frame=audible;model=artModel(frame);const family=atlasChannels[frame.phrase.genre]?.legacy??activeChannel();
       layer={shape:structure(model,family,getSeeds()[1]),rotation:0,id:frame.generation+':'+model.index,
-        score:{index:model.index,sources:model.sources,meter:model.meter,tonic:model.tonic,scoreSeed:getSeeds()[0],artSeed:getSeeds()[1],source:getSource()}};
+        score:{algorithm:frame.algorithm,index:model.index,sources:model.sources,meter:model.meter,tonic:model.tonic,scoreSeed:getSeeds()[0],artSeed:getSeeds()[1],source:getSource()}};
       checkpoint(frame);
     }
     if(scene==='player'&&newModes.includes(mode()))playfield.tick(audible||null,audible?model:null,now,layer);
@@ -267,7 +268,7 @@ export function mountVoyage({audio,by,word,scope,getSeeds,restart,getSource,setM
     if(key!==artKey) {
       canvas.innerHTML=image(stack,active,quality.value!=='low',scene==='creation'&&stack.length>1);artKey=key;
       const family=stack.at(-1).shape.family;heading.textContent=palettes[family][document.documentElement.lang==='en'?4:3];
-      caption.textContent=`${word(family)} · ${model.meter.join('+')}`;
+      caption.textContent=`${atlasChannels[activeChannel()]?.[document.documentElement.lang]??word(family)} · ${model.meter.join('+')}`;
     }
     if(scene==='player'&&phase==='armed')init();
     if(scene==='player'&&round?.public.mode==='rhythm'&&difficulty()!=='relax'&&phase==='playing') {

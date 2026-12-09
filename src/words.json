@@ -12,8 +12,8 @@
     "Seismoradio Pythagoras ∞ — The Geometry of Music"
   ],
   "description": [
-    "Άκου τη Γη σε πέντε μουσικά κανάλια. Παίξε με τους φθόγγους, τις συμμετρίες και τον ρυθμό της δικής σου μοναδικής, τυχαία παραγόμενης μουσικής παρτιτούρας.",
-    "Listen to the Earth across five music channels. Play with the notes, symmetries and rhythm of your own unique, randomly generated musical score."
+    "36 μουσικά κανάλια, Classic Engine και διαδραστικό παρατηρητήριο σεισμών Ελλάδας και κόσμου.",
+    "36 music channels, Classic Engine and an interactive Greece and Worldwide earthquake observatory."
   ],
   "imageAlt": [
     "Σεισμοράδιο Πυθαγόρας ∞ — Η γεωμετρία της μουσικής",
@@ -32,8 +32,8 @@
     "The Geometry of Music"
   ],
   "hero": [
-    "Άκου τη Γη σε πέντε μουσικά κανάλια. Παίξε με τους φθόγγους, τις συμμετρίες και τον ρυθμό της δικής σου μοναδικής, τυχαία παραγόμενης μουσικής παρτιτούρας.",
-    "Listen to the Earth across five music channels. Play with the notes, symmetries and rhythm of your own unique, randomly generated musical score."
+    "Άκου τη Γη σε 36 μουσικά κανάλια. Παίξε με τους φθόγγους, τις συμμετρίες και τον ρυθμό της δικής σου μουσικής παρτιτούρας.",
+    "Listen to the Earth across 36 music channels. Play with the notes, symmetries and rhythm of your own musical score."
   ],
   "how": [
     "Πώς λειτουργεί",
@@ -1136,8 +1136,8 @@
     "Each session starts with its own seed. The seed and recordings influence the score, geometry and challenges. Independent sessions can coincide in some results."
   ],
   "channelsTitle": [
-    "Τα πέντε μουσικά κανάλια",
-    "The five music channels"
+    "Μουσικά κανάλια και όργανα",
+    "Music channels and instruments"
   ],
   "channelsBody": [
     "Relaxing Ambient για ήπιες υφές, Cinematic Symphony για ορχηστρικό ήχο, Electronic Space Music για ηλεκτρονική ατμόσφαιρα, Ελληνικά Παραδοσιακά για παραδοσιακά ηχοχρώματα και Ελληνικό Μπουζούκι για μελωδίες με μπουζούκι.",
@@ -1206,5 +1206,121 @@
   "future101": [
     "Μελλοντικές δυνατότητες",
     "Future roadmap"
+  ],
+  "performanceProgramme": [
+    "Πρόγραμμα εκτέλεσης",
+    "Performance program"
+  ],
+  "rest45": [
+    "45 λεπτά",
+    "45 minutes"
+  ],
+  "rest120": [
+    "120 λεπτά",
+    "120 minutes"
+  ],
+  "restCustom": [
+    "Προσαρμοσμένη διάρκεια",
+    "Custom duration"
+  ],
+  "restMinutes": [
+    "Λεπτά",
+    "Minutes"
+  ],
+  "restNight": [
+    "Νυχτερινή ακρόαση",
+    "Night listening"
+  ],
+  "restTimer": [
+    "Χρονοδιακόπτης ύπνου",
+    "Sleep timer"
+  ],
+  "restOff": [
+    "Ανενεργός",
+    "Off"
+  ],
+  "rest15": [
+    "15 λεπτά",
+    "15 minutes"
+  ],
+  "rest30": [
+    "30 λεπτά",
+    "30 minutes"
+  ],
+  "rest60": [
+    "60 λεπτά",
+    "60 minutes"
+  ],
+  "rest90": [
+    "90 λεπτά",
+    "90 minutes"
+  ],
+  "supportMotto": [
+    "Η ελληνική δημιουργικότητα δεν έχει όρια. Η υποστήριξή σας της δίνει ακόμη μεγαλύτερη δύναμη.",
+    "Greek creativity knows no limits. Your support makes it even stronger."
+  ],
+  "engineChoice": [
+    "Μουσική μηχανή",
+    "Music engine"
+  ],
+  "classicEngine": [
+    "Classic Engine v2 — Κλασική μουσική μηχανή",
+    "Classic Engine v2"
+  ],
+  "atlasEngine": [
+    "Infinite Orchestra v3 — Νέα μουσική μηχανή",
+    "Infinite Orchestra v3"
+  ],
+  "operatingMode": [
+    "Λειτουργία σύνδεσης",
+    "Connection mode"
+  ],
+  "onlineAuto": [
+    "Online / Αυτόματη",
+    "Online / Automatic"
+  ],
+  "offlineManual": [
+    "Αυτόνομη λειτουργία",
+    "Offline Mode"
+  ],
+  "offlinePrepare": [
+    "Προετοιμασία για χρήση χωρίς Internet",
+    "Prepare for Offline Use"
+  ],
+  "offlineCheck": [
+    "Έλεγχος τοπικής αποθήκευσης",
+    "Check offline storage"
+  ],
+  "offlineClear": [
+    "Διαγραφή αντιγράφου Offline",
+    "Delete offline copy"
+  ],
+  "connectionUp": [
+    "Σύνδεση διαθέσιμη",
+    "Connection available"
+  ],
+  "connectionDown": [
+    "Χωρίς σύνδεση",
+    "Connection unavailable"
+  ],
+  "liveWave": [
+    "Ζωντανά δεδομένα",
+    "Live Data"
+  ],
+  "recentWave": [
+    "Πρόσφατα δεδομένα",
+    "Recent Data"
+  ],
+  "cachedWave": [
+    "Αποθηκευμένα δεδομένα",
+    "Cached Data"
+  ],
+  "historicalWave": [
+    "Ιστορικά δεδομένα",
+    "Historical Data"
+  ],
+  "pressPlay": [
+    "Για να ξεκινήσει η μουσική, πατήστε το ▶ Play στον player.",
+    "To start the music, press ▶ Play on the player."
   ]
 }

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import {rankUrl,rankRequest} from './voyage/rank-client.mjs';
-const selected=new URLSearchParams(location.search).get('lang')==='en'?'en':'el';
+const parameters=new URLSearchParams(location.search);
+const selected=parameters.get('lang')==='en'?'en':'el';
+const resultId=/^[0-9a-f]{24}$/.test(parameters.get('result')??'')?parameters.get('result'):'';
 document.documentElement.lang=selected;
 const English=selected==='en', t=(el,en)=>English?en:el;
 const root=new URL('../',import.meta.url), app=document.querySelector('#standing-app');
@@ -33,7 +35,9 @@ const boards=[['human','mixed','visual','Top 10 Humans'],['ai-assisted','mixed',
   const card=el('article','',top);el('h3',title,card);
   const target=el('div','',card);return {actor,challenge,access,target};
 });
-el('h2',t('Πλήρης κατάταξη','Full leaderboard'));
+const listing=el('h2',resultId?t('Κοινοποιημένη επίδοση','Shared result'):t('Πλήρης κατάταξη','Full leaderboard'));
+listing.id='result';
+if(resultId)link(t('Πλήρης κατάταξη','Full leaderboard'),'?lang='+selected);
 const listFilters=el('form');listFilters.className='rank-filters';
 const actor=select('actor',t('Τύπος παίκτη','Actor'),[whole,['human',t('Άνθρωπος','Human')],['ai-assisted',t('Με υποστήριξη AI','AI-assisted')],['agent','AI Agent']],'human',listFilters);
 const access={value:'visual'};
@@ -97,7 +101,7 @@ async function refresh(){
   const own=Object.fromEntries([...new FormData(listFilters)].filter(([,v])=>v));
   if(own.challenge==='infinity')Object.assign(shared,{difficulty:'infinity'});
   else delete own.startLevel;
-  const query=new URLSearchParams({...shared,...own,page:String(page)});
+  const query=new URLSearchParams(resultId?{result:resultId}:{...shared,...own,page:String(page)});
   for(const [node,format] of [[filteredCSV,'csv'],[filteredJSON,'json']]){
     const download=new URLSearchParams(query);download.delete('page');download.set('format',format);
     node.href=rankUrl('export?'+download);

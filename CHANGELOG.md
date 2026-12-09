@@ -1,3 +1,26 @@
+## 2.0.0 — 2026-12-09
+
+### atlas-earth-offline-20261209
+
+- Restored the tagged Classic composer as a selectable engine.
+- Added verified preparation for offline use and bundled genuine historical waveforms.
+- Renamed the relaxation category and added a short cue for the existing Play button.
+
+### Atlas Earth · επίσημη έκδοση / stable release
+
+- Added 15 relaxation channels in both applications, for 36 total and 20 in the dedicated relaxation group.
+- Added ten modal instruments and ten procedural texture models. Infinite Meditation changes palettes by section.
+- Balanced playback with fixed per-channel gain, preserved earlier Atlas evidence and added a night display with a sleep timer.
+- Added social link icons, a native image-sharing action with download fallback and optional static SEO configuration.
+- Preserved the existing ranked format. The personal game uses the expanded engine and the existing public ranking keeps its original cohorts.
+
+
+- Shared Atlas composer with 16 additional channels and Universal Orchestra genre transitions.
+- Repeatable score proof algorithm, with verification of previous Orchestra, Ensemble and earlier evidence.
+- Earthquake catalogue requests from EMSC, official Greek information links, bilingual updates and supporters.
+- Local Web Share, QR, download and public channel URLs.
+- Degree-based expert melody and Infinity routes in personal play. Archived ranking identities and scores retain their existing format. Published results have shareable links.
+
 # Changelog
 
 ## v1.0.1
@@ -34,3 +57,8 @@
 - Direct PHP Agent API, independent PHP verifier, archival score corpus and the same public leaderboard/SDK workflows.
 - Private sharded files, flock, atomic replacement, cache invalidation, storage budgets, install check and optional protected web-root fallback.
 - Bilingual installation and migration, static-mode messaging and concurrent, failure, scale and privacy tests.
+
+### atlas-earth-observatory-20261209-release
+
+- Added the bilingual Greece and Worldwide earthquake map, filters, source status and local cache.
+- Updated the discovery section with the actual music catalogue and Offline guidance.

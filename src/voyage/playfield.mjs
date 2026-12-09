@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import {advance,linkKey,geometryGrade,interactive,moveRoute,pitchNames,routeGrade,routePuzzle,solveRoute} from './challenges.mjs';
+import {atlasChannels} from '../orchestra/atlas-catalog.mjs';
 import {rankRequest} from './rank-client.mjs';
 
 const copy={
@@ -7,6 +8,7 @@ const copy={
   melody:['Ακολούθησε τη μελωδία','Follow the Melody'],infinity:['Διαδρομή ∞','Infinity Route'],
   nickname:['Όνομα ή ψευδώνυμο','Name or nickname'],guest:['Επισκέπτης','Guest'],human:['Άνθρωπος','Human'],agent:['AI Agent','AI Agent'],
   autopilot:['Αυτόματος πιλότος','Autopilot'],playerType:['Τύπος παίκτη','Player type'], tutorial:['Εκμάθηση','Tutorial'],start:['Έναρξη','Start'],
+  offlineRank:['Η δημόσια κατάταξη απαιτεί σύνδεση. Μπορείς να συνεχίσεις όταν επανέλθει.','The leaderboard requires a connection. You can resume when it returns.'],
   choose:['Διάλεξε πώς θα παίξεις','Choose how to play'],solo:['Προσωπική Οδύσσεια','Personal Odyssey'],ranked:['Γύρος κατάταξης','Leaderboard run'],
   ready:['Επίδειξη · Παρατήρησε το σχήμα και περίμενε.','Demonstration · Watch the shape and wait.'],
   listen:['Επίδειξη · Άκου και θυμήσου τη σειρά.','Demonstration · Listen and remember the order.'],
@@ -16,8 +18,11 @@ const copy={
   outside:['Αυτή η κορυφή δεν συμμετέχει. Διάλεξε κορυφή με διακεκομμένο περίγραμμα.','That point is outside the shape. Choose a point with a dashed outline.'],
   same:['Επίλεξε διαφορετική δεύτερη κορυφή.','Choose a different second point.'],
   incomplete:['Συμπλήρωσε τις γραμμές που απομένουν και πάτησε Έλεγχος.','Add the remaining lines, then press Check.'],
+  degreeGrid:['Η σειρά χρησιμοποιεί τις βαθμίδες του κουρδίσματος. Οι αποκλίσεις φαίνονται σε cents.','This sequence uses the tuning’s degrees. Each position shows its offset in cents.'],
+  localArchive:['Το νέο κανάλι παίζεται στην Προσωπική Οδύσσεια. Για κατάταξη επίλεξε ένα από τα πέντε αρχικά κανάλια.','Play the new channel in Personal Odyssey. Select one of the original five channels to enter the shared ranking.'],
+  microtonal:['Ακούς το πραγματικό κούρδισμα της παρτιτούρας. Η σειρά ελέγχεται στις 12 αριθμημένες θέσεις.','You hear the score’s actual tuning. Match the sequence using the 12 numbered positions.'],
   given:['Υπάρχουσες γραμμές','Existing lines'],selected:['Οι γραμμές σου','Your lines'],
-  legend:['Οι πορτοκαλί γραμμές υπάρχουν ήδη. Πρόσθεσε μόνο τις γραμμές που λείπουν για να ολοκληρώσεις το σχήμα.','Orange lines are already there. Add only the missing lines to finish the shape.'],
+  legend:['Οι πορτοκαλί γραμμές υπάρχουν ήδη. Ένωσε διαδοχικά τις διαθέσιμες κορυφές στη σειρά του κύκλου, προσθέτοντας μόνο τις γραμμές που λείπουν.','Orange lines are already there. Add only the missing lines to finish the shape.'],
   assisted:['Γύρος εξάσκησης με βοήθεια','Assisted practice round'],
   nextInfo:['Πάτησε Επόμενο για να συνεχίσεις.','Press Next to continue.'],
   activePoint:['Επιλεγμένη κορυφή','Selected point'],availablePoint:['Διαθέσιμη κορυφή','Available point'],
@@ -34,6 +39,8 @@ const copy={
   replay:['Ξαναδείξε τη σειρά','Replay the pattern'],move:['Κίνηση','Move'],edge:['Γραμμές','Edges'],review:['Έτοιμο για έλεγχο. Πάτησε Έλεγχος ή Αναίρεση.','Ready to check. Press Check or Undo.'],retryEdge:['Κάποια γραμμή δεν ταιριάζει. Δοκίμασε ξανά ή πάτησε Βοήθεια.','An edge did not match. Try again or press Hint.'],retryMove:['Πρώτο λάθος στη θέση','First mismatch at step'],
   help:['Βοήθεια','Hint'],back:['Πίσω','Back'],resume:['Συνέχεια κατάταξης','Resume leaderboard run'],publish:['Δημοσίευσε την επίδοσή μου','Publish my score'],
   consent:['Το ψευδώνυμο και η επίδοση θα είναι δημόσια και θα περιλαμβάνονται στις λήψεις.','Your nickname and result will be public and included in downloads.'],
+  shareScore:['Κοινοποίηση επίδοσης','Share score'],
+  scoreCopied:['Αντιγράφηκε ο δημόσιος σύνδεσμος.','Public result link copied.'],
   saved:['Δημοσιεύτηκε.','Published.'],remove:['Απόσυρση επίδοσης','Remove published result'],removed:['Αποσύρθηκε.','Removed.'],
   invalid:['Δεν ήταν δυνατή η ενέργεια. Έλεγξε τη σύνδεση και ξαναδοκίμασε.','Could not complete the action. Check your connection and try again.'],
   correct:['Σωστά! Προστέθηκε ψηφίδα.','Correct! A tile was added.'],wrong:['Δοκίμασε ξανά.','Try again.'],wrongRank:['Λάθος. Πάμε στον επόμενο γύρο.','Incorrect. Try the next round.'],
@@ -111,7 +118,7 @@ export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic,reme
       ...(hint&&puzzle?.kind==='complete'&&puzzle.missing?(puzzle.tier<=1?puzzle.missing:puzzle.missing.filter(edge=>!answer.some((n,i)=>i%2===0&&i<answer.length-1&&linkKey(n,answer[i+1])===linkKey(...edge))).slice(0,1)).map(edge=>[edge,'hint']):[]),
       ...(puzzle?.kind==='complete'?Array.from({length:Math.floor(answer.length/2)},(_,i)=>answer.slice(i*2,i*2+2)):paired(answer)).map(edge=>[edge,'chosen'])
     ];
-    lines.replaceChildren(...edges.map(([edge,style])=>{
+    lines.replaceChildren(...(puzzle?.grid?[]:edges).map(([edge,style])=>{
       const [[x1,y1],[x2,y2]]=edge.map(point);
       const line=document.createElementNS(ns,'path');
       let path=`M ${x1} ${y1} L ${x2} ${y2}`;
@@ -134,15 +141,26 @@ export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic,reme
       key.classList.toggle('pending',pending);
       key.setAttribute('aria-pressed',String(complete?pending:answer.includes(n)));
       const status=complete?` · ${t(pending?'activePoint':participating?'availablePoint':'otherPoint')}`:'';
-      key.setAttribute('aria-label',`${t('labelPoint')} ${n+1}${by('a1-notes').checked?' · '+key.dataset.pitch:''}${status}`);
+      key.setAttribute('aria-label',`${t('labelPoint')} ${n+1}${puzzle?.grid||by('a1-notes').checked?' · '+key.dataset.pitch:''}${status}`);
     }
   }
-  for(const [n,pitch] of pitchNames.entries()){
-    const b=el('button');b.type='button';b.dataset.point=n;b.dataset.pitch=pitch;
-    const [x,y]=point(n);b.style.setProperty('--x',x/94*100+'%');b.style.setProperty('--y',y/94*100+'%');
-    b.onclick=e=>{if(e.detail===0)choose(n);};
-    keys.append(b);
+  let keyLayout='';
+  function renderKeys(grid){
+    const layout=grid?.join(',')??'12';
+    if(keyLayout===layout)return;
+    keyLayout=layout;
+    keys.replaceChildren();
+    for(const [n,name] of (grid??pitchNames).entries()){
+      const button=el('button');button.type='button';button.dataset.point=n;
+      button.dataset.pitch=grid?`${n+1} · ${Math.round(name)}¢`:name;
+      const [x,y]=point(n);
+      button.style.setProperty('--x',x/94*100+'%');button.style.setProperty('--y',y/94*100+'%');
+      button.onclick=event=>{if(event.detail===0)choose(n);};
+      keys.append(button);
+    }
+    board.classList.toggle('a1-tuned',Boolean(grid));
   }
+  renderKeys(null);
   function pointAt(target) {
     const active=target?.closest('[data-point]');
     return active&&keys.contains(active)?Number(active.dataset.point):-1;
@@ -179,11 +197,12 @@ export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic,reme
       if(data.finished){puzzle=null;stage='won';message='done';render();return;}
       puzzle={...data.puzzle,points:data.puzzle.demonstration??data.puzzle.points??[]};
       begin();
-    }catch(error){if(error.message==='session_expired'){auth=null;save(prefix+'rank',null);stage='idle';render();}message='invalid';headline();}
+    }catch(error){if(error.message==='session_expired'){auth=null;save(prefix+'rank',null);stage='idle';render();}message=error.message==='offline_ranking'?'offlineRank':'invalid';headline();}
     finally{busy=false;}
   }
   async function startRank() {
     if(busy)return;
+    if(Object.hasOwn(atlasChannels,settings().channel)){message='localArchive';headline();return;}
     busy=true;remote=true;rankScore=null;stage='wait';message='rankNotice';render();
     try{
       const configuration=settings();
@@ -193,7 +212,7 @@ export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic,reme
         locale:document.documentElement.lang,channel:configuration.channel,challenge,difficulty:configuration.difficulty,level:configuration.level}});
       save(prefix+'rank',auth);save(prefix+'identity',{token:auth.identity});
       busy=false;await rankedNext();
-    }catch{busy=false;remote=false;stage='idle';message='rate';render();}
+    }catch(error){busy=false;remote=false;stage='idle';message=error.message==='offline_ranking'?'offlineRank':'rate';render();}
   }
   async function publish(method='POST') {
     if(busy||!auth)return;
@@ -204,8 +223,23 @@ export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic,reme
       message=deleted?'removed':'saved';headline();
       if(published.row)roundRank=published.row;
       renderActions();
-    }catch{message='invalid';headline();}
+    }catch(error){message=error.message==='offline_ranking'?'offlineRank':'invalid';headline();}
     finally{busy=false;}
+  }
+  async function shareScore(){
+    if(!roundRank||deleted||!/^[a-f0-9]{24}$/.test(roundRank.id))return;
+    const url=new URL('../../leaderboard.html',import.meta.url);
+    url.search=new URLSearchParams({lang:document.documentElement.lang,result:roundRank.id});
+    url.hash='result';
+    try{
+      if(navigator.share){await navigator.share({title:'SEISMORADIO PYTHAGORAS ∞',url:url.href});return;}
+      if(navigator.clipboard){
+        await navigator.clipboard.writeText(url.href);
+        message='scoreCopied';headline();return;
+      }
+    }catch(error){if(error.name==='AbortError')return;}
+    const field=el('input');field.type='url';field.value=url.href;field.readOnly=true;
+    field.setAttribute('aria-label',t('shareScore'));actions.append(field);field.focus();field.select();
   }
   function localNext() {
     clearDrag();remote=false;rankScore=null;tutorial=false;bound=null;puzzle=null;answer=[];hint=false;assisted=false;retryStep=0;message='noScore';stage='wait';render();
@@ -278,7 +312,7 @@ export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic,reme
         const result=await rankRequest('submit',{method:'POST',token:auth.token,body:{id:remoteId,answer}});
         if(!enabled||stage!=='entry')return;
         rankScore=result.progress;ok=result.ok;
-      }catch{message='invalid';headline();return;}
+      }catch(error){message=error.message==='offline_ranking'?'offlineRank':'invalid';headline();return;}
       finally{busy=false;}
     } else ok=puzzle.kind==='infinity'?routeGrade(puzzle,answer):geometryGrade(puzzle,answer);
     if(ok){
@@ -294,7 +328,7 @@ export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic,reme
   function evidence() {
     const frame=bound?.frame;
     const bundle={format:'pythagoras-round-v1',local:!remote,puzzle,answer,
-      ...(remote?{id:remoteId,provenance,progress:rankScore}:{frame:frame?{start:frame.start,before:frame.before,inputs:frame.inputs,phrase:frame.phrase}:null})};
+      ...(remote?{id:remoteId,provenance,progress:rankScore}:{frame:frame?{start:frame.start,algorithm:frame.algorithm,before:frame.before,inputs:frame.inputs,phrase:frame.phrase}:null})};
     const url=URL.createObjectURL(new Blob([JSON.stringify(bundle,null,2)],{type:'application/json'}));
     const anchor=el('a');anchor.href=url;anchor.download='pythagoras-round.json';anchor.click();
     setTimeout(()=>URL.revokeObjectURL(url),2000);
@@ -343,6 +377,7 @@ export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic,reme
       if(!tutorial&&puzzle&&(remote||bound?.frame))button('proof',evidence);
       if(remote&&rankScore?.solved>0){
         button(roundRank&&!deleted?'remove':'publish',()=>publish(roundRank&&!deleted?'DELETE':'POST'));
+        if(roundRank&&!deleted)button('shareScore',shareScore);
         actions.append(el('small',t('consent')));
       }
       button('back',menu);
@@ -359,14 +394,16 @@ export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic,reme
     panel.classList.toggle('a1-ranked',remote);
     by('a1-type').value=avatar;
     nameInput.placeholder=t('guest');
+    renderKeys(puzzle?.grid);
     keys.dataset.notes=String(by('a1-notes').checked);
     for(const key of keys.children){
-      const n=Number(key.dataset.point);key.textContent=by('a1-notes').checked?key.dataset.pitch:String(n+1);
-      key.setAttribute('aria-label',`${t('labelPoint')} ${n+1}${by('a1-notes').checked?' · '+key.dataset.pitch:''}`);
+      const n=Number(key.dataset.point);key.textContent=puzzle?.grid||by('a1-notes').checked?key.dataset.pitch:String(n+1);
+      key.setAttribute('aria-label',`${t('labelPoint')} ${n+1}${puzzle?.grid||by('a1-notes').checked?' · '+key.dataset.pitch:''}`);
       key.disabled=stage!=='entry';
     }
     by('a1-label').textContent=puzzle?t(puzzle.kind):t('odyssey');
-    by('a1-track').textContent=remote?t('rankNotice'):'';
+    by('a1-track').textContent=remote?t('rankNotice'):puzzle?.grid?t('degreeGrid'):puzzle?.frequencies?t('microtonal'):
+      Object.hasOwn(atlasChannels,settings().channel)?t('localArchive'):'';
     renderActions();refreshAnswer();
   }
   function entryMessage() {
@@ -417,7 +454,7 @@ export function mountPlayfield({by,scope,settings,reward,onPilot,showMosaic,reme
       if(demoIndex+1>=puzzle.points.length){entry();return;}
       demoIndex++;
       nextCue=performance.now()+360;
-      if(puzzle.kind==='melody')cue(puzzle.points[demoIndex]);
+      if(puzzle.kind==='melody')cue(puzzle.points[demoIndex],puzzle.frequencies?.[demoIndex]);
       drawLines();headline();
       const glow=keys.querySelector('.glow');
       if(glow&&!matchMedia('(prefers-reduced-motion: reduce)').matches)

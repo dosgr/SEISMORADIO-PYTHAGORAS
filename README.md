@@ -1,4 +1,19 @@
-# Seismoradio Pythagoras ∞ · v1.0.1
+# SEISMORADIO-PYTHAGORAS v2.0.0 — The Geometry of Music
+
+36 Infinite Orchestra channels, five original Classic Engine channels, 20 relaxation channels, an offline library of 2,462 authentic miniSEED windows and a bilingual earthquake observatory.
+
+[Ελληνικά](https://pythagoras.dos.gr/) · [English](https://pythagoras.dos.gr/en/) · [GitHub](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS)
+
+[Clean installation and rollback](docs/CLEAN-EN.md) · [Observatory](docs/OBSERVATORY-EN.md) · [Offline guide](docs/OFFLINE-EN.md) · [Music catalogue](docs/Music-Catalogue-EL-EN.md) · [Ελληνικά](README.el.md)
+
+## Previous release documentation
+
+# SEISMORADIO PYTHAGORAS ∞ — The Geometry of Music v2.0.0
+
+21 channels, 5 programs and the shared Atlas music engine. [Installation and user guide](docs/ATLAS-EN.md).
+
+The historical material below describes the previous deployment and the original channels.
+
 
 **The Geometry of Music · Η γεωμετρία της μουσικής**\
 **For Humans & AI Agents**
@@ -63,6 +78,14 @@ The work is dedicated to children and volunteers. [Dedication EN](https://pythag
 [AGPL v3 for the code](LICENSE) · [CC BY-SA 4.0 for original content](https://creativecommons.org/licenses/by-sa/4.0/) · [Third-party assets and terms](docs/ASSETS.md) · [Notices](NOTICE.md)
 
 [dOs.Gr](https://dos.gr/) · [Lyk.Gr](https://lyk.gr/) · [Donate](https://pythagoras.dos.gr/#support-creativity)
+
+[Atlas Earth · οδηγός](docs/ATLAS-EARTH-EL.md) · [Atlas Earth guide](docs/ATLAS-EARTH-EN.md)
+
+[Αυτόνομη λειτουργία](docs/OFFLINE-EL.md) · [Offline use](docs/OFFLINE-EN.md)
+
+## Earthquake observatory
+
+Open **Earthquakes in Greece and Worldwide** before or during listening. The map uses a local vector basemap, EMSC in the Greek region and USGS worldwide. See [the observatory guide](docs/OBSERVATORY-EN.md) and [the Greek guide](docs/OBSERVATORY-EL.md).
 
 
 ## Citation / Βιβλιογραφική αναφορά

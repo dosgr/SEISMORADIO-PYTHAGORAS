@@ -26,6 +26,11 @@ function parseFilters(array $query): array {
         if (!in_array($value,$values,true)) failure('invalid_filter');
         if ($key!=='version'&&$key!=='season') $filter[$key]=$value;
     }
+    $id=stringQuery($query,'result');
+    if ($id!=='') {
+        if (!preg_match('/\A[0-9a-f]{24}\z/D',$id)) failure('invalid_entry');
+        $filter['id']=$id;
+    }
     $start=stringQuery($query,'startLevel');
     if ($start!=='') {
         if (!levelValid($start)) failure('invalid_level');

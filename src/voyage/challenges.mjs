@@ -8,20 +8,38 @@ export const tierOf=(difficulty,round=0)=>difficulty==='adaptive'?Math.min(5,1+M
 export const linkKey=(a,b)=>Math.min(a,b)*12+Math.max(a,b);
 export const equal=(a,b)=>a.length===b.length&&a.every((n,i)=>n===b[i]);
 
+function tunedDegree(note,model) {
+  const relative=((100*(note.pitch-model.absoluteTonic)+note.cents)%1200+1200)%1200;
+  let best=0, distance=Infinity;
+  for(const [index,cents] of model.degreeCents.entries()){
+    const diff=Math.abs(cents-relative);
+    const wrapped=Math.min(diff,1200-diff);
+    if(wrapped<distance){distance=wrapped;best=index;}
+  }
+  return best;
+}
+
 export function interactive(model,{kind='copy',difficulty='normal',round=0,seed=1,minimum=0,channel='ambient'}={}) {
   if(!advance.includes(kind))throw Error('Unknown geometry game');
   const tier=tierOf(difficulty,round), random=entropy(seed,model.index+round*37);
   const targetLength=3+tier;
-  const lead=model.notes.filter(note=>note.instrument===model.leadInstrument&&note.time>=minimum);
+  const lead=model.notes.filter(note=>(model.atlasGenre?note.role==='lead':note.instrument===model.leadInstrument)&&note.time>=minimum);
   const available=lead.length?lead:model.notes.filter(n=>n.time>=minimum);
   const windowSize=Math.min(available.length,targetLength);
-  const start=minimum?0:random(Math.max(1,available.length-windowSize+1));
+  const starts=minimum||!model.exact?[]:available.flatMap((note,index)=>{
+    if(index+windowSize>available.length)return [];
+    return model.beats.some(beat=>beat.accent&&Math.abs(beat.time-note.time)<.105)?[index]:[];
+  });
+  const start=minimum?0:starts.length?starts[random(starts.length)]:random(Math.max(1,available.length-windowSize+1));
   const span=available.slice(start,start+windowSize);
   if(!span.length)return null;
-  let points=span.map(n=>pitch(n.pitch)), times=span.map(n=>n.time);
+  const tuningGrid=kind==='melody'&&tier>=4&&model.degreeCents?.length>=5?model.degreeCents:null;
+  let points=span.map(n=>tuningGrid?tunedDegree(n,model):pitch(n.pitch)), times=span.map(n=>n.time);
   if(kind!=='melody') {
     const seen=new Set(), source=[];
-    for(const n of [...span,...available])if(!seen.has(pitch(n.pitch))){
+    const harmony=model.exact?model.notes.filter(n=>n.time>=minimum&&
+      !['drums','daouli','timpani'].includes(n.instrument)):[];
+    for(const n of [...span,...available,...harmony])if(!seen.has(pitch(n.pitch))){
       seen.add(pitch(n.pitch));source.push(n);
       if(source.length===targetLength)break;
     }
@@ -31,6 +49,8 @@ export function interactive(model,{kind='copy',difficulty='normal',round=0,seed=
   if(kind==='complete')points.sort((a,b)=>a-b);
   const curve=channel==='ambient'?'arc':channel==='traditional'?'meander':'straight';
   const clues={kind,tier,points,times,curve,ordered:kind==='melody'||tier>=2};
+  if(model.exact&&kind==='melody')clues.frequencies=span.map(n=>n.frequency);
+  if(tuningGrid)clues.grid=tuningGrid;
   if(kind!=='complete')return clues;
   const closed=points.length>=3, edges=points.slice(1).map((n,i)=>[points[i],n]);
   if(closed)edges.push([points.at(-1),points[0]]);
@@ -45,7 +65,7 @@ export function geometryAnswer(challenge) {
   return challenge.kind==='complete'?challenge.missing.flat():challenge.points;
 }
 export function geometryGrade(challenge,answer) {
-  if(!Array.isArray(answer)||answer.length>32||answer.some(n=>!Number.isInteger(n)||n<0||n>11))return false;
+  if(!Array.isArray(answer)||answer.length>32||answer.some(n=>!Number.isInteger(n)||n<0||n>=(challenge.grid?.length??12)))return false;
   if(challenge.kind==='complete'){
     const expected=challenge.missing.map(([a,b])=>linkKey(a,b)).sort((a,b)=>a-b);
     const actual=[];
@@ -61,6 +81,7 @@ export function infinityProfile(level) {
   return {segments:(1n+rank/8n).toString(),rows:Math.min(22,4+Math.floor(bits/2)),
     width:Math.min(7,2+Math.floor(bits/4)),registers:bits>=12?2:1,modulus:bits>=24?17:bits>=8?13:7};
 }
+const modDegree=(value,n)=>(value%n+n)%n;
 function transition(a,b,move,c) {
   if(c.registers===1)return [(a+move.k+(move.op===2?move.x:0))%c.modulus,0];
   if(move.op===0)return [(a+move.k)%c.modulus,b];
@@ -76,11 +97,15 @@ export function routePuzzle(model,{level='1',segment='0',seed=1}={}) {
   const c=infinityProfile(level);
   if(typeof segment!=='string'||!/^(0|[1-9][0-9]{0,255})$/.test(segment)||BigInt(segment)>=BigInt(c.segments))throw Error('Invalid segment');
   const random=entropy(seed^digest(level+'/'+segment),model.index);
-  const tune=model.lead.length?model.lead:[model.tonic];
-  const initial=[model.tonic%c.modulus,0];
+  const tuned=levelOf(level)>=256n&&model.degreeCents?.length>=5;
+  if(tuned)c.modulus=model.degreeCents.length;
+  const tune=tuned?model.notes.filter(note=>note.role==='lead').map(note=>tunedDegree(note,model)):
+    model.lead.length?model.lead:[model.tonic];
+  if(!tune.length)tune.push(0);
+  const initial=[tuned?tune[0]:model.tonic%c.modulus,0];
   const rows=Array.from({length:c.rows},(_,i)=>Array.from({length:c.width},(_,j)=>{
     const x=tune[(i+j)%tune.length];
-    const k=1+(pitch(tune[(i+j+1)%tune.length]-x)+random(7))%(c.modulus-1);
+    const k=1+((tuned?modDegree(tune[(i+j+1)%tune.length]-x,c.modulus):pitch(tune[(i+j+1)%tune.length]-x))+random(7))%(c.modulus-1);
     const op=c.registers===2?random(3):0;
     return {x,k,op,id:j,gate:(i>0&&c.width>2&&random(3)===0)?(j+random(c.width))%c.width:null};
   }));
@@ -91,7 +116,7 @@ export function routePuzzle(model,{level='1',segment='0',seed=1}={}) {
     const pick=choices[random(choices.length)];
     [a,b]=transition(a,b,pick,c);prior=pick.id;
   }
-  return {kind:'infinity',level,segment,...c,rows,initial,target:[a,b]};
+  return {kind:'infinity',level,segment,...c,rows,initial,target:[a,b],...(tuned?{degreeCents:model.degreeCents}:{})};
 }
 export function moveRoute(challenge,state,move) {
   if(!move||(move.gate!==null&&move.gate!==state.last))return null;

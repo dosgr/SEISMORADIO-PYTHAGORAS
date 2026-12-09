@@ -1,0 +1,13 @@
+[
+  {
+    "enabled": true,
+    "category": "hosting",
+    "name": "dOs.Gr",
+    "url": "https://dos.gr/",
+    "description": {
+      "el": "Επαγγελματικές τεχνολογικές λύσεις από το 1996. Παρέχει υποδομή και φιλοξενία στις επίσημες εγκαταστάσεις.",
+      "en": "Professional technology solutions since 1996. Provides infrastructure and hosting for the official installations."
+    },
+    "order": 0
+  }
+]

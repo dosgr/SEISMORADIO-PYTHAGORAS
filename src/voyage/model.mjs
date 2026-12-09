@@ -20,12 +20,22 @@ export function timemap(phrase) {
   return beats;
 }
 export function extract(phrase) {
-  const notes=phrase.notes.map(({pitch,time,duration,velocity,instrument,cents})=>({pitch,time,duration,velocity,instrument,cents:cents??0}));
-  const lead=notes.filter(n=>n.instrument===phrase.lead).map(n=>pitch(n.pitch));
+  const notes=phrase.notes.filter(note=>Number.isFinite(note.pitch)).map(({pitch,time,duration,velocity,instrument,cents=0,material,role})=>({pitch,time,duration,velocity,instrument,cents,material,role,frequency:440*2**((pitch-69+cents/100)/12)}));
+  const isLead=n=>phrase.genre?n.role==='lead':n.instrument===phrase.lead;
+  const lead=notes.filter(isLead).map(n=>pitch(n.pitch));
   const beats=timemap(phrase);
   const simultaneities=beats.map(({time})=>[...new Set(notes.filter(n=>n.instrument!=='drums'&&n.time<=time+.004&&n.time+n.duration>time+.004).map(n=>pitch(n.pitch)))].sort((a,b)=>a-b));
-  return {notes,lead,leadInstrument:phrase.lead,beats,simultaneities,tonic:pitch(phrase.tonic),index:phrase.index,
-    duration:phrase.duration,energy:phrase.mapping.energy,meter:[...phrase.plan[0].beatGroups],sources:phrase.sources};
+  const exact=phrase.arrangement?notes.filter(isLead).slice(0,32).map(n=>({
+    // Keep pitch classes for the twelve touch controls. The artwork also
+    // receives the full angular displacement of each sounding pitch.
+    angle:pitch(n.pitch)+n.cents/100,
+    phase:n.time/phrase.duration,
+    weight:n.velocity/127,
+  })):null;
+  return {notes,lead,exact,atlasGenre:phrase.genre,absoluteTonic:phrase.tonic,degreeCents:phrase.degreeCents,leadInstrument:phrase.lead,beats,simultaneities,tonic:pitch(phrase.tonic),index:phrase.index,
+    duration:phrase.duration,energy:phrase.mapping.energy,meter:[...phrase.plan[0].beatGroups],sources:phrase.sources,
+    tuning:phrase.tuning??'equal',
+    textures:phrase.notes.filter(note=>note.instrument==='soundscape').map(({scene,time,duration})=>({scene,time,duration}))};
 }
 export function entropy(seed,index=0) {
   let n=(seed^Math.imul(index+1,0x9e3779b9))>>>0;
@@ -115,7 +125,10 @@ export function structure(model,channel,seed,layer=0) {
   const base=[...new Set(model.simultaneities[draw(model.simultaneities.length)]??[])];
   const chords=base.length>1?base:[model.tonic,...sequence.slice(0,3)];
   const edges=motif.map((interval,i)=>[i,mod(i+(i%3===0?2:1)+(interval%4),motif.length)]);
-  return {family:channel,tonic:model.tonic,sequence,chords,motif,edges,meter:model.meter,energy:model.energy};
+  return {family:channel,tonic:model.tonic,sequence,chords,motif,edges,meter:model.meter,energy:model.energy,
+    exact:model.exact,
+    resonance:model.notes.filter(n=>n.material).map(n=>({pitch:pitch(n.pitch),frequency:n.frequency,
+      cents:n.cents,phase:n.time/model.duration,duration:n.duration,velocity:n.velocity}))};
 }
 // Canonical for chosen metric: pitch transposition fixed by tonic, and both pitch reflections are compared.
 export function signature(shape) {

@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+const BUILD='atlas-earth-observatory-20261209-release';
+const scope=new URL(self.registration.scope);
+const prefix='atlas-offline:'+encodeURIComponent(scope.href)+':';
+const marker=new URL('offline-active',scope);
+self.addEventListener('install',()=>{});
+self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',event=>{
+  const request=event.request,url=new URL(request.url);
+  if(request.method!=='GET'||!url.href.startsWith(scope.href)||request.headers.has('X-Atlas-Offline-Prepare'))return;
+  const path=url.pathname.slice(scope.pathname.length);
+  if(/^(rank|api)\//.test(path)||path==='build.json'||path==='sw.js'||path==='offline-manifest.json')return;
+  event.respondWith((async()=>{
+    const control=await caches.open(prefix+'control');
+    const active=await control.match(marker);
+    if(!active)return fetch(request);
+    const pointer=await active.json();
+    if(typeof pointer.cache!=='string'||!pointer.cache.startsWith(prefix+'data:'))return fetch(request);
+    url.search='';url.hash='';
+    if(!path||path.endsWith('/'))url.pathname+='index.html';
+    const cache=await caches.open(pointer.cache);
+    const entry=await cache.match(url);
+    if(pointer.build===BUILD&&entry)return entry;
+    if(pointer.build!==BUILD){
+      try{return await fetch(request);}catch{if(entry)return entry;return Response.error();}
+    }
+    return fetch(request);
+  })());
+});

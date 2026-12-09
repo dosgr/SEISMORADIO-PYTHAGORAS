@@ -24,6 +24,20 @@ export function artwork(shape,active=[],rotation=0,grid=true) {
       if(active.includes(n))circle(x,y,5,primary,primary);
     }
   }
+  if(shape.exact?.length>1) {
+    const contour=shape.exact.map(event=>at(event.angle,72+event.phase*116));
+    path(chain(contour),second,1.15,.62);
+    contour.forEach(([x,y],i)=>circle(x,y,1.5+shape.exact[i].weight*2.7,primary,ink,.88));
+  }
+  for(const strike of shape.resonance??[]) {
+    const pitch=strike.pitch+strike.cents/100;
+    const distance=112+strike.phase*81;
+    const [x,y]=at(pitch,distance);
+    const radius=4+Math.min(11,strike.duration*2);
+    const opacity=Math.min(.74,.22+strike.velocity/100);
+    circle(x,y,radius,second,'none',opacity);
+    circle(x,y,radius*.45,primary,ink,opacity);
+  }
   if(family==='ambient') {
     motif.forEach((value,i)=>{
       const [x,y]=at(value+tonic,66+i*4);

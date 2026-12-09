@@ -1,4 +1,19 @@
-# Σεισμοράδιο Πυθαγόρας ∞ · v1.0.1
+# SEISMORADIO-PYTHAGORAS v2.0.0 — The Geometry of Music
+
+36 κανάλια Infinite Orchestra, πέντε αυθεντικά κανάλια Classic Engine, 20 κανάλια χαλάρωσης, Offline βιβλιοθήκη 2.462 πραγματικών παραθύρων miniSEED και δίγλωσσο σεισμολογικό παρατηρητήριο.
+
+[Ελληνικά](https://pythagoras.dos.gr/) · [English](https://pythagoras.dos.gr/en/) · [GitHub](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS)
+
+[Καθαρή εγκατάσταση και επαναφορά](docs/CLEAN-EL.md) · [Παρατηρητήριο](docs/OBSERVATORY-EL.md) · [Οδηγός Offline](docs/OFFLINE-EL.md) · [Μουσικός κατάλογος](docs/Music-Catalogue-EL-EN.md) · [English](README.md)
+
+## Τεκμηρίωση προηγούμενων εκδόσεων
+
+# SEISMORADIO PYTHAGORAS ∞ — The Geometry of Music v2.0.0
+
+21 κανάλια, 5 προγράμματα, νέα κοινή μουσική μηχανή Atlas. [Οδηγίες εγκατάστασης και χρήσης](docs/ATLAS-EL.md).
+
+Το παρακάτω ιστορικό περιγράφει την προηγούμενη εγκατάσταση και τα αρχικά κανάλια.
+
 
 **Η γεωμετρία της μουσικής**
 
@@ -36,6 +51,10 @@
 **(ↄ) Copyleft 2026–27 — AGPL v3 / CC BY-SA 4.0**
 
 [Άδεια κώδικα AGPL v3](LICENSE) · [Άδεια πρωτότυπου περιεχομένου CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Πηγές και άδειες τρίτων](docs/ASSETS.md) · [dOs.Gr](https://dos.gr/) · [Lyk.Gr](https://lyk.gr/)
+
+[Atlas Earth · οδηγός](docs/ATLAS-EARTH-EL.md) · [Atlas Earth guide](docs/ATLAS-EARTH-EN.md)
+
+[Αυτόνομη λειτουργία](docs/OFFLINE-EL.md) · [Offline use](docs/OFFLINE-EN.md)
 
 
 ## Citation / Βιβλιογραφική αναφορά

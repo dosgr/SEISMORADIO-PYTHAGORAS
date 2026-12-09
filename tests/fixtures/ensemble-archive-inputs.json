@@ -1,0 +1,174 @@
+[
+  [
+    {
+      "id": "HL.ARG..HHZ",
+      "normal": {
+        "energy": 0.12141703032073327,
+        "brightness": 0.656506950259611,
+        "transients": 0.587103488379659,
+        "pulse": 0.6419173837522841,
+        "direction": 0.521176637430694
+      },
+      "sha256": "243a95492329c6c790a07fdb5eb9502e184fa1641aeb344ad4f4ac11e88aca9e",
+      "windowStart": 1796342115000
+    },
+    {
+      "id": "HL.ITM..HHZ",
+      "normal": {
+        "energy": 0.1938655267030971,
+        "brightness": 0.5795920973662886,
+        "transients": 0.5157570934842296,
+        "pulse": 0.6957448201308182,
+        "direction": 0.45926370713806275
+      },
+      "sha256": "972bf12b41c1329c664a99c6572a34bede741941ee5892e94a5274cef375f109",
+      "windowStart": 1796342115000
+    },
+    {
+      "id": "HL.KEK..HHZ",
+      "normal": {
+        "energy": 0.2334282536774754,
+        "brightness": 0.5390377923033294,
+        "transients": 0.47425981834649117,
+        "pulse": 0.6851309425307567,
+        "direction": 0.4732175757062821
+      },
+      "sha256": "84f263305c433c807bb4959211904ce394130086dec1d433289b26f4535eef6c",
+      "windowStart": 1796342115000
+    },
+    {
+      "id": "HL.RDO..HHZ",
+      "normal": {
+        "energy": 0.1830218318329348,
+        "brightness": 0.5115703557712729,
+        "transients": 0.46492953729397724,
+        "pulse": 0.754656008274947,
+        "direction": 0.3605541684788276
+      },
+      "sha256": "c507a68e01ad9c0e7c0dfabaa0958ece4aeee41d3787ef778444a1fe7e0af840",
+      "windowStart": 1796342115000
+    },
+    {
+      "id": "HT.ALN..HHZ",
+      "normal": {
+        "energy": 0.23722149531700348,
+        "brightness": 0.51897341969942,
+        "transients": 0.48048924678641164,
+        "pulse": 0.6948121015124848,
+        "direction": 0.24931098667367696
+      },
+      "sha256": "001f6a2751102852bd5f822ed3b70e03a743f285ee5a8a09b5cca947288d63ea",
+      "windowStart": 1796342115000
+    },
+    {
+      "id": "HT.LIT..HHZ",
+      "normal": {
+        "energy": 0.3936083566273922,
+        "brightness": 0.569064819567148,
+        "transients": 0.5112355848906301,
+        "pulse": 0.7231093633815514,
+        "direction": 0.2860824030970213
+      },
+      "sha256": "6c3636947e968b9f03641ccc7d382d4a0218e63f3de8444c5146d90c4f482b93",
+      "windowStart": 1796342115000
+    },
+    {
+      "id": "CL.MALA.01.HHZ",
+      "normal": {
+        "energy": 0.2927605990145633,
+        "brightness": 0.9595983090735324,
+        "transients": 0.9357403628270041,
+        "pulse": 0.6719739291627547,
+        "direction": 0.4265069518608828
+      },
+      "sha256": "834e0dbd224ce7f02d7aed5d25a6dadf6cd23f632702520552e88d9f39ab9d3e",
+      "windowStart": 1796342115000
+    }
+  ],
+  [
+    {
+      "id": "IU.MAJO.00.BHZ",
+      "normal": {
+        "energy": 0.67276978101973,
+        "brightness": 0.4788745850074682,
+        "transients": 0.4351221163694739,
+        "pulse": 0.8096249224368512,
+        "direction": 0.40658359577745734
+      },
+      "sha256": "401ab04b2cc22582a2458e8204da679aaf0115e8e5e658c7eac5278682c18e51",
+      "windowStart": 1796342115000
+    },
+    {
+      "id": "IU.KONO.00.BHZ",
+      "normal": {
+        "energy": 0.6798503129581435,
+        "brightness": 0.4744847467835188,
+        "transients": 0.4237956502452017,
+        "pulse": 0.8011175507800957,
+        "direction": 0.6994560906860361
+      },
+      "sha256": "c7ddf7bca6739955a57a765d068b66c44e804c8c8dce2c0a96a2f98faa1434d9",
+      "windowStart": 1796342115000
+    },
+    {
+      "id": "IU.SNZO.00.BHZ",
+      "normal": {
+        "energy": 0.7071469135558048,
+        "brightness": 0.5377376243517031,
+        "transients": 0.4811619316633254,
+        "pulse": 0.6681231677469097,
+        "direction": 0.6230791329352213
+      },
+      "sha256": "981d6ddac3b98fc9db6fbcc7b1bbe9485b7330d2ff2d6d6d4b1430136c8d0aff",
+      "windowStart": 1796342115000
+    },
+    {
+      "id": "IU.ANMO.00.BHZ",
+      "normal": {
+        "energy": 0.5095288196791598,
+        "brightness": 0.4397837504559501,
+        "transients": 0.4051483389056132,
+        "pulse": 0.8534971201938468,
+        "direction": 0.4108299143531391
+      },
+      "sha256": "b67728bc755c3f439fac0082f6dc77547a87c1a31df22216ab20849457667322",
+      "windowStart": 1796342115000
+    },
+    {
+      "id": "IU.COLA.00.BHZ",
+      "normal": {
+        "energy": 0.6125479733724633,
+        "brightness": 0.47266622927257324,
+        "transients": 0.43544515314519916,
+        "pulse": 0.8130778211033012,
+        "direction": 0.23724732690141126
+      },
+      "sha256": "baa37984f525c62780e9e1ade47f2d9132e0c20b0f9b97e8affccdf631455682",
+      "windowStart": 1796342115000
+    },
+    {
+      "id": "HL.ARG..HHZ",
+      "normal": {
+        "energy": 0.12141703032073327,
+        "brightness": 0.656506950259611,
+        "transients": 0.587103488379659,
+        "pulse": 0.6419173837522841,
+        "direction": 0.521176637430694
+      },
+      "sha256": "243a95492329c6c790a07fdb5eb9502e184fa1641aeb344ad4f4ac11e88aca9e",
+      "windowStart": 1796342115000
+    },
+    {
+      "id": "CL.MALA.01.HHZ",
+      "normal": {
+        "energy": 0.2927605990145633,
+        "brightness": 0.9595983090735324,
+        "transients": 0.9357403628270041,
+        "pulse": 0.6719739291627547,
+        "direction": 0.4265069518608828
+      },
+      "sha256": "834e0dbd224ce7f02d7aed5d25a6dadf6cd23f632702520552e88d9f39ab9d3e",
+      "windowStart": 1796342115000
+    }
+  ]
+]

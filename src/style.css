@@ -207,3 +207,43 @@ footer p{margin:5px 0}
   .footer-inner .brand{max-width:100%;white-space:normal;letter-spacing:.035em}
   .footer-inner .brand b{min-width:0;overflow-wrap:anywhere}
 }
+
+.project-links, .project-information, .project-updates {width: min(100% - 2rem, 76rem); margin: 1rem auto;}
+.project-links {display: flex; flex-wrap: wrap; gap: .45rem 1.15rem; font-size: .9rem;}
+.project-information details, .project-updates details {padding: .8rem 1rem; border: 1px solid #7698bd55; border-radius: .75rem; margin-block: .6rem;}
+.project-information summary, .project-updates summary {cursor: pointer;}
+.project-information details {scroll-margin-top: 6rem;}
+.project-information section:has(ul:empty) {display: none;}
+.project-information img {height: auto; vertical-align: middle;}
+
+[data-share-panel] {width:min(100%,76rem);padding:clamp(.85rem,2.4vw,1.5rem);margin-block:1.55rem;border:1px solid #6d8caf57;border-radius:1rem;background:#12243a85;}
+[data-share-panel] h2 {margin:0 0 .85rem;}
+.share-controls {display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-block:.6rem;}
+.share-controls a,.share-controls button,.share-controls select {display:inline-flex;align-items:center;min-height:44px;padding:.52rem .85rem;border:1px solid #718aa857;border-radius:.65rem;background:#142b40;color:#effaff;text-decoration:none;}
+.share-controls a:hover,.share-controls button:hover,.share-controls select:hover {background:#21435a;}
+[data-share-panel] input {width:100%;margin-block:.5rem;}
+[data-share-panel] canvas {max-width:100%;height:auto;}
+[data-share-panel] summary {cursor:pointer;}
+[data-share-panel] [role="status"]:empty {display:none;}
+
+.share-controls a {gap:.4rem;}
+.share-controls a svg {width:1.05rem;height:1.05rem;flex:none;}
+.share-controls button[hidden] {display:none;}
+
+.rest-controls {display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1rem;}
+.rest-controls output {font-variant-numeric:tabular-nums;}
+.night-listening .visual {opacity:.55;}
+.night-listening .spectrum {visibility:hidden;}
+.night-listening .visual * {animation-play-state:paused;}
+
+.share-controls a:focus-visible {outline:2px solid #87dfdc;outline-offset:3px;}
+.share-controls [data-platform="Facebook"] svg {color:#81b7ff;}
+.share-controls [data-platform="WhatsApp"] svg {color:#73e8a1;}
+.share-controls [data-platform="Pinterest"] svg {color:#ff7587;}
+.share-controls [data-platform="Reddit"] svg {color:#ff8666;}
+.share-controls [data-platform="Telegram"] svg,.share-controls [data-platform="LinkedIn"] svg {color:#86c9ee;}
+
+.play-cue {color:#bce5ef;font-size:.82rem;line-height:1.35;max-width:23ch;}
+.play-cue[hidden] {display:none;}
+[data-offline-storage] output {display:block;flex-basis:100%;}
+label[hidden],optgroup[hidden] {display:none;}

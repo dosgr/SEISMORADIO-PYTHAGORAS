@@ -140,3 +140,11 @@
 #a1-actions button[data-action=start],#a1-actions button[data-action=next],#a1-actions button.primary-step{
  background:#76e3d4;color:#071b25;border-color:#76e3d4;font-weight:700
 }
+
+/* Advanced tuning degrees use full-size controls. The 12-point circle
+   remains available in beginner, copy and shared ranking modes. */
+#a1-board.a1-tuned{width:min(100%,36rem);height:auto;aspect-ratio:auto;border-radius:1rem}
+#a1-board.a1-tuned #a1-points{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;padding:.7rem;box-sizing:border-box}
+#a1-board.a1-tuned #a1-lines{display:none}
+#a1-board.a1-tuned #a1-points button{position:relative;left:auto;top:auto;width:100%;height:auto;min-height:44px;transform:none;border-radius:.5rem;padding:.3rem;white-space:nowrap}
+@media (max-width:380px){#a1-board.a1-tuned #a1-points{grid-template-columns:repeat(3,minmax(0,1fr))}}

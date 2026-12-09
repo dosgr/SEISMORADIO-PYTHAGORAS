@@ -51,7 +51,6 @@ Whenever you have some spare time and the opportunity, consider volunteering for
 
 - To my dear friends on [Facebook](https://www.facebook.com/kekempanos), for the wonderful moments we share.
 - To the members of the [“Στην Πανόρμου και τα πέριξ” (Panormou and Surroundings)](https://www.facebook.com/groups/647282172542245/) Facebook group, for their love of our neighbourhood and our shared memories.
-- To [Evangelos Marinakis](https://www.evangelosmarinakis.com/gr/), just because I feel like it! 😄
 
 With love and appreciation,  
 **Lyk ❤️**
