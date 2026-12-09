@@ -90,9 +90,10 @@ Open **Earthquakes in Greece and Worldwide** before or during listening. The map
 
 ## Citation / Βιβλιογραφική αναφορά
 
-[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24962170.svg)](https://doi.org/10.5281/zenodo.24962170)
+[![Zenodo Version DOI (v2.0.0-archive.1)](https://zenodo.org/badge/DOI/10.5281/zenodo.25023556.svg)](https://doi.org/10.5281/zenodo.25023556)
+[![Zenodo Concept DOI (all versions)](https://zenodo.org/badge/DOI/10.5281/zenodo.24962170.svg)](https://doi.org/10.5281/zenodo.24962170)
 
-Use the DOI for the archived release you used. Για την παραπομπή σου χρησιμοποίησε το DOI της έκδοσης που χρησιμοποίησες. [Concept DOI](https://doi.org/10.5281/zenodo.24962170) · [CITATION.cff](CITATION.cff).
+Cite the DOI of the archived version you used. The [Version DOI](https://doi.org/10.5281/zenodo.25023556) identifies `v2.0.0-archive.1`. The [Concept DOI](https://doi.org/10.5281/zenodo.24962170) covers all archived versions. [Zenodo record](https://zenodo.org/records/25023556) · [CITATION.cff](CITATION.cff).
 
 ### Archival & Preservation / Αρχειοθέτηση
 
@@ -102,16 +103,19 @@ Versions ending in `-archive.1` are documented archival source variants with ori
 
 - [v1.0.0](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v1.0.0) · [v1.0.0-archive.1 — 10.5281/zenodo.24962171](https://doi.org/10.5281/zenodo.24962171)
 - [v1.0.1](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v1.0.1) · [v1.0.1-archive.1 — 10.5281/zenodo.24962251](https://doi.org/10.5281/zenodo.24962251)
+- [v2.0.0](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v2.0.0) · [v2.0.0-archive.1 — 10.5281/zenodo.25023556](https://doi.org/10.5281/zenodo.25023556)
 
-Kekempanos, L. (2026). *SEISMORADIO PYTHAGORAS ∞ – Σεισμοράδιο Πυθαγόρας ∞* (v1.0.1-archive.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24962251
+`v2.0.0-archive.1` is the documented archival source variant of the official GitHub release [v2.0.0](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v2.0.0). It uses neutral support icons and omits payment destinations and their QR codes. The differences are documented in `ARCHIVAL-VARIANT.md`.
+
+Kekempanos, L. (2026). *SEISMORADIO PYTHAGORAS ∞ – Σεισμοράδιο Πυθαγόρας ∞ — The Geometry of Music* (Version v2.0.0-archive.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25023556
 
 ```bibtex
 @software{kekempanos2026seismoradiopythagoras,
   author = {Kekempanos, Lykourgos},
-  title = {SEISMORADIO PYTHAGORAS ∞ – Σεισμοράδιο Πυθαγόρας ∞},
+  title = {SEISMORADIO PYTHAGORAS ∞ – Σεισμοράδιο Πυθαγόρας ∞ — The Geometry of Music},
   year = {2026},
-  version = {v1.0.1-archive.1},
-  doi = {10.5281/zenodo.24962251},
+  version = {v2.0.0-archive.1},
+  doi = {10.5281/zenodo.25023556},
   publisher = {Zenodo}
 }
 ```

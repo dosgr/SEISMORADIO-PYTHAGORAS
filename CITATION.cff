@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: If you use this software, cite the DOI of the archived version you used.
+message: "Use the DOI of the archived version you used. The preferred citation below is for the latest archived version, and the concept DOI covers all archived versions."
 type: software
 title: SEISMORADIO PYTHAGORAS ∞ – Σεισμοράδιο Πυθαγόρας ∞
 authors:
@@ -8,3 +8,20 @@ authors:
 doi: 10.5281/zenodo.24962170
 repository-code: https://github.com/dosgr/SEISMORADIO-PYTHAGORAS
 url: https://pythagoras.dos.gr/
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25023556
+    description: "Zenodo version DOI for v2.0.0-archive.1, the archival source variant of GitHub release v2.0.0."
+preferred-citation:
+  type: software
+  title: "SEISMORADIO PYTHAGORAS ∞ – Σεισμοράδιο Πυθαγόρας ∞ — The Geometry of Music"
+  authors:
+    - family-names: Kekempanos
+      given-names: Lykourgos
+  version: "v2.0.0-archive.1"
+  date-released: "2026-12-09"
+  doi: 10.5281/zenodo.25023556
+  publisher:
+    name: Zenodo
+  url: https://zenodo.org/records/25023556
+  repository-code: https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v2.0.0
