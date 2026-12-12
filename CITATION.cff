@@ -1,17 +1,37 @@
 cff-version: 1.2.0
-message: "Cite the software version used. Αναφέρετε την έκδοση που χρησιμοποιήσατε."
+message: "Cite the version used. For GAIA use v3.0.0-archive.1. Για τη GAIA χρησιμοποιήστε την αρχειακή έκδοση v3.0.0-archive.1."
 type: software
 title: "SEISMORADIO PYTHAGORAS ∞ — GAIA POLYPHONY"
 version: "3.0.0"
-date-released: 2026-12-12
+date-released: "2026-12-12"
 authors:
   - family-names: Kekempanos
     given-names: Lykourgos
 license: AGPL-3.0-only
 repository-code: https://github.com/dosgr/SEISMORADIO-PYTHAGORAS
 url: https://pythagoras.dos.gr/
+doi: 10.5281/zenodo.24962170
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24962170"
     description: "Concept DOI for all archived versions / Κοινό DOI της σειράς"
+  - type: doi
+    value: 10.5281/zenodo.25126584
+    description: "Zenodo version DOI for v3.0.0-archive.1, the archival variant of GitHub v3.0.0."
+  - type: doi
+    value: 10.5281/zenodo.25023556
+    description: "Zenodo version DOI for v2.0.0-archive.1, the archival source variant of GitHub release v2.0.0."
 keywords: [sonification, seismology, geometry, generative music, Web Audio, neural synthesis]
+preferred-citation:
+  type: software
+  title: "SEISMORADIO PYTHAGORAS ∞ – Σεισμοράδιο Πυθαγόρας ∞ — The Geometry of Music — GAIA POLYPHONY"
+  authors:
+    - family-names: Kekempanos
+      given-names: Lykourgos
+  version: "v3.0.0-archive.1"
+  date-released: "2026-12-12"
+  doi: 10.5281/zenodo.25126584
+  publisher:
+    name: Zenodo
+  url: https://zenodo.org/records/25126584
+  repository-code: https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v3.0.0

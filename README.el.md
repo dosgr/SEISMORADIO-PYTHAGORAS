@@ -4,7 +4,7 @@
 
 [English](README.md) · [Χρήση](docs/GAIA-EL.md) · [Εγκατάσταση](INSTALL-cPanel.el.md) · [Κατάλογος](docs/GAIA-CHANNELS.csv) · [QA](QA/QA-EL-EN.md) · [Science](GAIA-SCIENCE.md) · [Credits](CREDITS.md) · [Support](docs/SUPPORT.md)
 
-[![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24962170.svg)](https://doi.org/10.5281/zenodo.24962170) · [Software Heritage](https://archive.softwareheritage.org/)
+[![Zenodo Version DOI (v3.0.0-archive.1)](https://zenodo.org/badge/DOI/10.5281/zenodo.25126584.svg)](https://doi.org/10.5281/zenodo.25126584) · [![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24962170.svg)](https://doi.org/10.5281/zenodo.24962170) · [Software Heritage](https://archive.softwareheritage.org/)
 
 Άκουσε τα σεισμικά δεδομένα ως μουσική, ακολούθησε τις νότες στα γεωμετρικά σχήματα και παίξε με τις ίδιες φράσεις. Το GAIA Premium Earth Observatory συνδυάζει τον δίγλωσσο player με τον κατάλογο σεισμών. Το κοινό μενού προσφέρει 127 μουσικές επιλογές.
 
@@ -39,7 +39,7 @@ Created in Greece. Open to the world. 🇬🇷
 [DOS.GR — Research, Innovation & Open Source](https://dos.gr/)  
 (ↄ) Copyleft 2026–2027 • Λυκούργος Κεκεμπάνος (Λυκ)
 
-Το DOI καλύπτει όλη τη σειρά. Τα αναγνωριστικά παλαιότερων εκδόσεων αφορούν τις αντίστοιχες αρχειακές παραλλαγές.
+Για τη GAIA χρησιμοποιήστε το [DOI της αρχειακής έκδοσης v3.0.0-archive.1](https://doi.org/10.5281/zenodo.25126584). Το Concept DOI καλύπτει όλη τη σειρά.
 
 ---
 
@@ -106,32 +106,36 @@ Created in Greece. Open to the world. 🇬🇷
 
 ## Citation / Βιβλιογραφική αναφορά
 
-[![Zenodo Version DOI (v2.0.0-archive.1)](https://zenodo.org/badge/DOI/10.5281/zenodo.25023556.svg)](https://doi.org/10.5281/zenodo.25023556)
+[![Zenodo Version DOI (v3.0.0-archive.1)](https://zenodo.org/badge/DOI/10.5281/zenodo.25126584.svg)](https://doi.org/10.5281/zenodo.25126584)
 [![Zenodo Concept DOI (all versions)](https://zenodo.org/badge/DOI/10.5281/zenodo.24962170.svg)](https://doi.org/10.5281/zenodo.24962170)
 
-Για παραπομπή σε συγκεκριμένη αρχειακή έκδοση, χρησιμοποίησε το DOI της έκδοσης που χρησιμοποίησες. Το [Version DOI](https://doi.org/10.5281/zenodo.25023556) αντιστοιχεί στην έκδοση `v2.0.0-archive.1`. Το [Concept DOI](https://doi.org/10.5281/zenodo.24962170) καλύπτει όλες τις αρχειακές εκδόσεις. [Εγγραφή στο Zenodo](https://zenodo.org/records/25023556) · [CITATION.cff](CITATION.cff).
+Για παραπομπή σε συγκεκριμένη αρχειακή έκδοση, χρησιμοποίησε το DOI της έκδοσης που χρησιμοποίησες. Το [Version DOI](https://doi.org/10.5281/zenodo.25126584) αντιστοιχεί στην έκδοση `v3.0.0-archive.1`. Το [Concept DOI](https://doi.org/10.5281/zenodo.24962170) καλύπτει όλες τις αρχειακές εκδόσεις. [Εγγραφή στο Zenodo](https://zenodo.org/records/25126584) · [CITATION.cff](CITATION.cff).
 
 ### Archival & Preservation / Αρχειοθέτηση
 
-Versions ending in `-archive.1` are documented archival source variants with original neutral support icons. Each ZIP contains the original release, commit, and per-file checksums in `ARCHIVAL-VARIANT.md`.
-
-Οι εκδόσεις με κατάληξη `-archive.1` είναι τεκμηριωμένα αρχειακά αντίγραφα με ουδέτερα γραφικά υποστήριξης. Το αρχικό release, το commit και τα αποτυπώματα ανά αρχείο περιγράφονται στο `ARCHIVAL-VARIANT.md`.
+Κάθε γραμμή συνδέει μια επίσημη έκδοση GitHub με την αντίστοιχη αρχειακή παραλλαγή στο Zenodo.
 
 - [v1.0.0](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v1.0.0) · [v1.0.0-archive.1 — 10.5281/zenodo.24962171](https://doi.org/10.5281/zenodo.24962171)
 - [v1.0.1](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v1.0.1) · [v1.0.1-archive.1 — 10.5281/zenodo.24962251](https://doi.org/10.5281/zenodo.24962251)
 - [v2.0.0](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v2.0.0) · [v2.0.0-archive.1 — 10.5281/zenodo.25023556](https://doi.org/10.5281/zenodo.25023556)
+- [v3.0.0](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v3.0.0) · [v3.0.0-archive.1 — 10.5281/zenodo.25126584](https://doi.org/10.5281/zenodo.25126584)
 
 Η `v2.0.0-archive.1` είναι η τεκμηριωμένη αρχειακή παραλλαγή του πηγαίου κώδικα της επίσημης έκδοσης [v2.0.0](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v2.0.0) στο GitHub. Χρησιμοποιεί ουδέτερα εικονίδια υποστήριξης και παραλείπει τους συνδέσμους και τους κωδικούς QR για πληρωμές. Οι διαφορές περιγράφονται στο `ARCHIVAL-VARIANT.md`.
 
-Kekempanos, L. (2026). *SEISMORADIO PYTHAGORAS ∞ – Σεισμοράδιο Πυθαγόρας ∞ — The Geometry of Music* (Version v2.0.0-archive.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25023556
+Η αρχειακή παραλλαγή **GAIA POLYPHONY** (`v3.0.0-archive.1`) βασίζεται στην επίσημη [v3.0.0](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v3.0.0). Το ZIP περιέχει τον πηγαίο κώδικα στον φάκελο `source/` και τα δύο πακέτα TAR.GZ στη ρίζα του. Και τα δύο πακέτα χρησιμοποιούν τέσσερα ουδέτερα εικονίδια CC0 και διατηρούν τους συνδέσμους υποστήριξης και τους κωδικούς QR. Το `offline-manifest.json` περιέχει τα νέα μεγέθη και αποτυπώματα. Το `ARCHIVAL-VARIANT.md` καταγράφει τις διαφορές ανά αρχείο.
+
+[DataCite](https://api.datacite.org/dois/10.5281/zenodo.25126584) · [Αναζήτηση στο OpenAIRE](https://explore.openaire.eu/search/result?pid=10.5281/zenodo.25126584)
+
+Kekempanos, L. (2026). *SEISMORADIO PYTHAGORAS ∞ – Σεισμοράδιο Πυθαγόρας ∞ — The Geometry of Music — GAIA POLYPHONY* (Version v3.0.0-archive.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25126584
 
 ```bibtex
-@software{kekempanos2026seismoradiopythagoras,
+@software{Kekempanos_GAIA_2026,
   author = {Kekempanos, Lykourgos},
-  title = {SEISMORADIO PYTHAGORAS ∞ – Σεισμοράδιο Πυθαγόρας ∞ — The Geometry of Music},
+  title = {{SEISMORADIO PYTHAGORAS ∞ – Σεισμοράδιο Πυθαγόρας ∞ — The Geometry of Music — GAIA POLYPHONY}},
   year = {2026},
-  version = {v2.0.0-archive.1},
-  doi = {10.5281/zenodo.25023556},
-  publisher = {Zenodo}
+  version = {v3.0.0-archive.1},
+  publisher = {Zenodo},
+  doi = {10.5281/zenodo.25126584},
+  url = {https://doi.org/10.5281/zenodo.25126584}
 }
 ```
