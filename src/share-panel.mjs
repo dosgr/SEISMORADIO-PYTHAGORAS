@@ -1,3 +1,4 @@
+import {catalog} from './gaia/catalog.mjs';
 // SPDX-License-Identifier: AGPL-3.0-only
 // Only the application address and selected channel leave this component.
 import {allChannels} from './orchestra/atlas-catalog.mjs';
@@ -14,13 +15,15 @@ const messages={
     manual:'For Instagram, TikTok, Messenger, Threads, Viber or Mastodon use device sharing, or save the image and upload it from the platform app.'},
 };
 const ratios={'1:1':[1080,1080],'4:5':[1080,1350],'9:16':[1080,1920],'16:9':[1280,720]};
-const channelIds=new Set(allChannels);
+const channelIds=new Set([...allChannels,...Object.keys(catalog)]);
 
 export function channelLink(root,lang,channel){
   const url=new URL(lang==='en'?'en/':'./',root);
   url.hash='';
   url.search='';
   if(channelIds.has(channel))url.searchParams.set('channel',channel);
+  if(typeof document!=='undefined'&&document.getElementById('music-engine')?.value==='classic')url.searchParams.set('engine','classic');
+  else if(channelIds.has(channel))url.searchParams.set('engine','atlas');
   return url.href;
 }
 

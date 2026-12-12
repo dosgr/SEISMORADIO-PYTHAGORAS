@@ -1,0 +1,128 @@
+﻿engine,id,group,EL,EN,family,score,bpmBase,grouping,mode,ensemble
+classic,ambient,classic,Relaxing Ambient,Relaxing Ambient,ambient,ambient,,,,
+classic,symphony,classic,Cinematic Symphony,Cinematic Symphony,symphony,symphony,,,,
+classic,space,classic,Electronic Space Music,Electronic Space Music,space,space,,,,
+classic,traditional,classic,Ελληνικά Παραδοσιακά,Greek Traditional,traditional,traditional,,,,
+classic,bouzouki,classic,Ελληνικό Μπουζούκι,Greek Bouzouki,bouzouki,bouzouki,,,,
+atlas,ambient,atlas,Relaxing Ambient,Relaxing Ambient,ambient,ambient,,,,
+atlas,symphony,atlas,Cinematic Symphony,Cinematic Symphony,symphony,symphony,,,,
+atlas,space,atlas,Electronic Space Music,Electronic Space Music,space,space,,,,
+atlas,traditional,atlas,Ελληνικά Παραδοσιακά,Greek Traditional,traditional,traditional,,,,
+atlas,bouzouki,atlas,Ελληνικό Μπουζούκι,Greek Bouzouki,bouzouki,bouzouki,,,,
+atlas,ancient,atlas,Αρχαιοελληνική έμπνευση,Ancient Greek Inspired,ancient,ancient,,,,
+atlas,greekFolk,atlas,Ελληνική λαϊκή ορχήστρα,Greek Folk Orchestra,greekFolk,greekFolk,,,,
+atlas,oriental,atlas,Ανατολικές μελωδίες,Eastern Modal Studies,oriental,oriental,,,,
+atlas,celtic,atlas,Κέλτικη έμπνευση,Celtic Studies,celtic,celtic,,,,
+atlas,chamber,atlas,Μουσική δωματίου,Chamber Music,chamber,chamber,,,,
+atlas,jazz,atlas,Τζαζ δωματίου,Chamber Jazz,jazz,jazz,,,,
+atlas,blues,atlas,Μπλουζ δώδεκα μέτρων,Twelve-Bar Blues,blues,blues,,,,
+atlas,rock,atlas,Προοδευτικό ροκ,Progressive Rock,rock,rock,,,,
+atlas,world,atlas,Ηχοχρώματα του κόσμου,World Timbres,world,world,,,,
+atlas,chimes,atlas,Σεισμικοί μελωδοί ανέμου,Seismic Wind Chimes,chimes,chimes,,,,
+atlas,meditation,atlas,Απέραντη Γαλήνη ∞,Infinite Serenity ∞,meditation,meditation,,,,
+atlas,earth,atlas,Γήινη χαλάρωση και γαλήνη,Earth Relaxation & Serenity,earth,earth,,,,
+atlas,sleep,atlas,Βαθύς ύπνος,Deep Sleep,sleep,sleep,,,,
+atlas,focus,atlas,Βροχή και συγκέντρωση,Rain & Focus,focus,focus,,,,
+atlas,laboratory,atlas,Μικροτονικό εργαστήρι,Microtonal Laboratory,laboratory,laboratory,,,,
+atlas,universal,atlas,Οικουμενική ορχήστρα ∞,Universal Orchestra ∞,universal,universal,,,,
+atlas,bambooHarmony,atlas,Αρμονία μπαμπού,Bamboo Harmony,bambooHarmony,bambooHarmony,,,,
+atlas,tibetanResonance,atlas,Θιβετιανός συντονισμός,Tibetan Resonance,tibetanResonance,tibetanResonance,,,,
+atlas,crystalDreams,atlas,Κρυστάλλινα όνειρα,Crystal Dreams,crystalDreams,crystalDreams,,,,
+atlas,seismicHandpan,atlas,Σεισμικό handpan,Seismic Handpan,seismicHandpan,seismicHandpan,,,,
+atlas,japaneseZen,atlas,Ιαπωνική έμπνευση Ζεν,Japanese Zen,japaneseZen,japaneseZen,,,,
+atlas,earthMeditation,atlas,Γήινη γαλήνη,Earth Serenity,earthMeditation,earthMeditation,,,,
+atlas,cosmicMeditation,atlas,Κοσμική γαλήνη,Cosmic Serenity,cosmicMeditation,cosmicMeditation,,,,
+atlas,earthNature,atlas,Γη και φύση,Earth & Nature,earthNature,earthNature,,,,
+atlas,oceanMeditation,atlas,Ωκεάνια γαλήνη,Ocean Serenity,oceanMeditation,oceanMeditation,,,,
+atlas,forestHarmony,atlas,Αρμονία του δάσους,Forest Harmony,forestHarmony,forestHarmony,,,,
+atlas,rainMeditation,atlas,Γαλήνη με βροχή,Rain Serenity,rainMeditation,rainMeditation,,,,
+atlas,ancientSerenity,atlas,Αρχαιοελληνική γαλήνη,Ancient Greek Serenity,ancientSerenity,ancientSerenity,,,,
+atlas,celestialHarp,atlas,Ουράνια άρπα,Celestial Harp,celestialHarp,celestialHarp,,,,
+atlas,cosmicBells,atlas,Κοσμικές καμπάνες,Cosmic Bells,cosmicBells,cosmicBells,,,,
+atlas,infiniteResonance,atlas,Άπειρος συντονισμός,Infinite Resonance,infiniteResonance,infiniteResonance,,,,
+atlas,gaia-soprano,voices,Σοπράνο,Soprano,chamber,gaia-soprano,78,3+3,lyd,violin harp cello
+atlas,gaia-alto,voices,Άλτο,Alto,ancient,gaia-alto,66,3+2,dor,reedPipe harp cello
+atlas,gaia-tenor,voices,Τενόρος,Tenor,jazz,gaia-tenor,98,2+2,mix,clarinet piano bass
+atlas,gaia-baritone,voices,Βαρύτονος,Baritone,blues,gaia-baritone,76,3+3,dor,guitar piano bass
+atlas,gaia-bass,voices,Μπάσο,Bass,ancient,gaia-bass,58,2+2+2,phr,flogera harp cello
+atlas,gaia-duet,voices,Ντουέτο,Duet,celtic,gaia-duet,92,3+2+2,ion,flogera harp cello
+atlas,gaia-angels,voices,Αγγελικές φωνές,Angelic voices,chimes,gaia-angels,63,3+3,lyd,glassBell bamboo cello
+atlas,gaia-women,voices,Γυναικεία χορωδία,Women’s choir,chamber,gaia-women,84,2+3+2,ion,celesta harp strings
+atlas,gaia-men,voices,Ανδρική χορωδία,Men’s choir,oriental,gaia-men,69,2+2+3,hij,clarinet laouto cello
+atlas,gaia-choir,voices,Μικτή χορωδία,Mixed choir,symphony,gaia-choir,80,2+2,dor,horn harp cello
+atlas,gaia-chant,voices,Βυζαντινή έμπνευση,Byzantine inspiration,oriental,gaia-chant,62,3+2+2,hij,reedPipe laouto cello
+atlas,gaia-hellas,voices,Αρχαία Ελλάδα,Ancient Greece,ancient,gaia-hellas,74,2+3,phr,flogera woodBell cello
+atlas,gaia-epic,voices,Επική χορωδία,Epic choir,symphony,gaia-epic,105,3+3+2,har,horn violin cello
+atlas,gaia-opera,voices,Οπερατική σκηνή,Opera stage,chamber,gaia-opera,86,3+3,har,violin piano cello
+atlas,gaia-calm,voices,Γαλήνιες φωνές,Quiet voices,meditation,gaia-calm,56,2+2+2,mix,flogera harp cello
+atlas,gaia-lullaby,voices,Νανούρισμα,Lullaby,sleep,gaia-lullaby,54,3+3,ion,softReed harp cello
+atlas,gaia-dogs,animals,Σκύλοι,Dogs,blues,gaia-dogs,103,2+2,mix,guitar piano bass
+atlas,gaia-cats,animals,Γάτες,Cats,jazz,gaia-cats,91,3+2,dor,bronze piano bass
+atlas,gaia-wolves,animals,Λύκοι,Wolves,ancient,gaia-wolves,62,3+3,aeo,reedPipe harp cello
+atlas,gaia-lions,animals,Λιοντάρια,Lions,symphony,gaia-lions,79,2+2+2,har,horn timpani cello
+atlas,gaia-tigers,animals,Τίγρεις,Tigers,oriental,gaia-tigers,87,3+2+2,hij,clarinet laouto cello
+atlas,gaia-elephants,animals,Ελέφαντες,Elephants,world,gaia-elephants,72,3+2+3,mix,kalimba laouto cello
+atlas,gaia-horses,animals,Άλογα,Horses,celtic,gaia-horses,116,3+3,dor,violin harp cello
+atlas,gaia-whales,animals,Φάλαινες,Whales,space,gaia-whales,46,2+2+2,lyd,glass piano bass
+atlas,gaia-dolphins,animals,Δελφίνια,Dolphins,laboratory,gaia-dolphins,108,2+3+2,lyd,glassBell bronze cello
+atlas,gaia-frogs,animals,Βάτραχοι,Frogs,world,gaia-frogs,89,2+2+3,dor,kalimba flogera cello
+atlas,gaia-cicadas,animals,Τζιτζίκια,Cicadas,greekFolk,gaia-cicadas,112,3+2+2,mix,bouzouki santouri laouto
+atlas,gaia-crickets,animals,Γρύλοι,Crickets,chamber,gaia-crickets,94,2+3,ion,celesta harp cello
+atlas,gaia-nightingale,birds,Αηδόνια,Nightingales,ancient,gaia-nightingale,108,2+3+2,dor,flogera harp cello
+atlas,gaia-canary,birds,Καναρίνια,Canaries,jazz,gaia-canary,128,2+2,lyd,bronze piano bass
+atlas,gaia-parrot,birds,Παπαγάλοι,Parrots,world,gaia-parrot,116,3+3+2,mix,reedPipe kalimba cello
+atlas,gaia-owl,birds,Κουκουβάγιες,Owls,space,gaia-owl,52,3+2,aeo,glass orbit bass
+atlas,gaia-blackbird,birds,Κότσυφες,Blackbirds,chamber,gaia-blackbird,88,3+3,ion,clarinet piano cello
+atlas,gaia-goldfinch,birds,Καρδερίνες,Goldfinches,celtic,gaia-goldfinch,124,3+2+2,lyd,flogera harp cello
+atlas,gaia-dove,birds,Περιστέρια,Doves,ambient,gaia-dove,66,2+3,mix,harp piano cello
+atlas,gaia-swallow,birds,Χελιδόνια,Swallows,greekFolk,gaia-swallow,135,2+2+3,dor,clarinet santouri laouto
+atlas,gaia-cuckoo,birds,Κούκοι,Cuckoos,traditional,gaia-cuckoo,83,2+2,ion,flogera laouto santouri
+atlas,gaia-robin,birds,Κοκκινολαίμηδες,Robins,chamber,gaia-robin,104,3+2+3,dor,violin celesta cello
+atlas,gaia-lark,birds,Κορυδαλλοί,Larks,laboratory,gaia-lark,121,3+3,lyd,glassBell ceramic cello
+atlas,gaia-tropical,birds,Τροπική χορωδία · μικτό,Tropical chorus · mixed,world,gaia-tropical,117,3+3+2,mix,flogera kalimba cello
+atlas,gaia-drizzle,nature,Απαλή βροχή,Drizzle,chamber,gaia-drizzle,69,3+2,dor,celesta harp cello
+atlas,gaia-rain,nature,Δυνατή βροχή,Heavy rain,jazz,gaia-rain,93,2+2,aeo,piano bronze bass
+atlas,gaia-storm,nature,Καταιγίδα,Storm,symphony,gaia-storm,96,3+3+2,har,horn timpani cello
+atlas,gaia-thunder,nature,Βροντές,Thunder,ancient,gaia-thunder,54,3+2+2,phr,reedPipe woodBell cello
+atlas,gaia-sea,nature,Ήρεμη θάλασσα,Calm sea,ambient,gaia-sea,48,3+3,ion,harp piano cello
+atlas,gaia-swell,nature,Απαλά κύματα,Gentle waves,celtic,gaia-swell,65,2+2+2,mix,flogera harp cello
+atlas,gaia-surf,nature,Δυνατά κύματα,Breaking surf,rock,gaia-surf,94,3+2+3,dor,pluck orbit bass
+atlas,gaia-breeze,nature,Απαλός άνεμος,Breeze,laboratory,gaia-breeze,60,2+3,lyd,glassBell metalReed cello
+atlas,gaia-wind,nature,Δυνατός άνεμος,Strong wind,space,gaia-wind,74,3+2+2,aeo,glass orbit bass
+atlas,gaia-river,nature,Ποτάμι,River,world,gaia-river,91,3+3,mix,flogera kalimba cello
+atlas,gaia-brook,nature,Ρυάκι,Brook,chamber,gaia-brook,106,2+3+2,ion,harp celesta cello
+atlas,gaia-falls,nature,Καταρράκτης,Waterfall,symphony,gaia-falls,83,3+3+2,lyd,violin harp cello
+atlas,gaia-forest,nature,Δάσος,Forest,ancient,gaia-forest,62,2+2+3,dor,flogera harp cello
+atlas,gaia-summer,nature,Ελληνικό καλοκαίρι,Greek summer,greekFolk,gaia-summer,104,3+2+2,hij,bouzouki santouri laouto
+atlas,gaia-mediterranean,nature,Μεσογειακή φύση,Mediterranean,traditional,gaia-mediterranean,90,2+3,mix,flogera santouri laouto
+atlas,gaia-night,nature,Νυχτερινή φύση,Night,space,gaia-night,50,3+2,har,glass piano bass
+atlas,gaia-rainforest,nature,Τροπικό δάσος,Rainforest,world,gaia-rainforest,97,3+2+3,dor,kalimba bronze cello
+atlas,gaia-mountain,nature,Ορεινή φύση,Mountains,celtic,gaia-mountain,67,2+2+2,phr,violin harp cello
+atlas,gaia-grand,grand,Μεγάλη ορχήστρα · μικτό,Grand orchestra · mixed,symphony,gaia-grand,84,2+2,har,violin harp cello
+atlas,gaia-song-laiko,songs,EL · Λαϊκό · Experimental,EL · Laïko · Experimental,bouzouki,gaia-song-laiko,146,2+2+2+2,hij,bouzouki guitar bass drums
+atlas,gaia-song-entechno,songs,EL · Έντεχνο · Experimental,EL · Entechno · Experimental,bouzouki,gaia-song-entechno,132,3+2+2,dor,violin piano cello drums
+atlas,gaia-song-rebetiko,songs,EL · Ρεμπέτικο · Experimental,EL · Rebetiko · Experimental,bouzouki,gaia-song-rebetiko,156,2+2+2+2,phr,tzouras baglamas guitar drums
+atlas,gaia-song-zeibekiko,songs,EL · Ζεϊμπέκικο · Experimental,EL · Zeibekiko · Experimental,bouzouki,gaia-song-zeibekiko,158,2+2+2+3,har,bouzouki piano bass drums
+atlas,gaia-song-hasapiko,songs,EL · Χασάπικο · Experimental,EL · Hasapiko · Experimental,bouzouki,gaia-song-hasapiko,142,2+2+2+2,aeo,baglamas guitar bass drums
+atlas,gaia-song-dimotiko,songs,EL · Δημοτικό · Experimental,EL · Dimotiko · Experimental,traditional,gaia-song-dimotiko,149,3+2+2,mix,clarinet laouto cello drums
+atlas,gaia-song-nisiotiko,songs,EL · Νησιώτικο · Experimental,EL · Island folk · Experimental,traditional,gaia-song-nisiotiko,137,3+3,ion,violin santouri laouto drums
+atlas,gaia-song-cretan,songs,EL · Κρητικό · Experimental,EL · Cretan · Experimental,traditional,gaia-song-cretan,150,2+2+2+2,dor,violin laouto bass drums
+atlas,gaia-song-pontic,songs,EL · Ποντιακό · Experimental,EL · Pontic · Experimental,traditional,gaia-song-pontic,180,2+3+2+2,phr,violin flogera laouto drums
+atlas,gaia-song-epirus,songs,EL · Ηπειρώτικο · Experimental,EL · Epirote · Experimental,traditional,gaia-song-epirus,98,3+2,dor,clarinet strings cello drums
+atlas,gaia-song-ballad,songs,EL · Ελληνική μπαλάντα · Experimental,EL · Greek ballad · Experimental,symphony,gaia-song-ballad,108,3+3,aeo,piano harp cello drums
+atlas,gaia-song-pop,songs,EN · Pop · Experimental,EN · Pop · Experimental,symphony,gaia-song-pop,90,1+1+1+1,ion,pluck piano bass drums
+atlas,gaia-song-rock,songs,EN · Rock · Experimental,EN · Rock · Experimental,symphony,gaia-song-rock,96,1+1+1+1,mix,guitar piano bass drums
+atlas,gaia-song-hard-rock,songs,EN · Hard Rock · Experimental,EN · Hard Rock · Experimental,symphony,gaia-song-hard-rock,88,1+1+1+1,phr,guitar pluck bass drums
+atlas,gaia-song-progressive-rock,songs,EN · Progressive Rock · Experimental,EN · Progressive Rock · Experimental,symphony,gaia-song-progressive-rock,138,2+2+3,lyd,guitar orbit bass drums
+atlas,gaia-song-heavy-metal,songs,EN · Heavy Metal · Experimental,EN · Heavy Metal · Experimental,symphony,gaia-song-heavy-metal,94,1+1+1+1,har,guitar strings bass drums
+atlas,gaia-song-power-metal,songs,EN · Power Metal · Experimental,EN · Power Metal · Experimental,symphony,gaia-song-power-metal,183,2+2+2+2,aeo,guitar horn bass drums
+atlas,gaia-song-symphonic-metal,songs,EN · Symphonic Metal · Experimental,EN · Symphonic Metal · Experimental,symphony,gaia-song-symphonic-metal,154,2+2+2+2,har,violin guitar cello drums
+atlas,gaia-song-blues,songs,EN · Blues · Experimental,EN · Blues · Experimental,symphony,gaia-song-blues,204,3+3+3+3,mix,guitar piano bass drums
+atlas,gaia-song-jazz,songs,EN · Jazz · Experimental,EN · Jazz · Experimental,symphony,gaia-song-jazz,92,1+1+1+1,dor,clarinet piano bass drums
+atlas,gaia-song-opera,songs,EN · Opera · Experimental,EN · Opera · Experimental,symphony,gaia-song-opera,110,3+3,har,violin strings cello
+atlas,gaia-song-classical,songs,EN · Classical · Experimental,EN · Classical · Experimental,symphony,gaia-song-classical,116,3+3,ion,violin harp cello
+atlas,gaia-song-cinematic,songs,EN · Cinematic · Experimental,EN · Cinematic · Experimental,symphony,gaia-song-cinematic,70,1+1+1+1,aeo,horn strings cello drums
+atlas,gaia-song-epic,songs,EN · Epic · Experimental,EN · Epic · Experimental,symphony,gaia-song-epic,142,2+2+2+2,dor,horn violin cello drums
+atlas,gaia-song-ambient,songs,EN · Ambient · Experimental,EN · Ambient · Experimental,ambient,gaia-song-ambient,63,1+1+1+1,lyd,glass orbit strings
+atlas,gaia-song-electronic,songs,EN · Electronic · Experimental,EN · Electronic · Experimental,symphony,gaia-song-electronic,95,1+1+1+1,phr,pluck glass bass drums
+atlas,gaia-song-world,songs,EN · World Music · Experimental,EN · World Music · Experimental,symphony,gaia-song-world,152,3+3+2,mix,flogera kalimba laouto drums

@@ -1,3 +1,9 @@
+# GAIA ∞
+
+[Neural model credits / Νευρωνικά μοντέλα](GAIA-MODELS.md)
+
+[Voice licensing / Άδειες φωνών](GAIA-VOICES.md) · [Field recordings / Ηχογραφήσεις πεδίου](GAIA-FIELD.md). GAIA stickers and procedural synthesis are original additions.
+
 # Earth imagery and graphics · Εικόνες και γραφικά της Γης
 
 | Local file / Αρχείο | Source and transformations / Προέλευση και μετασχηματισμοί |

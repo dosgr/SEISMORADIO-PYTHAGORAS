@@ -12,3 +12,11 @@ AddType image/webp .webp
   </FilesMatch>
 </IfModule>
 DirectoryIndex index.html
+
+AddType application/wasm .wasm
+AddType application/octet-stream .onnx .bin
+
+# GAIA. Keep unrelated entry points same-origin.
+<IfModule mod_headers.c>
+  Header always append Content-Security-Policy "frame-ancestors 'self'" "expr=%{REQUEST_URI} !~ m#^/(?:.*/)?widgets/(?:radio\.html|embed\.php)$#"
+</IfModule>

@@ -24,10 +24,10 @@ function select(name,label,options,choice,at=filters) {
 }
 const whole=['',t('Όλα','All')];
 const built=(values)=>values.map(value=>[value,value]);
-const channel=select('channel',t('Κανάλι','Channel'),[whole,...built(['ambient','symphony','space','traditional','bouzouki'])],'ambient');
+const channel=select('channel',t('Κανάλι','Channel'),[whole,...built(['ambient','symphony','space','traditional','bouzouki'])],'');
 const period=select('period',t('Περίοδος','Period'),[['all',t('Συνολικά','All time')],['day',t('24 ώρες','24 hours')],['week',t('7 ημέρες','7 days')],['month',t('30 ημέρες','30 days')]],'all');
 const sort=select('sort',t('Κριτήριο','Sort by'),[['score',t('Πόντοι','Score')],['level',t('Μέγιστο επίπεδο','Highest level')],['solved',t('Λύσεις','Solved')],['recent',t('Πιο πρόσφατα','Most recent')]],'score');
-const difficulty=select('difficulty',t('Δυσκολία','Difficulty'),[whole,...built(['relax','easy','normal','hard','expert','master','adaptive','infinity'])],'normal');
+const difficulty=select('difficulty',t('Δυσκολία','Difficulty'),[whole,...built(['relax','easy','normal','hard','expert','master','adaptive','infinity'])],'');
 const topHeader=el('h2','Top 10');topHeader.id='top';
 const top=el('section');top.className='top-grid';
 const boards=[['human','mixed','visual','Top 10 Humans'],['ai-assisted','mixed','visual','Top 10 AI-assisted'],['agent','mixed','visual','Top 10 AI Agents'],
@@ -39,9 +39,9 @@ const listing=el('h2',resultId?t('Κοινοποιημένη επίδοση','Sh
 listing.id='result';
 if(resultId)link(t('Πλήρης κατάταξη','Full leaderboard'),'?lang='+selected);
 const listFilters=el('form');listFilters.className='rank-filters';
-const actor=select('actor',t('Τύπος παίκτη','Actor'),[whole,['human',t('Άνθρωπος','Human')],['ai-assisted',t('Με υποστήριξη AI','AI-assisted')],['agent','AI Agent']],'human',listFilters);
+const actor=select('actor',t('Τύπος παίκτη','Actor'),[whole,['human',t('Άνθρωπος','Human')],['ai-assisted',t('Με υποστήριξη AI','AI-assisted')],['agent','AI Agent']],'',listFilters);
 const access={value:'visual'};
-const challenge=select('challenge',t('Πρόκληση','Challenge'),[whole,...built(['mixed','copy','complete','melody','infinity'])],'mixed',listFilters);
+const challenge=select('challenge',t('Πρόκληση','Challenge'),[whole,...built(['mixed','copy','complete','melody','infinity'])],'',listFilters);
 const version=select('version',t('Έκδοση','Version'),built(['1.0.1']),'1.0.1',listFilters);
 const searchLabel=el('label',t('Αναζήτηση ονόματος','Find a name'),listFilters), search=el('input','',searchLabel);search.name='q';search.maxLength=48;search.type='search';
 const startLabel=el('label',t('Αρχικό επίπεδο ∞','Infinity start level'),listFilters), start=el('input','',startLabel);start.name='startLevel';start.value='1';start.inputMode='numeric';start.maxLength=256;
@@ -134,3 +134,11 @@ filters.onchange=()=>{page=1;refresh();};filters.onsubmit=e=>{e.preventDefault()
 listFilters.onsubmit=e=>{e.preventDefault();page=1;refresh();};
 for(const control of [actor,access,challenge,version])control.onchange=()=>{page=1;refresh();};
 refresh();
+
+if(!resultId){
+ const label=el('h2',t('Γενική κατάταξη','Overall standings'));
+ const advanced=el('details');el('summary',t('Φίλτρα παιχνιδιού και αναζήτηση','Game filters and search'),advanced);
+ advanced.append(listFilters);
+ topHeader.before(label,counters,advanced,list,pagination);
+ listing.hidden=true;
+}

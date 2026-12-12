@@ -1,0 +1,13 @@
+*{box-sizing:border-box}body{margin:0;color:#e3f6fa;background:#081927;font:16px/1.5 system-ui,sans-serif;--accent:#78e3d2;--gold:#ffdf9c;--panel:#102c40}
+body.light{color:#09263b;background:#e6f4f4;--accent:#065450;--gold:#763e09;--panel:#fff}
+main{padding:clamp(10px,3vw,24px);background:radial-gradient(ellipse at 10% 5%,#278a9d25,transparent 65%)}
+header,h1,legend{color:var(--gold)}header{font-weight:600;letter-spacing:.02em}
+a{color:var(--accent)}footer{font-size:12px;line-height:1.55;padding:8px 0}
+input,select,textarea,button{accent-color:var(--accent);border:1px solid #608394;border-radius:9px;color:inherit;background:var(--panel);padding:8px;font:inherit;width:100%;margin:5px 0;min-height:42px}
+button{color:#052635;background:#80e7d3;width:auto;cursor:pointer;font-weight:650}button:focus-visible,a:focus-visible{outline:3px solid var(--gold)}
+.row:not([hidden]){display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#volume{width:36%;padding:0}#play{width:48px;border-radius:28px}#state{font-size:13px}#stations p{font-size:13px;margin:2px}
+.builder{max-width:1180px;margin:auto}.layout{display:grid;grid-template-columns: minmax(265px,1fr) minmax(0,2fr);gap:28px}fieldset{border:1px solid #416479;border-radius:16px;min-width:0}label:not([hidden]){display:block;font-size:.92rem;margin:6px 0}textarea{font:13px/1.55 monospace}#preview{overflow:auto;max-height:68vh}iframe{display:block;border:0}input[type=checkbox]{vertical-align:middle;width:19px;min-height:19px}h1{font:clamp(28px,5vw,58px) Georgia,serif;margin:12px 0}
+@media(max-width:680px){.layout{grid-template-columns:100%}}
+[hidden]{display:none!important}
+#song-state:not([hidden]){font-size:.84rem;color:var(--gold);padding:8px 0;border-top:1px solid #57829580}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="93" viewBox="0 0 264 93" role="img" aria-label="Pythagoras ∞ by Lykourgos Kekempanos, Greece · DOS.GR">
+<style>@media(prefers-reduced-motion:no-preference){.wave{animation:p 2s infinite ease-in-out;transform-origin:45px 46px}}@keyframes p{50%{transform:scaleY(.5)}}</style><rect width="264" height="93" rx="14" fill="#071d2f"/>
+<g fill="none" stroke="#77e9db" stroke-width="2"><circle cx="45" cy="46" r="32"/><ellipse cx="45" cy="46" rx="17" ry="32"/><path d="M13 46H77M45 14V78M20 26Q45 41 70 26M20 66Q45 51 70 66"/></g>
+<path class="wave" d="M7 46H25L32 39 40 61 48 22 56 52 63 46H83" stroke="#ffdc96" stroke-width="4" fill="none"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#f3fafb" font-weight="bold"><text x="90" y="37" font-size="21">PYTHAGORAS</text><text x="90" y="69" font-size="26" fill="#ffdc96">DOS.GR ∞</text></g></svg>

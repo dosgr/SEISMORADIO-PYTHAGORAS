@@ -1,3 +1,20 @@
+## 3.0.0 · GAIA POLYPHONY · 2026-12-12
+
+- Bilingual player registration, query links and Media Session titles for 59 independent GAIA arrangements plus 27 experimental song arrangements. Same 36 Atlas choices and five Classic choices.
+- Frame-driven vowel sampling from 8 VocalSet performers and 24 excerpts. Procedural calls, environments and alternating mixed sections. Category gains.
+- Browser favorites, recent selections, local listening summary, direct links, search and shuffle. Optional anonymous PHP presence with short-lived counters.
+- Initial unfiltered ranking overview and collapsible filters. PHP ranking and scoring code unchanged.
+- GAIA style layer, screen layouts, improved text-link affordance and shared offline build marker.
+- Sticker, eleven active embed views, builder and Web Component. Explicit embedding paths, frame policy, lazy loading, bilingual installation and test records.
+- On-device neural lyrics in Greek and English. Greek solo and English ensembles remain experimental. Physical-device testing and listening review are pending. See GAIA-EN.md and GAIA-EL.md in docs.
+### Ελληνικά
+
+- 59 νέες ενορχηστρώσεις και 27 AI Songs Experimental με τοπική σύνθεση, δίπλα στις 41 προηγούμενες επιλογές.
+- Χωριστή μίξη στη Grand, εννέα αποσπάσματα πεδίου, 12 τύποι widget, MY GAIA, αγαπημένα, πρόσφατα, ενδείξεις παρουσίας και φίλτρα κατάταξης.
+- [Αποτελέσματα και περιορισμοί](QA/QA-EL-EN.md)
+
+### Previous releases · Παλαιότερες εκδόσεις
+
 ## 2.0.0 — 2026-12-09
 
 ### atlas-earth-offline-20261209

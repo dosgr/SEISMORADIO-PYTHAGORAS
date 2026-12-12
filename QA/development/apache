@@ -1,0 +1,20 @@
+/
+HTTP/1.1 200 OK
+Content-Security-Policy: frame-ancestors 'self'
+Content-Type: text/html
+/en/
+HTTP/1.1 200 OK
+Content-Security-Policy: frame-ancestors 'self'
+Content-Type: text/html
+/widgets/radio.html
+HTTP/1.1 200 OK
+Content-Security-Policy: frame-ancestors 'self' https:
+Content-Type: text/html
+/widgets/
+HTTP/1.1 200 OK
+Content-Security-Policy: frame-ancestors 'self'
+Content-Type: text/html
+/src/gaia/ensemble.mjs
+HTTP/1.1 200 OK
+Content-Security-Policy: frame-ancestors 'self'
+Content-Type: application/javascript

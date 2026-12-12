@@ -12,3 +12,8 @@
 .rank-overflow th{color:#8debd9}.rank-overflow tr:nth-child(even){background:#182438}
 #standing-app a{color:#a7eff4}#standing-app a:focus-visible,#standing-app button:focus-visible{outline:2px solid #f4d18e}
 @media(max-width:700px){.top-grid{grid-template-columns:1fr}}
+#standing-app h2{color:#f9dea5}
+#standing-app details{margin:1rem 0;padding:.6rem 1rem;border:1px solid #41627a;border-radius:14px}
+#standing-app summary{cursor:pointer;padding:.5rem;color:#97e9de}
+#standing-app .rank-overflow tbody tr:hover{background:#16334c}
+#standing-app tbody tr:nth-child(-n+3) td:first-child{color:#ffdc95;font-weight:bold}

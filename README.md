@@ -1,3 +1,50 @@
+# SEISMORADIO PYTHAGORAS ∞ v3.0.0 — GAIA POLYPHONY
+
+2026-12-12 · [Ελληνικά](https://pythagoras.dos.gr/) · [English](https://pythagoras.dos.gr/en/)
+
+[Ελληνικά](README.el.md) · [User guide](docs/GAIA-EN.md) · [Installation](INSTALL-cPanel.en.md) · [Catalogue](docs/GAIA-CHANNELS.csv) · [QA](QA/QA-EL-EN.md) · [Science](GAIA-SCIENCE.md) · [Credits](CREDITS.md) · [Support](docs/SUPPORT.md)
+
+[![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24962170.svg)](https://doi.org/10.5281/zenodo.24962170) · [Software Heritage](https://archive.softwareheritage.org/)
+
+Listen to seismic data as music, follow the notes in geometric patterns and play with the same phrases. GAIA Premium Earth Observatory brings the bilingual player and the earthquake catalogue together. A single channel menu offers 127 choices.
+
+**AI Songs ∞ · Experimental** uses an on-device score, Greek or English lyrics and local neural voice synthesis. Eleven Greek arrangements share a solo voice. Sixteen international arrangements use four English voice profiles, including duets and ensemble passages. The arrangements share a song form. Articulation, timing and vocal quality vary. The orchestra can start before the singer. Allow about 74 MB for initial Greek use or 100 MB for English. The offline core excludes model weights.
+
+**GAIA Grand Orchestra** combines instruments with separately adjustable sources, including optional neural vocals. Human Voices draws on 24 excerpts by eight performers. Seven choices use field recordings. Other calls and soundscapes use synthesis.
+
+**Listening and sharing.** Select a channel, press Play and open Mix. Save favorites, revisit recent choices in MY GAIA or share a channel link. Online visitors, listeners and players are estimates of active browsers. The leaderboard opens with existing results and supports filters. Use Widget Builder to choose among 12 types, from a sticker to GAIA Full Experience. Check the preview and copy the embed code.
+
+**Offline.** Prepare and verify storage in Settings before disconnecting. Install the PWA where supported. Music and voice inference run on the visitor’s device. Live feeds, presence and shared rankings need connectivity.
+
+**Evidence.** Chromium produced a short vocal mix for each song profile. Tests covered 216 scores and 7,992 phrases. Full-length real-time playback of all songs, physical mobile devices and bit-exact audio parity remain unverified.
+
+| Family · Οικογένεια | Channels · Επιλογές |
+|---|---:|
+| Infinite Orchestra – Atlas | 36 |
+| Classic Engine | 5 |
+| Human Voices | 16 |
+| Animal Symphony | 12 |
+| Avian Orchestra | 12 |
+| Nature Orchestra | 18 |
+| AI Songs · Ελληνικά · Experimental | 11 |
+| AI Songs · International · Experimental | 16 |
+| GAIA Grand Orchestra | 1 |
+| **Σύνολο · Total** | **127** |
+
+Original code / Πρωτότυπος κώδικας — AGPL-3.0-only · Original documentation / Πρωτότυπη τεκμηρίωση — CC BY-SA 4.0 · Third-party components retain their own licences / Οι άδειες τρίτων διατηρούνται.
+
+**Original concept, design and development by Lykourgos Kekempanos (Λυκ).**
+
+Created in Greece. Open to the world. 🇬🇷  
+[DOS.GR — Research, Innovation & Open Source](https://dos.gr/)  
+(ↄ) Copyleft 2026–2027 • Λυκούργος Κεκεμπάνος (Λυκ)
+
+The DOI covers the series. Earlier version identifiers refer to their respective archival variants.
+
+---
+
+## Historical documentation
+
 # SEISMORADIO-PYTHAGORAS v2.0.0 — The Geometry of Music
 
 36 Infinite Orchestra channels, five original Classic Engine channels, 20 relaxation channels, an offline library of 2,462 authentic miniSEED windows and a bilingual earthquake observatory.

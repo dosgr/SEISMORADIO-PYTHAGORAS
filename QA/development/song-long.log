@@ -1,0 +1,68 @@
+{"t": 5.154829931972789, "heap": 10000000, "peak": 0.03912416845560074, "progress": {"done": 0, "n": 16}, "nodes": 18, "frames": [[0.8, null, null, null], [6.58, null, null, null]]}
+{"t": 10.170340136054422, "heap": 10000000, "peak": 0.03135339915752411, "progress": {"done": 1, "n": 16, "ms": 9067.399999999907}, "nodes": 19, "frames": [[12.36, null, null, null]]}
+{"t": 15.185850340136055, "heap": 10000000, "peak": 0.04613814502954483, "progress": {"done": 1, "n": 16, "ms": 9067.399999999907}, "nodes": 17, "frames": [[18.15, null, null, null]]}
+{"t": 20.201360544217685, "heap": 10000000, "peak": 0.06407846510410309, "progress": {"done": 2, "n": 16, "ms": 6870.100000000093}, "nodes": 18, "frames": [[23.93, null, null, null]]}
+{"t": 25.21687074829932, "heap": 10000000, "peak": 0.06407225877046585, "progress": {"done": 3, "n": 16, "ms": 6752.600000000093}, "nodes": 18, "frames": [[29.71, null, null, null]]}
+{"t": 30.212063492063493, "heap": 10000000, "peak": 0.07724026590585709, "progress": {"done": 3, "n": 16, "ms": 6752.600000000093}, "nodes": 20, "frames": []}
+{"t": 35.22467120181406, "heap": 10000000, "peak": 0.010577267967164516, "progress": {"done": 4, "n": 16, "ms": 6857.5}, "nodes": 18, "frames": [[35.5, null, null, null]]}
+{"t": 40.24018140589569, "heap": 10000000, "peak": 0.04457448422908783, "progress": {"done": 5, "n": 16, "ms": 7717.899999999907}, "nodes": 18, "frames": [[41.28, null, null, null]]}
+{"t": 45.2324716553288, "heap": 10000000, "peak": 0.07653345912694931, "progress": {"done": 5, "n": 16, "ms": 7717.899999999907}, "nodes": 19, "frames": [[47.06, null, null, null]]}
+{"t": 50.24798185941043, "heap": 10000000, "peak": 0.047560855746269226, "progress": {"done": 6, "n": 16, "ms": 7470.299999999814}, "nodes": 18, "frames": [[52.84, null, null, null]]}
+{"t": 55.263492063492066, "heap": 10000000, "peak": 0.04763582721352577, "progress": {"done": 7, "n": 16, "ms": 7169.200000000186}, "nodes": 18, "frames": [[58.63, null, null, null]]}
+{"t": 60.279002267573695, "heap": 10000000, "peak": 0.04960815608501434, "progress": {"done": 8, "n": 16, "ms": 7250.799999999814}, "nodes": 19, "frames": [[64.41, null, null, null]]}
+{"t": 65.24807256235827, "heap": 10000000, "peak": 0.03517324477434158, "progress": {"done": 8, "n": 16, "ms": 7250.799999999814}, "nodes": 19, "frames": []}
+{"t": 70.24036281179139, "heap": 10000000, "peak": 0.02852831408381462, "progress": {"done": 9, "n": 16, "ms": 7925.600000000093}, "nodes": 17, "frames": [[70.19, null, null, null]]}
+{"t": 75.2326530612245, "heap": 10000000, "peak": 0.03256009519100189, "progress": {"done": 10, "n": 16, "ms": 7189.899999999907}, "nodes": 18, "frames": [[75.98, null, null, null]]}
+{"t": 80.24816326530612, "heap": 10000000, "peak": 0.0369943268597126, "progress": {"done": 10, "n": 16, "ms": 7189.899999999907}, "nodes": 18, "frames": [[81.76, null, null, null]]}
+{"t": 85.26367346938775, "heap": 10000000, "peak": 0.06787942349910736, "progress": {"done": 11, "n": 16, "ms": 7279.300000000279}, "nodes": 19, "frames": [[87.54, null, null, null]]}
+{"t": 90.25596371882087, "heap": 10000000, "peak": 0.04484923183917999, "progress": {"done": 12, "n": 16, "ms": 7222.899999999907}, "nodes": 15, "frames": [[93.33, null, null, null]]}
+{"t": 95.33823129251701, "heap": 10000000, "peak": 0.06806488335132599, "progress": {"done": 12, "n": 16, "ms": 7222.899999999907}, "nodes": 15, "frames": [[99.11, null, null, null]]}
+{"t": 100.37986394557824, "heap": 10000000, "peak": 0.006687017157673836, "progress": {"done": 13, "n": 16, "ms": 7496.700000000186}, "nodes": 18, "frames": [[104.89, null, null, null]]}
+{"t": 105.46503401360545, "heap": 10000000, "peak": 0.04547426849603653, "progress": {"done": 14, "n": 16, "ms": 7207}, "nodes": 19, "frames": []}
+{"t": 110.50376417233561, "heap": 10000000, "peak": 0.05963079631328583, "progress": {"done": 14, "n": 16, "ms": 7207}, "nodes": 15, "frames": [[110.68, null, null, null]]}
+{"t": 115.51927437641723, "heap": 10000000, "peak": 0.08498767763376236, "progress": {"done": 15, "n": 16, "ms": 7084.4000000003725}, "nodes": 16, "frames": [[116.46, null, null, null]]}
+{"t": 120.53478458049887, "heap": 10000000, "peak": 0.06457849591970444, "progress": {"done": 0, "n": 16}, "nodes": 19, "frames": [[122.24, null, null, null]]}
+{"t": 125.5502947845805, "heap": 10000000, "peak": 0.06609959900379181, "progress": {"done": 0, "n": 16}, "nodes": 17, "frames": [[128.03, "intro", null, null]]}
+{"t": 130.5425850340136, "heap": 10000000, "peak": 0.057210735976696014, "progress": {"done": 1, "n": 16, "ms": 7242.899999999907}, "nodes": 18, "frames": [[134.03, "intro", null, null]]}
+{"t": 135.55809523809523, "heap": 10000000, "peak": 0.022109229117631912, "progress": {"done": 2, "n": 16, "ms": 6990.800000000279}, "nodes": 18, "frames": [[140.03, "intro", null, null]]}
+{"t": 140.57360544217687, "heap": 10000000, "peak": 0.07792002707719803, "progress": {"done": 3, "n": 16, "ms": 6945.200000000186}, "nodes": 14, "frames": []}
+{"t": 145.5891156462585, "heap": 10000000, "peak": 0.07097010314464569, "progress": {"done": 3, "n": 16, "ms": 6945.200000000186}, "nodes": 16, "frames": [[146.03, "verse", "The white sails catch the rain", 1]]}
+{"t": 150.5814058956916, "heap": 10000000, "peak": 0.012456845492124557, "progress": {"done": 4, "n": 16, "ms": 7139.899999999907}, "nodes": 14, "frames": [[152.03, "verse", "We can hear the earth sing", 1]]}
+{"t": 155.59691609977324, "heap": 10000000, "peak": 0.01868794858455658, "progress": {"done": 5, "n": 16, "ms": 6889.200000000186}, "nodes": 11, "frames": [[158.03, "verse", "The blue hills hold the light", 1]]}
+{"t": 160.61242630385487, "heap": 10000000, "peak": 0.053657468408346176, "progress": {"done": 5, "n": 16, "ms": 6889.200000000186}, "nodes": 15, "frames": [[164.03, "verse", "Do you hear the sea call", 1]]}
+{"t": 165.60471655328797, "heap": 10000000, "peak": 0.06682941317558289, "progress": {"done": 6, "n": 16, "ms": 7314.600000000093}, "nodes": 14, "frames": [[170.03, "verse", null, null]]}
+{"t": 170.60281179138323, "heap": 10000000, "peak": 0.07108019292354584, "progress": {"done": 7, "n": 16, "ms": 7170.100000000093}, "nodes": 14, "frames": []}
+{"t": 175.63573696145124, "heap": 10000000, "peak": 0.018347853794693947, "progress": {"done": 8, "n": 16, "ms": 7066.600000000093}, "nodes": 17, "frames": [[176.03, "refrain", "Lead me back on the waves", 2]]}
+{"t": 180.56417233560092, "heap": 10000000, "peak": 0.01709895022213459, "progress": {"done": 8, "n": 16, "ms": 7066.600000000093}, "nodes": 17, "frames": [[182.03, "refrain", "Sea and sky we will rise", 4]]}
+{"t": 185.68997732426303, "heap": 10000000, "peak": 0.008904053829610348, "progress": {"done": 9, "n": 16, "ms": 6905.800000000279}, "nodes": 12, "frames": [[188.03, "refrain", "Lead me back on the waves", 2]]}
+{"t": 190.70548752834466, "heap": 10000000, "peak": 0.02942591719329357, "progress": {"done": 10, "n": 16, "ms": 6861.600000000093}, "nodes": 19, "frames": [[194.03, "refrain", "Sea and sky we will rise", 4]]}
+{"t": 195.7209977324263, "heap": 10000000, "peak": 0.014906994998455048, "progress": {"done": 10, "n": 16, "ms": 6861.600000000093}, "nodes": 18, "frames": [[200.03, "refrain", null, null]]}
+{"t": 200.73650793650793, "heap": 10000000, "peak": 0.022577859461307526, "progress": {"done": 11, "n": 16, "ms": 6813.299999999814}, "nodes": 19, "frames": []}
+{"t": 205.75201814058957, "heap": 10000000, "peak": 0.04361879825592041, "progress": {"done": 12, "n": 16, "ms": 6847.700000000186}, "nodes": 18, "frames": [[206.03, "interlude", null, null]]}
+{"t": 210.75301587301587, "heap": 10000000, "peak": 0.03582257777452469, "progress": {"done": 13, "n": 16, "ms": 6858.5}, "nodes": 19, "frames": [[212.03, "interlude", null, null]]}
+{"t": 215.78303854875284, "heap": 10000000, "peak": 0.019082222133874893, "progress": {"done": 13, "n": 16, "ms": 6858.5}, "nodes": 19, "frames": [[218.03, "verse", "Our two hands touch the sky", 1]]}
+{"t": 220.80725623582765, "heap": 10000000, "peak": 0.014302974566817284, "progress": {"done": 14, "n": 16, "ms": 6737.299999999814}, "nodes": 13, "frames": [[224.03, "verse", "I can hear a new song", 1]]}
+{"t": 225.8140589569161, "heap": 10000000, "peak": 0.01254940964281559, "progress": {"done": 15, "n": 16, "ms": 6713.5}, "nodes": 16, "frames": [[230.03, "verse", "The old stones feel the tide", 1]]}
+{"t": 230.82956916099772, "heap": 10000000, "peak": 0.05916335806250572, "progress": {"done": 16, "n": 16, "ms": 6590.299999999814}, "nodes": 15, "frames": []}
+{"t": 235.84507936507936, "heap": 10000000, "peak": 0.017384514212608337, "progress": {"done": 16, "n": 16, "ms": 6590.299999999814}, "nodes": 12, "frames": [[236.03, "verse", "I still hear your soft voice", 1]]}
+{"t": 240.860589569161, "heap": 10000000, "peak": 0.01845552586019039, "progress": {"done": 16, "n": 16, "ms": 6590.299999999814}, "nodes": 16, "frames": [[242.03, "verse", null, null]]}
+{"t": 245.87609977324263, "heap": 10000000, "peak": 0.01989712379872799, "progress": {"done": 16, "n": 16, "ms": 6590.299999999814}, "nodes": 20, "frames": [[248.03, "refrain", "Lead me back on the waves", 2]]}
+{"t": 250.86839002267573, "heap": 10000000, "peak": 0.018589254468679428, "progress": {"done": 16, "n": 16, "ms": 6590.299999999814}, "nodes": 17, "frames": [[254.03, "refrain", "Sea and sky we will rise", 4]]}
+{"t": 255.88390022675736, "heap": 10000000, "peak": 0.0167379267513752, "progress": {"done": 16, "n": 16, "ms": 6590.299999999814}, "nodes": 20, "frames": [[260.03, "refrain", "Lead me back on the waves", 2]]}
+{"t": 260.899410430839, "heap": 10000000, "peak": 0.018714532256126404, "progress": {"done": 16, "n": 16, "ms": 6590.299999999814}, "nodes": 16, "frames": []}
+{"t": 265.91492063492063, "heap": 10000000, "peak": 0.01843160018324852, "progress": {"done": 16, "n": 16, "ms": 6590.299999999814}, "nodes": 16, "frames": [[266.03, "refrain", "Sea and sky we will rise", 4]]}
+{"t": 270.90721088435373, "heap": 10000000, "peak": 0.018085379153490067, "progress": {"done": 16, "n": 16, "ms": 6590.299999999814}, "nodes": 15, "frames": [[272.03, "bridge", "We can hear the earth sing", 1]]}
+{"t": 275.92272108843537, "heap": 10000000, "peak": 0.01221362967044115, "progress": {"done": 16, "n": 16, "ms": 6590.299999999814}, "nodes": 15, "frames": [[278.03, "bridge", "Hand in hand we sail on", 1]]}
+{"t": 280.938231292517, "heap": 10000000, "peak": 0.005391239188611507, "progress": {"done": 16, "n": 16, "ms": 6590.299999999814}, "nodes": 13, "frames": [[284.03, "bridge", null, null]]}
+{"t": 285.95374149659864, "heap": 10000000, "peak": 0.08685173094272614, "progress": {"done": 16, "n": 16, "ms": 6590.299999999814}, "nodes": 18, "frames": [[290.03, "solo", null, null]]}
+{"t": 290.9489342403628, "heap": 10000000, "peak": 0.03785870969295502, "progress": {"done": 16, "n": 16, "ms": 6590.299999999814}, "nodes": 27, "frames": []}
+{"t": 295.96154195011337, "heap": 10000000, "peak": 0.06389530003070831, "progress": {"done": 16, "n": 16, "ms": 6590.299999999814}, "nodes": 25, "frames": [[296.03, "solo", null, null]]}
+{"t": 300.977052154195, "heap": 10000000, "peak": 0.03978266566991806, "progress": {"done": 16, "n": 16, "ms": 6590.299999999814}, "nodes": 26, "frames": [[302.03, "solo", null, null]]}
+{"t": 305.99256235827664, "heap": 10000000, "peak": 0.039334870874881744, "progress": {"done": 16, "n": 16, "ms": 6590.299999999814}, "nodes": 26, "frames": [[308.03, "refrain", "Lead me back on the waves", 2]]}
+{"t": 310.98485260770974, "heap": 10000000, "peak": 0.009379098191857338, "progress": {"done": 16, "n": 16, "ms": 6590.299999999814}, "nodes": 18, "frames": [[314.03, "refrain", "Sea and sky we will rise", 4]]}
+{"t": 316.0003628117914, "heap": 10000000, "peak": 0.019038692116737366, "progress": {"done": 16, "n": 16, "ms": 6590.299999999814}, "nodes": 19, "frames": [[320.03, "refrain", "Lead me back on the waves", 2]]}
+{"t": 321.015873015873, "heap": 10000000, "peak": 0.019783563911914825, "progress": {"done": 16, "n": 16, "ms": 6590.299999999814}, "nodes": 16, "frames": []}
+{"t": 326.0284807256236, "heap": 10000000, "peak": 0.0036101595032960176, "progress": {"done": 16, "n": 16, "ms": 6590.299999999814}, "nodes": 16, "frames": [[326.03, "refrain", "Sea and sky we will rise", 4]]}
+{"t": 331.02367346938775, "heap": 10000000, "peak": 0.01976119726896286, "progress": {"done": 16, "n": 16, "ms": 6590.299999999814}, "nodes": 14, "frames": [[332.03, "refrain", null, null]]}
+{"t": 336.0391836734694, "heap": 10000000, "peak": 0.05434955656528473, "progress": {"done": 16, "n": 16, "ms": 6590.299999999814}, "nodes": 19, "frames": [[338.03, "finale", null, null]]}
+finished [[344.03, 'finale', None, None], [350.03, None, None, None]]

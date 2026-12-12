@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-const BUILD='atlas-earth-observatory-20261209-release';
+const BUILD='gaia-polyphony-300-release';
 const scope=new URL(self.registration.scope);
 const prefix='atlas-offline:'+encodeURIComponent(scope.href)+':';
 const marker=new URL('offline-active',scope);
