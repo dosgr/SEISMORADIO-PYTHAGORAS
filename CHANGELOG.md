@@ -2,7 +2,11 @@
 
 GAIA HARMONIA v4.0.0 · Continuous five-minute default after Play, local duration preference, six EL/EN help panels, unified credits, version metadata and refreshed offline cache. Composition, lyric and voice code unchanged from the private v4 build.
 
-POESIS and PHONI integrated into Harmonia. Added lyric timing, local fingerprints, personalized chorus and seven seed streams. Legacy recipes remain available. No new DOI.
+POESIS and PHONI integrated into Harmonia. Added lyric timing, local fingerprints, personalized chorus and seven seed streams. Legacy recipes remain available.
+
+[Zenodo v4.0.0-archive.1 · 10.5281/zenodo.25167863](https://doi.org/10.5281/zenodo.25167863) · [DataCite](https://api.datacite.org/dois/10.5281/zenodo.25167863) · [OpenAIRE](https://api.openaire.eu/graph/v3/research-products?pid=10.5281%2Fzenodo.25167863)
+
+The archival variant preserves the music engines, models, dedications and QR codes. It uses four neutral CC0 icons and a revised offline manifest. Η αρχειακή παραλλαγή διατηρεί τις μηχανές, τα μοντέλα, τις αφιερώσεις και τα QR. Οι διαφορές τεκμηριώνονται στην αναφορά [ARCHIVAL-VARIANT.md](https://zenodo.org/records/25167863/files/ARCHIVAL-VARIANT.md).
 
 [Release notes · Σημειώσεις έκδοσης](RELEASE-NOTES.md) · [Integration](docs/INTEGRATION.md)
 

@@ -36,7 +36,11 @@ Software and documentation licences do not automatically clear every use of a re
 
 ## Citation · Επιστημονικές αναφορές
 
-Cite **Lykourgos Kekempanos (2026), SEISMORADIO PYTHAGORAS ∞ — GAIA HARMONIA v4.0.0**, GitHub tag v4.0.0. No version DOI or SWHID is assigned here. Για τη v4 χρησιμοποιήστε το tag του GitHub. Οι προηγούμενες αρχειακές εκδόσεις διατηρούν τα δικά τους αναγνωριστικά.
+Cite **Lykourgos Kekempanos (2026), SEISMORADIO PYTHAGORAS ∞ — GAIA HARMONIA v4.0.0**, GitHub tag v4.0.0.
+
+[Zenodo v4.0.0-archive.1 · 10.5281/zenodo.25167863](https://doi.org/10.5281/zenodo.25167863) · [DataCite](https://api.datacite.org/dois/10.5281/zenodo.25167863) · [OpenAIRE](https://api.openaire.eu/graph/v3/research-products?pid=10.5281%2Fzenodo.25167863)
+
+The archival variant preserves the music engines, models, dedications and QR codes. It uses four neutral CC0 icons and a revised offline manifest. Η αρχειακή παραλλαγή διατηρεί τις μηχανές, τα μοντέλα, τις αφιερώσεις και τα QR. Οι διαφορές τεκμηριώνονται στην αναφορά [ARCHIVAL-VARIANT.md](https://zenodo.org/records/25167863/files/ARCHIVAL-VARIANT.md).
 
 [Series / Σειρά](https://doi.org/10.5281/zenodo.24962170) · [v3.0.0-archive.1](https://doi.org/10.5281/zenodo.25126584) · [v2.0.0-archive.1](https://doi.org/10.5281/zenodo.25023556)
 

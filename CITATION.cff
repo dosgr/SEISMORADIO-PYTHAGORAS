@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite the GitHub version v4.0.0. No version DOI or SWHID for this release. Identifiers below refer to the series and earlier archives."
+message: "Cite the release used. The preferred citation identifies the Zenodo archival variant. Για την αρχειακή έκδοση χρησιμοποιήστε το DOI της v4.0.0-archive.1."
 type: software
 title: "SEISMORADIO PYTHAGORAS ∞ — GAIA HARMONIA"
 version: "4.0.0"
@@ -12,6 +12,9 @@ repository-code: https://github.com/dosgr/SEISMORADIO-PYTHAGORAS
 url: https://pythagoras.dos.gr/
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.25167863"
+    description: "Zenodo v4.0.0-archive.1, the preservation variant of GitHub v4.0.0."
+  - type: doi
     value: "10.5281/zenodo.24962170"
     description: "Concept DOI for all archived versions / Κοινό DOI της σειράς"
   - type: doi
@@ -21,3 +24,16 @@ identifiers:
     value: 10.5281/zenodo.25023556
     description: "Zenodo version DOI for v2.0.0-archive.1, the archival source variant of GitHub release v2.0.0."
 keywords: [sonification, seismology, geometry, generative music, Web Audio, neural synthesis]
+preferred-citation:
+  type: software
+  title: "SEISMORADIO PYTHAGORAS ∞ – Σεισμοράδιο Πυθαγόρας ∞ — GAIA HARMONIA v4.0.0 — Natural Music Engine"
+  authors:
+    - family-names: Kekempanos
+      given-names: Lykourgos
+  version: "v4.0.0-archive.1"
+  date-released: "2026-12-13"
+  doi: "10.5281/zenodo.25167863"
+  publisher:
+    name: Zenodo
+  url: https://zenodo.org/records/25167863
+  repository-code: https://github.com/dosgr/SEISMORADIO-PYTHAGORAS
