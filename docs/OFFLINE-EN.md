@@ -1,3 +1,17 @@
+# SEISMORADIO PYTHAGORAS ∞ — GAIA HARMONIA v4.0.0
+
+[Installation, listening and rollback](HARMONIA-en.html) · [EL](HARMONIA-el.html) · [EN](HARMONIA-en.html)
+
+HARMONIA starts with **∞ · 5 min** selected. Press Play once. A new piece starts every five minutes. Choose 3, 5, 10 or 15 minutes for a single work. When local storage is available, this browser remembers your choice across both languages for this installation.
+
+The 127 choices include 122 catalogue channels and 5 Classic channels. For embeds use the widget builder and the local `widgets/gaia.js` SDK with the `<gaia-radio>` element. Existing agent and ranking rules still apply.
+
+Test in an empty HTTPS directory. Make a full backup. Check SHA-256 and extract only Final-cPanel-Install.tar.gz using File Manager. Files 644, directories 755. Keep Source outside the web root. Refresh the offline copy in Settings and prepare voices separately. · `harmonia-400-ui2`
+
+---
+
+## Historical documentation for earlier releases
+
 # Classic Engine and offline use
 
 SEISMORADIO v3.0.0 and SEISMORADIO PYTHAGORAS ∞ v2.0.0. Internal build `atlas-earth-offline-20261209`.

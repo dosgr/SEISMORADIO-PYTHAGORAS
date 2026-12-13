@@ -21,19 +21,19 @@ export function validatedRelease(release, repo) {
     typeof asset?.name === 'string' && /^[\w.-]{1,160}$/.test(asset.name) &&
     asset.browser_download_url === start + asset.name);
   return {tag:release.tag_name, page:root + 'tag/' + encodeURIComponent(release.tag_name),
-    install:assets.find(asset=>/install\.zip$/i.test(asset.name))?.browser_download_url,
-    checksums:assets.find(asset=>/sha256\.txt$/i.test(asset.name))?.browser_download_url};
+    install:assets.find(asset=>/install\.(?:zip|tar\.gz)$/i.test(asset.name))?.browser_download_url,
+    checksums:assets.find(asset=>/sha256(?:sums|\.txt)$/i.test(asset.name))?.browser_download_url};
 }
 
 const messages = {
   el: {title:'Ενημερώσεις έκδοσης', check:'Έλεγχος τώρα', auto:'Αυτόματος έλεγχος', current:'Εγκατεστημένη',
     latest:'Δημοσιευμένη', newer:'Διαθέσιμη νεότερη έκδοση', same:'Χρησιμοποιείτε την τελευταία έκδοση',
     ahead:'Η εγκατεστημένη έκδοση είναι νεότερη', failed:'Αδυναμία ελέγχου ενημερώσεων', waiting:'Έλεγχος…',
-    changes:'Αλλαγές στο GitHub', download:'ZIP εγκατάστασης', checked:'Τελευταίος έλεγχος'},
+    changes:'Αλλαγές στο GitHub', download:'Πακέτο εγκατάστασης', checked:'Τελευταίος έλεγχος'},
   en: {title:'Release updates', check:'Check now', auto:'Automatic checks', current:'Installed',
     latest:'Published', newer:'New version available', same:'You have the latest release',
     ahead:'The installed version is newer', failed:'Unable to check for updates', waiting:'Checking…',
-    changes:'Changes on GitHub', download:'Installation ZIP', checked:'Last checked'},
+    changes:'Changes on GitHub', download:'Installation package', checked:'Last checked'},
 };
 
 function html(tag, text) {

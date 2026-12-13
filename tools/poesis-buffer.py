@@ -1,0 +1,27 @@
+from playwright.sync_api import sync_playwright
+import os,json
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ.get('CHROME'),args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+ p=b.new_page()
+ p.set_default_timeout(120000)
+ p.on('pageerror',lambda e: print('ERROR',e,flush=True))
+ p.route('**/*',lambda r:r.continue_() if r.request.url.startswith('http://127.0.0.1') else r.abort())
+ p.goto('http://127.0.0.1:8123/dev/?recordings=archive&engine=harmonia')
+ p.wait_for_selector('#harmonia select',state='attached')
+ p.select_option('#channel','gaia-song-laiko',force=True)
+ p.eval_on_selector('#harmonia input[type=checkbox]','x=>x.click()')
+ p.eval_on_selector('#play','x=>x.click()')
+ p.wait_for_function("()=>document.querySelector('#harmonia strong').textContent.includes(' / 19')")
+ print('buffer',p.locator('#harmonia strong').first.text_content(),flush=True)
+ p.wait_for_function("()=>document.querySelector('#harmonia strong').textContent.includes('19/19')")
+ s=p.locator('#harmonia strong').first.text_content()
+ print('ready',s,flush=True)
+ p.evaluate("()=>[...document.querySelectorAll('#harmonia button')].find(x=>x.textContent.includes('★')).click()")
+ p.eval_on_selector('#play','x=>x.click()')
+ p.eval_on_selector('#harmonia input[type=checkbox]','x=>x.click()')
+ p.evaluate("()=>[...document.querySelectorAll('#harmonia button')].find(x=>x.textContent.includes('▶')).click()")
+ p.wait_for_timeout(3000)
+ s2=p.locator('#harmonia strong').first.text_content()
+ print('replay',s2,flush=True)
+ assert s.split(' · AI')[0]==s2.split(' · AI')[0]
+ b.close()

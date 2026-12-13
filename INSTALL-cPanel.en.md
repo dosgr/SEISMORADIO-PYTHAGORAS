@@ -1,3 +1,22 @@
+# SEISMORADIO PYTHAGORAS ∞ — GAIA HARMONIA v4.0.0 — Natural Music Engine
+
+[v4.0.0](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v4.0.0) · [Ελληνικά](https://pythagoras.dos.gr/) · [English](https://pythagoras.dos.gr/en/) · [README EL](README.el.md) · [README EN](README.md)
+
+[Guide / Οδηγίες](docs/HARMONIA-en.md) · [cPanel](INSTALL-cPanel.en.md) · [Developers / SDK](docs/INTEGRATION.md) · [AI agents](docs/AGENTS-EN.md) · [Credits / Άδειες](CREDITS.md) · [Science](GAIA-SCIENCE.md) · [History](CHANGELOG.md)
+
+1. Test the complete cPanel Install in an empty staging directory over HTTPS with Apache, AllowOverride, PHP 8.1+ 64-bit. Use the release asset ending in Final-cPanel-Install.tar.gz. Verify SHA256SUMS. Keep Source, tests and reports outside the web root.
+2. Back up the entire current site privately, including hidden files, hosting settings, .htaccess, .well-known, verification files, rank/config.php and the actual private ranking directory. Isolate staging from live score storage.
+3. In File Manager upload and extract the TAR.GZ. The archive has index.html, en/, src/ and .htaccess at its root. Set directories to 755 and files to 644. Merge custom configuration selectively. Keep existing private data intact. Check both language paths under the chosen directory, rankings, presence, widgets, MIME types and private directory access denial.
+4. Close other tabs. Refresh the offline copy in Settings, about 33 MB. After service worker activation or a reload, choose Offline voices EL + EN separately, about 165 MB. There is a dedicated voice removal button. Test in airplane mode. Use the browser installation menu where available.
+5. To roll back, first save current scores and the Harmonia backup. Restore the backed-up files and settings at the original path with the correct private store. Verify access controls and ranking, then renew the offline cache. Preserve site data.
+
+    sha256sum --ignore-missing -c SHA256SUMS
+
+Check health.html, both language paths within the installation and access denial to private storage. Files 644 and directories 755. Keep Source off the public web.
+
+<details>
+<summary>Previous versions · Προηγούμενες εκδόσεις</summary>
+
 # GAIA 3.0.0
 
 [127 choices · 27 AI Songs arrangements marked Experimental](docs/GAIA-EN.md)
@@ -77,3 +96,6 @@ The runtime works on a domain, subdomain or subdirectory and uses relative app a
 The application opens at the subdomain root, with English at `en/`. To try another subdirectory, use a separate extraction and run the installation check.
 
 [Supported PHP releases](https://www.php.net/supported-versions.php) · [Apache authorization](https://httpd.apache.org/docs/2.4/mod/mod_authz_core.html) · [Nginx access rules](https://nginx.org/en/docs/http/ngx_http_access_module.html)
+
+
+</details>

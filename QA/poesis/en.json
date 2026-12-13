@@ -1,0 +1,92 @@
+{
+  "lang": "en",
+  "n": 10000,
+  "ids": [
+    "gaia-song-pop",
+    "gaia-song-rock",
+    "gaia-song-hard-rock",
+    "gaia-song-progressive-rock",
+    "gaia-song-heavy-metal",
+    "gaia-song-power-metal",
+    "gaia-song-symphonic-metal",
+    "gaia-song-blues",
+    "gaia-song-jazz",
+    "gaia-song-opera",
+    "gaia-song-classical",
+    "gaia-song-cinematic",
+    "gaia-song-epic",
+    "gaia-song-ambient",
+    "gaia-song-electronic",
+    "gaia-song-world"
+  ],
+  "preview": {
+    "titles": 16,
+    "lines": 64,
+    "sets": 1024,
+    "choruses": 880
+  },
+  "titles": 6961,
+  "sets": 10000,
+  "choruses": 9998,
+  "topics": 200,
+  "surfaceWords": 764,
+  "distinctLines": 21399,
+  "intraDuplicates": 0,
+  "collisionsPlus1024Per1000": 0,
+  "generatedLines": 190000,
+  "syllables5to15": 188452,
+  "under150ms": 0,
+  "scoreFit": 190000,
+  "slotChecks": 70000,
+  "slotMatches": 70000,
+  "metric": {
+    "4": 1548,
+    "5": 8931,
+    "6": 38132,
+    "7": 48987,
+    "8": 71667,
+    "9": 2695,
+    "10": 9137,
+    "11": 27,
+    "12": 6344,
+    "15": 2532
+  },
+  "targets": {
+    "6": {
+      "total": 7436,
+      "exact": 7321,
+      "near": 7436
+    },
+    "8": {
+      "total": 7468,
+      "exact": 5808,
+      "near": 7268
+    },
+    "10": {
+      "total": 11344,
+      "exact": 8496,
+      "near": 8512
+    },
+    "12": {
+      "total": 8644,
+      "exact": 6344,
+      "near": 6344
+    },
+    "15": {
+      "total": 5108,
+      "exact": 2532,
+      "near": 2532
+    }
+  },
+  "schemes": {
+    "ABAB": 2445,
+    "ABBA": 2470,
+    "AABB": 2520,
+    "free": 2565
+  },
+  "rhymed": 7435,
+  "matched": 7435,
+  "meanMs": 1.3728405282000105,
+  "p95Ms": 2.309752999999546,
+  "peakProcessKiB": 363740
+}

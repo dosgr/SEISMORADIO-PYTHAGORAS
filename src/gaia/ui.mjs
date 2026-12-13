@@ -13,22 +13,19 @@ export function mountGaia({by,audio,root,params,entry,lang,mode,setVoyageMode}){
  box.className='gaia'
  by('settings').before(box)
  const badge=document.createElement('div')
- badge.className='gaia-badge';badge.textContent='GAIA POLYPHONY   /   ∞   3.0.0   /   EARTH OBSERVATORY'
+ badge.className='gaia-badge';badge.textContent='GAIA HARMONIA v4.0.0 — Natural Music Engine'
  document.querySelector('.intro h1').before(badge)
  const link=document.createElement('a');link.href=new URL('widgets/',root);link.target='_blank';link.rel='noopener'
  document.querySelector('.project-links').append(link)
  const credits=document.createElement('div');credits.className='gaia-credit'
- credits.innerHTML='<a href="https://pythagoras.dos.gr/" target="_blank" rel="noopener">Powered by SEISMORADIO PYTHAGORAS ∞</a> · Created by Lykourgos Kekempanos — Greece · <a href="https://dos.gr/" target="_blank" rel="noopener">DOS.GR</a> · <a target="_blank" rel="noopener">Get this widget — FREE!</a>'
+ credits.innerHTML='<a href="https://pythagoras.dos.gr/" target="_blank" rel="noopener">Powered by SEISMORADIO PYTHAGORAS ∞</a> · Created by Lykourgos Kekempanos — Greece · <a href="https://dos.gr/" target="_blank" rel="noopener">dOs.Gr</a> · <a target="_blank" rel="noopener">Get this widget — FREE!</a>'
  const builder=credits.lastElementChild;builder.href=link.href
- document.querySelector('footer').prepend(credits)
- const full=document.createElement('p');full.textContent='Original concept, design and development by Lykourgos Kekempanos (Λυκ). Created in Greece. Open to the world. Powered by DOS.GR.'
- document.querySelector('footer').append(full)
  const license=document.createElement('a')
  license.href=new URL('docs/GAIA-VOICES.md',root);license.textContent='VocalSet · Wilkins, Seetharaman, Wahl & Pardo · CC BY 4.0'
- license.target='_blank';license.rel='noopener';document.querySelector('footer').append(license)
+ license.target='_blank';license.rel='noopener'
  const fieldLicense=license.cloneNode()
  fieldLicense.href=new URL('docs/GAIA-FIELD.md',root);fieldLicense.textContent='ESC-10 · British Library · CC credits'
- license.after(' · ',fieldLicense)
+
  let timer
  function monitor(profile){
   clearInterval(timer)
@@ -73,6 +70,7 @@ export function mountGaia({by,audio,root,params,entry,lang,mode,setVoyageMode}){
   tick();timer=setInterval(tick,matchMedia('(prefers-reduced-motion: reduce)').matches?1000:145)
  }
  const {levels,buses,music,preload}=attach(audio,entry,()=>by('gaia-info').textContent=t('Η πρόσθετη πηγή δεν φορτώθηκε','Additional audio unavailable'))
+ audio.hLevels=levels
  let fav=read('stars',[]),recent=read('recent',[]),stats=read('time',{days:[],seconds:{}})
  const embed=params.get('widget'),category=params.get('group')
  const names=new Map()
@@ -98,6 +96,7 @@ export function mountGaia({by,audio,root,params,entry,lang,mode,setVoyageMode}){
   by('g-stats').textContent=Math.floor(all.reduce((s,[,v])=>s+v,0)/60)+t(' λεπτά · ',' min · ')+all.length+t(' κανάλια · ',' channels · ')+stats.days.length+t(' ημέρες',' days')+' · '+all.slice(0,3).map(([k])=>names.get(k)).join(', ')
  }
  function refresh(){
+  badge.textContent=engine.value==='harmonia'?'GAIA HARMONIA v4.0.0 — Natural Music Engine':engine.value==='classic'?'GAIA HARMONIA v4.0.0   /   Classic Engine v2':'GAIA HARMONIA v4.0.0   /   Infinite Orchestra v3'
   link.textContent=t('Βάλτε το Σεισμοράδιο στην ιστοσελίδα σας — Δωρεάν!','Embed the Earth on your website — FREE!')
   link.search='?lang='+lang()
   builder.textContent=embed&&embed!=='full'?t('Αποκτήστε αυτό το widget — ΔΩΡΕΑΝ!','Get this widget — FREE!'):t('Αποκτήστε την εφαρμογή — ΔΩΡΕΑΝ!','Get this application for your website — FREE!')
@@ -119,7 +118,7 @@ export function mountGaia({by,audio,root,params,entry,lang,mode,setVoyageMode}){
    for(const kind of ['music',...sources]){
     const label=document.createElement('label');label.textContent=labels[kind]
     const slider=document.createElement('input');slider.type='range';slider.min=0;slider.max=1;slider.step=.01;slider.value=levels[kind]
-    slider.oninput=()=>{levels[kind]=+slider.value;if(kind==='music')music();else if(buses[kind])buses[kind].gain.setTargetAtTime(+slider.value,audio.context.currentTime,.05)}
+    slider.oninput=()=>{levels[kind]=+slider.value;if(audio.hRun){audio.hRun.adjust();return}if(kind==='music')music();else if(buses[kind])buses[kind].gain.setTargetAtTime(+slider.value,audio.context.currentTime,.05)}
     label.append(slider);controls.append(label)
    }
    box.append(controls)
@@ -133,6 +132,7 @@ export function mountGaia({by,audio,root,params,entry,lang,mode,setVoyageMode}){
    }
    for(const o of [...Object.entries(atlasChannels),...Object.entries(catalog)])names.set('atlas:'+o[0],o[1][lang()])
   }
+  if(engine.value!=='harmonia')for(const code of [...fav,...recent])if(code.startsWith('harmonia:')&&names.has(code.replace('harmonia:','atlas:')))names.set(code,names.get(code.replace('harmonia:','atlas:'))+' · v4')
   const restrict=embed&&embed!=='full'&&category&&Object.hasOwn(groups,category)
   for(const opt of channel.options){
    if(restrict&&catalog[opt.value]?.group!==category){opt.disabled=true;opt.hidden=true;continue}
@@ -171,7 +171,7 @@ export function mountGaia({by,audio,root,params,entry,lang,mode,setVoyageMode}){
    const r=await fetch(new URL('presence.php',root),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:visitor.id,tab,channel:listening()?current():'',player:mode()==='player'&&!document.hidden&&['demo','entry','won'].includes(by('a1-field')?.dataset.phase)})})
    if(!r.ok)throw Error()
    const data=await r.json()
-   now.textContent='● '+data.online+' online · '+data.listeners+t(' ακροατές',' listening')+' · '+data.players+t(' παίκτες',' players')+' · '+(data.channels[current()]||0)+t(' εδώ',' here')
+   now.textContent='● '+data.online+' online · '+data.listeners+t(' ακροατές',' listening')+' · '+data.players+t(' παίκτες',' players')+' · '+(data.channels[current().replace(/^harmonia:/,"atlas:")]||0)+t(' εδώ',' here')
    top.textContent='Top · '+Object.entries(data.channels).slice(0,8).map(([k,n])=>(names.get(k)||k)+' × '+n).join(' · ')
   }catch{now.textContent=top.textContent=''}
  }

@@ -1,3 +1,5 @@
+[Πλήρεις αναφορές / All credits](HARMONIA-credits.html)
+
 # GAIA ∞
 
 [Neural model credits / Νευρωνικά μοντέλα](GAIA-MODELS.md)

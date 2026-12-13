@@ -1,0 +1,88 @@
+{
+  "lang": "el",
+  "n": 10000,
+  "ids": [
+    "gaia-song-laiko",
+    "gaia-song-entechno",
+    "gaia-song-rebetiko",
+    "gaia-song-zeibekiko",
+    "gaia-song-hasapiko",
+    "gaia-song-dimotiko",
+    "gaia-song-nisiotiko",
+    "gaia-song-cretan",
+    "gaia-song-pontic",
+    "gaia-song-epirus",
+    "gaia-song-ballad"
+  ],
+  "preview": {
+    "titles": 16,
+    "lines": 64,
+    "sets": 1024,
+    "choruses": 880
+  },
+  "titles": 6631,
+  "sets": 10000,
+  "choruses": 9997,
+  "topics": 170,
+  "surfaceWords": 671,
+  "distinctLines": 13521,
+  "intraDuplicates": 0,
+  "collisionsPlus1024Per1000": 0,
+  "generatedLines": 190000,
+  "syllables5to15": 189550,
+  "under150ms": 0,
+  "scoreFit": 190000,
+  "slotChecks": 70000,
+  "slotMatches": 70000,
+  "metric": {
+    "4": 450,
+    "6": 9286,
+    "7": 13695,
+    "8": 46686,
+    "9": 44341,
+    "10": 37674,
+    "11": 13809,
+    "12": 20329,
+    "13": 1038,
+    "14": 67,
+    "15": 2625
+  },
+  "targets": {
+    "6": {
+      "total": 7228,
+      "exact": 5563,
+      "near": 5663
+    },
+    "8": {
+      "total": 7192,
+      "exact": 2792,
+      "near": 6474
+    },
+    "10": {
+      "total": 9248,
+      "exact": 8565,
+      "near": 9240
+    },
+    "12": {
+      "total": 12660,
+      "exact": 10091,
+      "near": 11237
+    },
+    "15": {
+      "total": 3672,
+      "exact": 2625,
+      "near": 2626
+    }
+  },
+  "schemes": {
+    "AABB": 2629,
+    "ABAB": 2544,
+    "free": 2410,
+    "ABBA": 2417
+  },
+  "rhymed": 7590,
+  "matched": 7590,
+  "meanMs": 1.2363223819999958,
+  "p95Ms": 1.7735049999992043,
+  "peakProcessKiB": 248884
+}

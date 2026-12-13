@@ -10,6 +10,7 @@ if(params.get('skin')==='light')document.body.classList.add('light')
 if(lang==='el')by('free').textContent='Αποκτήστε αυτό το widget — ΔΩΡΕΑΝ!'
 by('free').search='?lang='+lang
 list.setAttribute('aria-label',t('Κανάλι','Channel'));by('volume').setAttribute('aria-label',t('Ένταση','Volume'))
+const harmonia=params.get('engine')==='harmonia'
 const classic=params.get('engine')==='classic'
 const choices=classic?baseIds:[...baseIds,...Object.keys(atlasChannels),...Object.keys(catalog)]
 for(const id of choices){
@@ -26,7 +27,7 @@ function title(){
  clearInterval(timer);show()
  if(catalog[list.value]?.group==='songs')timer=setInterval(show,400)
  by('title').textContent=seismic?'Seismic':list.selectedOptions[0].text
- by('open').href='https://pythagoras.dos.gr/'+(lang==='en'?'en/':'')+'?channel='+encodeURIComponent(list.value)+'&engine='+(classic?'classic':'atlas')
+ by('open').href='https://pythagoras.dos.gr/'+(lang==='en'?'en/':'')+'?channel='+encodeURIComponent(list.value)+'&engine='+(classic?'classic':harmonia?'harmonia':'atlas')
 }
 function render(){
  const active=audio?.playing
@@ -50,8 +51,8 @@ function begin(){
 async function start(){
  try{
   if(!audio){
-   const {EarthAudio}=await import('../src/gaia/player.mjs')
-   audio=new EarthAudio(render);audio.engine=classic?'classic':'atlas';audio.bufferSeconds=120
+   const {EarthAudio}=await import('../src/harmonia/bridge.mjs')
+   audio=new EarthAudio(render);audio.engine=classic?'classic':harmonia?'harmonia':'atlas';audio.bufferSeconds=120;audio.hId=()=>list.value;audio.hOptions={continuous:true}
    audio.setVolume(+by('volume').value,false)
    attach(audio,()=>catalog[list.value],()=>state.textContent=t('Σφάλμα πηγής','Source error'));begin()
   }

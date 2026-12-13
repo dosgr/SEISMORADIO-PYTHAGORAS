@@ -1,3 +1,59 @@
+# SEISMORADIO PYTHAGORAS ∞ — GAIA HARMONIA v4.0.0 — Natural Music Engine
+
+[v4.0.0](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v4.0.0) · [Ελληνικά](https://pythagoras.dos.gr/) · [English](https://pythagoras.dos.gr/en/) · [README EL](README.el.md) · [README EN](README.md)
+
+[Guide / Οδηγίες](docs/HARMONIA-en.md) · [cPanel](INSTALL-cPanel.en.md) · [Developers / SDK](docs/INTEGRATION.md) · [AI agents](docs/AGENTS-EN.md) · [Credits / Άδειες](CREDITS.md) · [Science](GAIA-SCIENCE.md) · [History](CHANGELOG.md)
+
+The Earth inspires.  
+HARMONIA composes.  
+POESIS writes.  
+AI sings.  
+Geometry comes alive.
+
+## From ground motion to a complete piece
+
+Select **GAIA HARMONIA ∞**, choose Relaxing Ambient and press Play. Listen for the opening idea as its rhythm, harmony and instrumentation change. Then try an AI Song and open **Show Lyrics**.
+
+Two listeners choosing the same channel at the same moment will usually hear different pieces. Each device combines features of real seismic recordings with an independent seed and musical rules. The server delivers files and data. Composition, lyric writing and neural inference run locally. A seed can recur, and a saved recipe can recreate a work. This artistic interpretation of ground motion cannot predict earthquakes.
+
+- **127 choices across three independent engines.** Classic Engine v2 retains five original selections. Infinite Orchestra v3 develops music phrase by phrase. GAIA HARMONIA ∞ plans the entire form, from introduction to cadence. The latter two engines share a 122-channel catalogue.
+- **Natural Music Engine.** Choose 3, 5, 10 or 15 minutes. The initial setting **∞ · 5 min** starts successive five-minute works after a single Play. The browser remembers the duration per installation.
+- **GAIA POESIS ∞ — Intelligent Lyrics Engine.** A rule-based writer combines original scenes, word choices and narrative stages across 200 themes and 27 genre profiles. It builds titles, verses, returning choruses and bridges, with AABB, ABAB, ABBA or free verse. Follow the highlighted lines, supply a four-line chorus or export TXT and LRC. No language model is required.
+- **GAIA PHONI ∞ — Vocal Engine.** Syllables follow notes with stress, rests, legato and vibrato. Eleven Greek arrangements use one adapted Piper voice. Sixteen English arrangements draw on four Kokoro profiles, with multi-part options. Recorded choir vowels are a separate source. These experimental speech-based voices can sound synthetic or mispronounce words. Initial downloads and preparation take time and memory. Select **Wait for all voices** before Play to avoid missing early lines during progressive synthesis. If synthesis fails, accompaniment can continue.
+- **MY GAIA ∞.** Save a local recipe, replay it, back up your collection and export JSON with provenance, instrumental MIDI, lead-line MusicXML or rendered WAV, MP3, FLAC and Ogg FLAC. Back up before clearing browser data. For offline use prepare the base app and the optional voice pack separately. Neural voices require WebAssembly SIMD.
+- **Music education.** Trace notes through geometric shapes, count a rhythm and compare scales, modes and instruments. Students and teachers can investigate how a signal becomes a musical decision. Free to use, with no advertising, subscriptions or mandatory registration.
+
+## Downloads · Λήψεις
+
+- **Final-cPanel-Install.tar.gz** — HTTPS, Apache, PHP 8.1+ 64-bit. Verify SHA256SUMS, back up, then extract in an empty directory. Ελέγξτε το SHA-256, κρατήστε αντίγραφο και αποσυμπιέστε σε άδειο φάκελο.
+- **Final-Source.tar.gz** — complete approved source and test materials. Keep outside the web root. Ο πλήρης εγκεκριμένος κώδικας παραμένει αυτούσιος. The Git tag updates publication documentation and the corresponding offline manifest. Private-test labels inside the unchanged downloads record their provenance.
+- **Listening-EL-EN.zip** — 15 five-minute tracks, 14 TXT/LRC pairs, scores and four short vocal comparisons. A is the earlier reference, B is PHONI. Το 14 είναι χορωδία χωρίς λέξεις. Στο Α/Β οι προηγούμενες φωνές ακούγονται μόνο ως μέτρο σύγκρισης.
+- **Guide, QA, comparison CSV, screenshots, SHA256SUMS** — bilingual instructions, test boundaries, file hashes and 36 captures. Οδηγίες, δοκιμές, σύγκριση αρχείων και εικόνες οθόνης.
+
+Software and documentation licences do not automatically clear every use of a recording. Διατηρήστε τις επιμέρους άδειες και τις αναφορές των ηχητικών πηγών και μοντέλων.
+
+[Credits · Αναφορές](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/blob/v4.0.0/CREDITS.md) · [VocalSet · Wilkins, Seetharaman, Wahl & Pardo · CC BY 4.0](https://doi.org/10.5281/zenodo.1442513) · [Models · Μοντέλα](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/blob/v4.0.0/docs/GAIA-MODELS.md)
+
+## Citation · Επιστημονικές αναφορές
+
+Cite **Lykourgos Kekempanos (2026), SEISMORADIO PYTHAGORAS ∞ — GAIA HARMONIA v4.0.0**, GitHub tag v4.0.0. No version DOI or SWHID is assigned here. Για τη v4 χρησιμοποιήστε το tag του GitHub. Οι προηγούμενες αρχειακές εκδόσεις διατηρούν τα δικά τους αναγνωριστικά.
+
+[Series / Σειρά](https://doi.org/10.5281/zenodo.24962170) · [v3.0.0-archive.1](https://doi.org/10.5281/zenodo.25126584) · [v2.0.0-archive.1](https://doi.org/10.5281/zenodo.25023556)
+
+**One Planet. Infinite Stories. Infinite Songs. ∞**
+
+Original concept, design and development by Lykourgos Kekempanos (Λυκ).
+
+**Created in Greece. Open to the world. Powered by dOs.Gr.**
+
+(ↄ) Copyleft 2026–2027 • Λυκούργος Κεκεμπάνος (Λυκ)  
+AGPL v3 · CC BY-SA 4.0  
+[dOs.Gr — Research, Innovation & Open Source](https://dos.gr/)
+
+
+<details>
+<summary>GAIA POLYPHONY v3 · Historical record / Ιστορικό</summary>
+
 # SEISMORADIO PYTHAGORAS ∞ v3.0.0 — GAIA POLYPHONY
 
 2026-12-12 · [Ελληνικά](https://pythagoras.dos.gr/) · [English](https://pythagoras.dos.gr/en/)
@@ -170,3 +226,6 @@ Kekempanos, L. (2026). *SEISMORADIO PYTHAGORAS ∞ – Σεισμοράδιο Π
   url = {https://doi.org/10.5281/zenodo.25126584}
 }
 ```
+
+
+</details>

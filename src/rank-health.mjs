@@ -52,7 +52,7 @@ if(nav){
     [t('English','Ελληνικά'),t('?lang=en','?lang=el')]]){
     const link=document.createElement('a');link.textContent=text;link.href=href;link.target='_blank';link.rel='noopener noreferrer';nav.append(link);
   }
-  document.querySelector('#health-title').textContent=t('Έλεγχος εγκατάστασης','Installation check');
+  document.querySelector('#health-title').textContent=t('Έλεγχος εγκατάστασης','Installation check')+' · GAIA HARMONIA v4.0.0';
 }
 if(nav||document.querySelector('#rank-status')){
   result=await probe();

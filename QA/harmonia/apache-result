@@ -1,0 +1,48 @@
+/
+HTTP/1.1 200 OK
+Content-Security-Policy: frame-ancestors 'self'
+Content-Type: text/html
+/en/
+HTTP/1.1 200 OK
+Content-Security-Policy: frame-ancestors 'self'
+Content-Type: text/html
+/trial/
+HTTP/1.1 200 OK
+Content-Security-Policy: frame-ancestors 'self'
+Content-Type: text/html
+/trial/en/
+HTTP/1.1 200 OK
+Content-Security-Policy: frame-ancestors 'self'
+Content-Type: text/html
+/widgets/radio.html
+HTTP/1.1 200 OK
+Content-Security-Policy: frame-ancestors 'self' https:
+Content-Type: text/html
+/trial/widgets/radio.html
+HTTP/1.1 200 OK
+Content-Security-Policy: frame-ancestors 'self' https:
+Content-Type: text/html
+/src/harmonia/live.mjs
+HTTP/1.1 200 OK
+Content-Security-Policy: frame-ancestors 'self'
+Content-Type: application/javascript
+/trial/src/gaia/neural/greek.onnx
+HTTP/1.1 200 OK
+Content-Security-Policy: frame-ancestors 'self'
+Content-Type: application/octet-stream
+/trial/src/gaia/neural/ort-wasm-simd-threaded.wasm
+HTTP/1.1 200 OK
+Content-Security-Policy: frame-ancestors 'self'
+Content-Type: application/wasm
+/rank/private-store/
+HTTP/1.1 403 Forbidden
+Content-Security-Policy: frame-ancestors 'self'
+Content-Type: text/html; charset=iso-8859-1
+/src/
+HTTP/1.1 404 Not Found
+Content-Security-Policy: frame-ancestors 'self'
+Content-Type: text/html; charset=iso-8859-1
+/manifest.webmanifest
+HTTP/1.1 200 OK
+Content-Security-Policy: frame-ancestors 'self'
+Content-Type: application/manifest+json

@@ -1,0 +1,9 @@
+base ready
+voice cache verified
+{'quota': 3135420825, 'usage': 196371137, 'usageDetails': {'caches': 196368128, 'indexedDB': 1412, 'serviceWorkerRegistrations': 1597}}
+['http://127.0.0.1:8123/packaged/?recordings=archive&engine=harmonia', 'http://127.0.0.1:8123/packaged/sw.js', True]
+mode http://127.0.0.1:8123/packaged/?recordings=archive&engine=harmonia 0.40000000037252903
+[{'build': 'harmonia-400-poesis', 'cache': 'atlas-offline:http%3A%2F%2F127.0.0.1%3A8123%2Fpackaged%2F:data:harmonia-400-poesis:1797121163631:1'}, 200, [['content-type', 'text/html'], ['date', 'Sun, 13 Dec 2026 00:19:27 GMT'], ['last-modified', 'Sat, 12 Dec 2026 20:49:10 GMT'], ['server', 'SimpleHTTP/0.6 Python/3.12.16']]]
+200
+offline EL Θυμάμαι τη βέρα στο συρτάρι · High · AI 19/19
+{'lang': 'en', 'lines': ['A candle in the night', 'I write a little song', 'A candle in the night', 'I hold the light of dawn'], 'lex': {'candle': 'kˈændəl'}}

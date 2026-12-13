@@ -5,7 +5,7 @@ import {mountOfflineStorage} from './project/offline-storage.mjs';
 import {baseIds} from './orchestra/atlas-catalog.mjs';
 import {mountInformation} from './inline-information.mjs';
 // SPDX-License-Identifier: AGPL-3.0-only
-import {EarthAudio} from './gaia/player.mjs';
+import {EarthAudio} from './harmonia/bridge.mjs';
 import {Globe} from './globe.js';
 import {mountSharePanel} from './share-panel.mjs';
 import {programs} from './orchestra/orchestra-catalog.mjs';
@@ -21,7 +21,7 @@ const root=new URL('../',import.meta.url);
 const preferencesKey=`pythagoras.1.0.1:${root.pathname}:preferences`;
 const randomSeeds=()=>[...crypto.getRandomValues(new Uint32Array(2))];
 let sessionSeeds=randomSeeds(), voyageUI, mode='radio', modeRequest=0;
-const words=await fetch(new URL('words.json?v=2.0.0',import.meta.url)).then(response=>response.json());
+const words=await fetch(new URL('words.json?v=4.0.0-r2',import.meta.url)).then(response=>response.json());
 const by=id=>document.getElementById(id);
 let lang=document.documentElement.lang==='en'?'en':'el';
 const word=key=>words[key]?.[lang==='en'?1:0]||key;
@@ -50,7 +50,8 @@ let engine='atlas',provenance='waitingData',playedOnce=false;
 let infiniteChannel=prefs.channel;
 try {if(localStorage.getItem(engineKey)==='classic')engine='classic';}catch{}
 const manuallyOffline=()=>networkChoice.value==='offline';
-if(gaia||params.get('engine')==='atlas')engine='atlas';
+if(params.get('engine')==='harmonia')engine='harmonia';
+else if(gaia||params.get('engine')==='atlas')engine='atlas';
 else if(params.get('engine')==='classic')engine='classic';
 const classicRadio=() => engine==='classic';
 function applyChannels(){
@@ -107,7 +108,7 @@ let program='original';
 try {const saved=localStorage.getItem(programKey)??localStorage.getItem(legacyProgramKey);if(Object.hasOwn(programs,saved))program=saved;} catch {}
 for(const [id,names] of Object.entries(programs))programControl.add(new Option(names[document.documentElement.lang==='el'?'el':'en'],id));
 programControl.value=program;
-const audio=new EarthAudio(state=>{currentState=state;renderPlayer();});
+const audio=new EarthAudio(state=>{if(state==='paused'&&audio.hEnded&&playingFrom){renderedTime+=(performance.now()-playingFrom)/1000;playingFrom=0;audio.hEnded=false}currentState=state;renderPlayer();});
 audio.initialSeed=sessionSeeds[0];audio.program=program;
 audio.engine=engine;audio.channel=prefs.channel;audio.volume=prefs.volume;audio.muted=prefs.mute;audio.bufferSeconds=prefs.bufferSeconds;
 const globe=new Globe(by('stage'),by('earth'),by('markers'),selectStation);
@@ -142,11 +143,11 @@ mountOfflineStorage();
 engineChoice.addEventListener('change',async()=>{
   if(engine===engineChoice.value)return;
   if(engine==='atlas')infiniteChannel=prefs.channel;
-  gaia=null;engine=engineChoice.value;
-  try {localStorage.setItem(engineKey,engine);}catch{}
+  if(engineChoice.value==='classic'||engine==='classic')gaia=null;engine=engineChoice.value;
+  try {if(engine!=='harmonia')localStorage.setItem(engineKey,engine);}catch{}
   if(classicRadio()&&!baseIds.includes(prefs.channel))prefs.channel='ambient';
   if(!classicRadio()&&infiniteChannel)prefs.channel=infiniteChannel;
-  audio.engine=engine;
+  audio.engine=engine;displayHarmonia();
   audio.channel=prefs.channel;
   applyChannels();renderPlayer();save();
   if(audio.playing){
@@ -434,7 +435,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 
 by('export').addEventListener('click',()=>{
-  if(gaia){text('proof-status',lang==='el'?'Η εξαγωγή αποδεικτικών διατίθεται για Atlas και Classic.':'Proof export is available for Atlas and Classic.');return;}
+  if(gaia||engine==='harmonia'){text('proof-status',lang==='el'?'Η εξαγωγή αποδεικτικών διατίθεται για Atlas και Classic.':'Proof export is available for Atlas and Classic.');return;}
   const bundle=audio.proof();
   if(!bundle.frames.length){editedProof='proofEmpty';text('proof-status',word(editedProof));return;}
   const url=URL.createObjectURL(new Blob([JSON.stringify(encodeProof(bundle),null,2)],{type:'application/json'}));
@@ -466,6 +467,7 @@ function translate(nextLanguage,push=false) {
     url.search=location.search;link.href=url;
     if(code===lang)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
   }
+  by('foot-harmonia').href=new URL('docs/HARMONIA-'+lang+'.html',root);
   by('docs-link').href=new URL(lang==='en'?'README.html':'README.el.html',root);
   document.title=word('title');
   const publicRoot=document.querySelector('link[hreflang="x-default"]').href;
@@ -515,7 +517,7 @@ function translate(nextLanguage,push=false) {
 }
 for(const lang of ['el','en']) by(`language-${lang}`).addEventListener('click',event=>{
   if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-  event.preventDefault();translate(lang,true);
+  event.preventDefault();translate(lang,true);audio.hTranslate?.(lang);
 });
 window.addEventListener('popstate',()=>translate(/\/en\/?$/.test(location.pathname)?'en':'el'));
 function anchor() {
@@ -565,11 +567,14 @@ function restartVoyage(row) {
   sessionSeeds=row?.seeds ?? randomSeeds();
   audio.pause();
   if(row?.before?.channel) {
-    engine=row.algorithm==='section-score-2.0.2'?'classic':'atlas';
-    audio.engine=engine;engineChoice.value=engine;
+    engine=row.algorithm==='harmonia-4'?'harmonia':row.algorithm==='section-score-2.0.2'?'classic':'atlas';
+    audio.engine=engine;engineChoice.value=engine;displayHarmonia();
     gaia=catalog[row.before.gaia]??null;prefs.channel=row.before.channel;applyChannels();
   }
-  audio.resetOdyssey(sessionSeeds[0],row?.before,row?.channelStates);
+  if(row?.algorithm==='harmonia-4'){
+    audio.initialSeed=sessionSeeds[0];audio.hResume=row.before.resume
+    if(audio.hResume)audio.hRestore?.(audio.hResume.meta)
+  }else audio.resetOdyssey(sessionSeeds[0],row?.before,row?.channelStates);
   if(row?.source&&row.source!==prefs.source){
     by('source').value=row.source;by('source').dispatchEvent(new Event('change'));
   }
@@ -598,3 +603,14 @@ window.addEventListener('keydown',event=>{
 });
 gaiaUI=mountGaia({by,audio,root,params,entry:()=>gaia,lang:()=>lang,mode:()=>mode,setVoyageMode});
 mountSharePanel(root,by('channel'));
+audio.hId=()=>gaia?.id||prefs.channel
+let harmoniaPanel
+function displayHarmonia(){
+ if(harmoniaPanel)harmoniaPanel.hidden=engine!=='harmonia'
+ if(engine==='harmonia'&&!harmoniaPanel){
+  harmoniaPanel=document.createElement('details');harmoniaPanel.className='settings';harmoniaPanel.open=true
+  harmoniaPanel.id='harmonia';by('settings').before(harmoniaPanel)
+  import('./harmonia/ui.mjs').then(m=>m.mount(audio,harmoniaPanel,by,lang)).catch(e=>{harmoniaPanel.textContent=String(e)})
+ }
+}
+displayHarmonia()

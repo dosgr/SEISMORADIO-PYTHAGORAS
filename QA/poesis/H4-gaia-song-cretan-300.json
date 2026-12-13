@@ -1,0 +1,265 @@
+{
+  "timing": [
+    {
+      "i": 0,
+      "limit": 5.99319874909658,
+      "seconds": [
+        2.5774149659863945
+      ]
+    },
+    {
+      "i": 1,
+      "limit": 5.9894722318164515,
+      "seconds": [
+        2.8908843537414968
+      ]
+    },
+    {
+      "i": 2,
+      "limit": 5.985137793758357,
+      "seconds": [
+        4.237641723356009
+      ]
+    },
+    {
+      "i": 3,
+      "limit": 5.98026660627538,
+      "seconds": [
+        4.35374149659864
+      ]
+    },
+    {
+      "i": 4,
+      "limit": 5.957117839763031,
+      "seconds": [
+        3.924172335600907
+      ]
+    },
+    {
+      "i": 5,
+      "limit": 5.950890558238912,
+      "seconds": [
+        2.8792743764172335
+      ]
+    },
+    {
+      "i": 6,
+      "limit": 5.944688865950271,
+      "seconds": [
+        4.179591836734694
+      ]
+    },
+    {
+      "i": 7,
+      "limit": 5.938614594513142,
+      "seconds": [
+        3.4481632653061225
+      ]
+    },
+    {
+      "i": 8,
+      "limit": 5.9175211834931805,
+      "seconds": [
+        3.1695238095238096
+      ]
+    },
+    {
+      "i": 9,
+      "limit": 5.913482407726109,
+      "seconds": [
+        3.959002267573696
+      ]
+    },
+    {
+      "i": 10,
+      "limit": 5.910083461991777,
+      "seconds": [
+        3.308843537414966
+      ]
+    },
+    {
+      "i": 11,
+      "limit": 5.907380156885198,
+      "seconds": [
+        3.610702947845805
+      ]
+    },
+    {
+      "i": 12,
+      "limit": 5.905416880601381,
+      "seconds": [
+        4.655600907029479
+      ]
+    },
+    {
+      "i": 13,
+      "limit": 5.907380156885198,
+      "seconds": [
+        4.458231292517007
+      ]
+    },
+    {
+      "i": 14,
+      "limit": 5.910083461991762,
+      "seconds": [
+        4.6439909297052155
+      ]
+    },
+    {
+      "i": 15,
+      "limit": 5.913482407726137,
+      "seconds": [
+        4.667210884353741
+      ]
+    },
+    {
+      "i": 16,
+      "limit": 5.944688865950313,
+      "seconds": [
+        2.507755102040816
+      ]
+    },
+    {
+      "i": 17,
+      "limit": 5.95089055823887,
+      "seconds": [
+        3.297233560090703
+      ]
+    },
+    {
+      "i": 18,
+      "limit": 5.996256156288057,
+      "seconds": [
+        3.1695238095238096
+      ]
+    }
+  ],
+  "peak": 0.41005948185920715,
+  "rms": 0.03826672677581613,
+  "rate": 24000,
+  "frames": 49,
+  "title": "Με τη λύρα στο πλευρό · Τραγουδώ για την πηγή του ποταμού",
+  "lines": 19,
+  "seconds": 300,
+  "meta": {
+    "id": "gaia-song-cretan",
+    "seconds": 300,
+    "q": 2,
+    "edition": 4,
+    "theme": 111,
+    "seed": 1838,
+    "program": "original",
+    "language": "",
+    "rows": [
+      {
+        "id": "HL.ITM..HHZ",
+        "normal": {
+          "energy": 0.38058385387753596,
+          "brightness": 0.6361680665975379,
+          "transients": 0.6465212655849292,
+          "pulse": 0.8393143440777517,
+          "direction": 0.16656781677958954
+        },
+        "sha256": "fd0f0c372d9f044f534a8d3eb7176b81141a2c151802568929786fb4294502d1",
+        "windowStart": 1739219310000,
+        "windowEnd": 1739219340000,
+        "historic": true,
+        "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=HL&station=ARG%2CITM%2CKEK%2CRDO&location=--&channel=HHZ&starttime=2025-02-10T20%3A10%3A00&endtime=2025-02-10T20%3A38%3A00&nodata=404"
+      },
+      {
+        "id": "HL.KEK..HHZ",
+        "normal": {
+          "energy": 0.35735743263595215,
+          "brightness": 0.47195517157752065,
+          "transients": 0.4328939838783051,
+          "pulse": 0.8362460364871898,
+          "direction": 0.7242884075628051
+        },
+        "sha256": "824d28d85561e1815c34a2af441b0fd9cfaa87b00ec8f72398f33216a54ca1bb",
+        "windowStart": 1739219400000,
+        "windowEnd": 1739219430000,
+        "historic": true,
+        "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=HL&station=ARG%2CITM%2CKEK%2CRDO&location=--&channel=HHZ&starttime=2025-02-10T20%3A10%3A00&endtime=2025-02-10T20%3A38%3A00&nodata=404"
+      },
+      {
+        "id": "HL.RDO..HHZ",
+        "normal": {
+          "energy": 0.34956352547750696,
+          "brightness": 0.45170120469347663,
+          "transients": 0.41211873142632804,
+          "pulse": 0.8526672099505292,
+          "direction": 0.45720330424154826
+        },
+        "sha256": "540dc4359b646dd0c48791eae3e53b87ebda6f753f131e76feb944969646b059",
+        "windowStart": 1739219490000,
+        "windowEnd": 1739219520000,
+        "historic": true,
+        "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=HL&station=ARG%2CITM%2CKEK%2CRDO&location=--&channel=HHZ&starttime=2025-02-10T20%3A10%3A00&endtime=2025-02-10T20%3A38%3A00&nodata=404"
+      },
+      {
+        "id": "HT.ALN..HHZ",
+        "normal": {
+          "energy": 0.38627270886095333,
+          "brightness": 0.45209462940546546,
+          "transients": 0.4185901657016361,
+          "pulse": 0.8406859709070615,
+          "direction": 0.6009330822515297
+        },
+        "sha256": "155b73e73571a0c36b8cd969d12f1a88d45624be3dfb50c4062c7226d566c30d",
+        "windowStart": 1739219580000,
+        "windowEnd": 1739219610000,
+        "historic": true,
+        "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=HT&station=ALN%2CLIT%2CAGG&location=--&channel=HHZ&starttime=2025-02-10T20%3A10%3A00&endtime=2025-02-10T20%3A38%3A00&nodata=404"
+      },
+      {
+        "id": "HT.LIT..HHZ",
+        "normal": {
+          "energy": 0.32869884271706473,
+          "brightness": 0.4627985487040282,
+          "transients": 0.4231439865113374,
+          "pulse": 0.8570133254297984,
+          "direction": 0.7137295235590823
+        },
+        "sha256": "4cb12b7a5250dbefc1d69666b55d1b6eeee4d61191279bbb4326e0f68dca3ddd",
+        "windowStart": 1739219670000,
+        "windowEnd": 1739219700000,
+        "historic": true,
+        "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=HT&station=ALN%2CLIT%2CAGG&location=--&channel=HHZ&starttime=2025-02-10T20%3A10%3A00&endtime=2025-02-10T20%3A38%3A00&nodata=404"
+      },
+      {
+        "id": "IU.SNZO.00.BHZ",
+        "normal": {
+          "energy": 0.7263478262933201,
+          "brightness": 0.5457862719782196,
+          "transients": 0.4892521216993229,
+          "pulse": 0.6241450746834145,
+          "direction": 0.4416203051953093
+        },
+        "sha256": "b26945be3a2cc0fa63fe1057ac8715f890d4c0526a4b12851bb5ff82991d8683",
+        "windowStart": 1739219760000,
+        "windowEnd": 1739219790000,
+        "historic": true,
+        "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=IU&station=ANMO%2CCOLA%2CKONO%2CMAJO%2CSNZO%2CTSUM%2CKIP%2CRAR%2CTATO&location=00&channel=BHZ&starttime=2025-02-10T20%3A10%3A00&endtime=2025-02-10T20%3A38%3A00&nodata=404"
+      },
+      {
+        "id": "IU.TATO.00.BHZ",
+        "normal": {
+          "energy": 0.9016863832643865,
+          "brightness": 0.5170360618912672,
+          "transients": 0.47346527868840627,
+          "pulse": 0.7031317764004639,
+          "direction": 0.6485193701755694
+        },
+        "sha256": "8086325a690bd517d8a1e0c53796cd568d0f0e113f0fa97d82571444424e40c5",
+        "windowStart": 1739219850000,
+        "windowEnd": 1739219880000,
+        "historic": true,
+        "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?network=IU&station=ANMO%2CCOLA%2CKONO%2CMAJO%2CSNZO%2CTSUM%2CKIP%2CRAR%2CTATO&location=00&channel=BHZ&starttime=2025-02-10T20%3A10%3A00&endtime=2025-02-10T20%3A38%3A00&nodata=404"
+      }
+    ]
+  },
+  "wall": 101.7513337135315,
+  "browser": "131.0.6778.204",
+  "rssMiB": 618,
+  "cpuSecondsCumulative": 37.489999999999995
+}

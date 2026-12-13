@@ -1,3 +1,11 @@
+# SEISMORADIO PYTHAGORAS ∞ — GAIA HARMONIA v4.0.0
+
+[Installation, listening and rollback](HARMONIA-en.html) · [EL](HARMONIA-el.html) · [EN](HARMONIA-en.html)
+
+HARMONIA starts with **∞ · 5 min** selected. Press Play once. A new piece starts every five minutes. Choose 3, 5, 10 or 15 minutes for a single work. When local storage is available, this browser remembers your choice across both languages for this installation.
+
+The 127 choices include 122 catalogue channels and 5 Classic channels. For embeds use the widget builder and the local `widgets/gaia.js` SDK with the `<gaia-radio>` element. Existing agent and ranking rules still apply.
+
 # How to Play · Seismoradio Pythagoras ∞
 
 [Open the game](../en/?recordings=archive) · [Ελληνικά](GUIDE-EL.html) · [Leaderboard](../leaderboard.html?lang=en)

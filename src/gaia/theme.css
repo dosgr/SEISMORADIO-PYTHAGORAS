@@ -51,3 +51,23 @@ body p a[href$="lyk.gr/"]{text-decoration:underline;text-underline-offset:.2em}
 .gaia-badge{display:flex;align-items:center;gap:.8rem;letter-spacing:.16em}
 .gaia-badge::before{content:"";width:13px;height:13px;border:1px solid #92f4d5;border-radius:50%;box-shadow:0 0 0 4px #68ead821,0 0 14px #4ccab955;flex:none}
 @media(max-width:500px){.gaia-badge{letter-spacing:.07em;font-size:.61rem}.gaia-score strong{overflow-wrap:anywhere}.gaia .g-row button{font-size:.8rem}.gaia label{align-items:center}}
+
+/* Keep the attribution in the existing responsive footer grid. */
+.footer-inner .h-signature {
+ grid-column:1/-1;
+ margin:0;
+ padding:14px 0 0;
+ border-top:1px solid #21334a;
+ text-align:center;
+ font:400 12px/1.65 system-ui,sans-serif;
+ color:#adc2d5;
+ overflow-wrap:anywhere;
+}
+.h-signature a {color:#8adfd4;white-space:nowrap}
+.footer-inner .repository a {display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.reading .h-discovery summary span:last-child {min-width:0;overflow-wrap:anywhere}
+.gaia-badge {white-space:normal;overflow-wrap:anywhere}
+.footer-inner #rank-status{order:1;grid-column:1/-1;text-align:center;margin:0}.footer-inner .h-signature{order:2}
+#inline-information :is(a,td,th,code){overflow-wrap:anywhere;white-space:normal}
+#inline-information pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#inline-information table{max-width:100%;width:100%;table-layout:fixed}

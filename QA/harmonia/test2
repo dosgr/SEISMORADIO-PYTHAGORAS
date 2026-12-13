@@ -1,0 +1,20 @@
+CONSOLE Failed to load resource: net::ERR_FAILED
+ ['atlas', 'ambient', 'Έτοιμο για ακρόαση', None, None, None, 1366, 1]
+ ['harmonia', 'ambient', 'Μουσική σε εξέλιξη', 'Selene · KFS2ZW · High', '0:01 / 5:00 · Εισαγωγή · 60.38 BPM · 1+1+1+1 · ', '', 1366, 6]
+save 1
+ ['harmonia', 'gaia-song-laiko', 'Μουσική σε εξέλιξη', 'Φίλα με στη στεριά · High', '0:00 / 5:00 · Εισαγωγή · 152.55 BPM · 2+2+2+2 · ', '', 1366, 6]
+ ['harmonia', 'gaia-choir', 'Μουσική σε εξέλιξη', 'Pelagos · 1JG3U2G · High', '0:00 / 5:00 · Εισαγωγή · 82.63 BPM · 2+2 · ', '', 1366, 6]
+ ['classic', 'symphony', 'Μουσική σε εξέλιξη', 'Pelagos · 1JG3U2G · High', '0:00 / 5:00 · Εισαγωγή · 82.63 BPM · 2+2 · ', '', 1366, 6]
+ ['atlas', 'symphony', 'Μουσική σε εξέλιξη', 'Pelagos · 1JG3U2G · High', '0:00 / 5:00 · Εισαγωγή · 82.63 BPM · 2+2 · ', '', 1366, 6]
+ ['harmonia', 'ambient', 'Μουσική σε εξέλιξη', 'Selene · KFS2ZW · High', '0:00 / 5:00 · Εισαγωγή · 60.38 BPM · 1+1+1+1 · ', '', 1366, 6]
+OFFLINE prepared True 
+ ['harmonia', 'ambient', 'Μουσική σε εξέλιξη', 'Selene · JAC6S · High', '0:01 / 5:00 · Εισαγωγή · 61.39 BPM · 1+1+1+1 · ', '', 1366, 6]
+CONSOLE Failed to load resource: net::ERR_FAILED
+en/ ['atlas', 'ambient', 'Ready to listen', None, None, None, 390, 1]
+en/ ['harmonia', 'ambient', 'Composing', 'Selene · 1JXVFF0 · High', '0:01 / 5:00 · intro · 60.65 BPM · 1+1+1+1 · ', '', 390, 6]
+save 1
+en/ ['harmonia', 'gaia-song-laiko', 'Composing', 'Κράτα με στο βοριά · High', '0:00 / 5:00 · intro · 153.22 BPM · 2+2+2+2 · ', '', 390, 6]
+en/ ['harmonia', 'gaia-choir', 'Composing', 'Orion · 12IT106 · High', '0:00 / 5:00 · intro · 82.99 BPM · 2+2 · ', '', 390, 6]
+en/ ['classic', 'symphony', 'Composing', 'Orion · 12IT106 · High', '0:00 / 5:00 · intro · 82.99 BPM · 2+2 · ', '', 390, 6]
+en/ ['atlas', 'symphony', 'Composing', 'Orion · 12IT106 · High', '0:00 / 5:00 · intro · 82.99 BPM · 2+2 · ', '', 390, 6]
+en/ ['harmonia', 'ambient', 'Composing', 'Selene · 1JXVFF0 · High', '0:00 / 5:00 · intro · 60.65 BPM · 1+1+1+1 · ', '', 390, 6]

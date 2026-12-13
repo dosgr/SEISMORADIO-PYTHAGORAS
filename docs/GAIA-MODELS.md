@@ -1,6 +1,6 @@
 # GAIA AI Songs ∞ · Μοντέλα και άδειες / Models and licences
 
-12 December 2026 · Experimental · Lykourgos Kekempanos (Λυκ) · DOS.GR · Greece
+12 December 2026 · Experimental · Lykourgos Kekempanos (Λυκ) · dOs.Gr · Greece
 
 Η εφαρμογή διανέμει τα παρακάτω τοπικά αρχεία με τις επιμέρους άδειές τους. Οι μετατροπές αφορούν τη GAIA. Δεν υποδηλώνεται έγκριση από τους αρχικούς δημιουργούς. Η δημιουργία φωνής απαιτεί σύγχρονο browser με WebAssembly SIMD και διαθέσιμη μνήμη. Τοπική σύνθεση χωρίς υπηρεσία τρίτου φορέα. Οι συντελεστές VocalSet δεν είναι οι φωνές των νευρωνικών μοντέλων.
 

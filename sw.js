@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-const BUILD='gaia-polyphony-300-release';
+const BUILD='harmonia-400-ui2';
 const scope=new URL(self.registration.scope);
 const prefix='atlas-offline:'+encodeURIComponent(scope.href)+':';
 const marker=new URL('offline-active',scope);
@@ -11,6 +11,7 @@ self.addEventListener('fetch',event=>{
   const path=url.pathname.slice(scope.pathname.length);
   if(/^(rank|api)\//.test(path)||path==='build.json'||path==='sw.js'||path==='offline-manifest.json')return;
   event.respondWith((async()=>{
+    if(path.startsWith('src/gaia/neural/')){const hit=await caches.match(request,{cacheName:'harmonia-voices-4:'+scope.href});if(hit)return hit;}
     const control=await caches.open(prefix+'control');
     const active=await control.match(marker);
     if(!active)return fetch(request);

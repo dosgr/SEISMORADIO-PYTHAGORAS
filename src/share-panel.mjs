@@ -23,6 +23,7 @@ export function channelLink(root,lang,channel){
   url.search='';
   if(channelIds.has(channel))url.searchParams.set('channel',channel);
   if(typeof document!=='undefined'&&document.getElementById('music-engine')?.value==='classic')url.searchParams.set('engine','classic');
+  else if(typeof document!=='undefined'&&document.getElementById('music-engine')?.value==='harmonia')url.searchParams.set('engine','harmonia');
   else if(channelIds.has(channel))url.searchParams.set('engine','atlas');
   return url.href;
 }

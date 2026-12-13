@@ -15,6 +15,7 @@ function choice(label,id,values){
 const type=choice('Widget','type',{sticker:'GAIA Sticker',mini:'Mini Radio',radio:'Radio',geometry:'Geometry',earth:'Earth',seismic:'Seismic',voices:'Human Voices',fauna:'Animal Symphony',nature:'Nature',songs:'AI Songs ∞ · Experimental',player:'Full Player',full:'Full Experience'})
 
 const language=choice(t('Γλώσσα','Language'),'lang',{el:'Ελληνικά',en:'English'});language.value=lang
+const musicEngine=choice(t('Μηχανή','Engine'),'engine',{atlas:'Infinite Orchestra v3',harmonia:'GAIA HARMONIA v4'})
 const group=choice(t('Κατηγορία','Category'),'group',{all:t('Όλες','All'),classic:'Classic Engine',...groups})
 const channel=choice(t('Αρχικό κανάλι','Initial channel'),'channel',{})
 const lock=choice(t('Επιλογές','Choices'),'lock',{0:t('Αλλαγή καναλιών','Switch channels'),1:t('Ένα κανάλι','Single channel')})
@@ -57,8 +58,9 @@ function update(){
   width='100%';height=s==='screen'?'100vh':({songs:365,mini:255,radio:330,geometry:790,earth:590,seismic:420,player:730,full:920})[k]||270
  }
  const light=['mini','radio','seismic','voices','nature','fauna','songs'].includes(k)
+ musicEngine.parentElement.hidden=g==='classic'||['sticker','seismic'].includes(k)
  const target=url(light?'radio.html':'embed.php')
- target.search=new URLSearchParams({widget:k,lang:l,channel:channel.value,group:g==='classic'?'all':g,engine:g==='classic'?'classic':'atlas',skin:skin.value,lock:lock.value})
+ target.search=new URLSearchParams({widget:k,lang:l,channel:channel.value,group:g==='classic'?'all':g,engine:g==='classic'?'classic':musicEngine.value,skin:skin.value,lock:lock.value})
  const frame=document.createElement('iframe')
  frame.src=target;frame.title='SEISMORADIO PYTHAGORAS ∞ · '+type.selectedOptions[0].text
  frame.loading='lazy';frame.allowFullscreen=true;frame.referrerPolicy='no-referrer'
@@ -67,7 +69,7 @@ function update(){
  let code=frame.outerHTML
  if(k==='sticker'){
   const a=document.createElement('a'),img=new Image();a.href=url(l==='el'?'../':'../en/');a.target='_blank';a.rel='noopener'
-  img.src=url(motion.value+'.svg');img.width=+width;img.height=+height;img.alt='SEISMORADIO PYTHAGORAS ∞ · Lykourgos Kekempanos · Greece · DOS.GR';a.append(img);code=a.outerHTML
+  img.src=url(motion.value+'.svg');img.width=+width;img.height=+height;img.alt='SEISMORADIO PYTHAGORAS ∞ · Lykourgos Kekempanos · Greece · dOs.Gr';a.append(img);code=a.outerHTML
   by('preview').replaceChildren(a)
  }else{
   by('preview').replaceChildren(frame)

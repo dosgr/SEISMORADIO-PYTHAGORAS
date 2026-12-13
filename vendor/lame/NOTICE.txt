@@ -1,0 +1,7 @@
+LAME MP3 encoder https://lame.sourceforge.net/
+Alex Zhukov and contributors. @breezystack/lamejs 1.2.7
+https://github.com/shijinyu/lamejs/tree/1fb0ef5fa177413107e2e107d054a9b994e3f79c
+LGPL-3.0 per npm package. Original ESM distribution unmodified, dynamically linked
+by src/harmonia/mp3.mjs. See LICENSE, GPL-3, LGPL-3 and source.tar.gz (JS source).
+To rebuild outside the server, extract the source and use pnpm install and pnpm build.
+Replace lamejs.js with the resulting dist/lamejs.js and refresh offline hashes.

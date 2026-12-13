@@ -1,3 +1,22 @@
+# SEISMORADIO PYTHAGORAS ∞ — GAIA HARMONIA v4.0.0 — Natural Music Engine
+
+[v4.0.0](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v4.0.0) · [Ελληνικά](https://pythagoras.dos.gr/) · [English](https://pythagoras.dos.gr/en/) · [README EL](README.el.md) · [README EN](README.md)
+
+[Guide / Οδηγίες](docs/HARMONIA-el.md) · [cPanel](INSTALL-cPanel.el.md) · [Developers / SDK](docs/INTEGRATION.md) · [AI agents](docs/AGENTS-EL.md) · [Credits / Άδειες](CREDITS.md) · [Science](GAIA-SCIENCE.md) · [History](CHANGELOG.md)
+
+1. Χρησιμοποίησε το πλήρες cPanel Install μόνο σε άδειο δοκιμαστικό φάκελο με HTTPS, Apache, AllowOverride, PHP 8.1+ 64-bit. Χρησιμοποίησε το αρχείο που λήγει σε Final-cPanel-Install.tar.gz. Έλεγξε το SHA256SUMS. Ο πηγαίος κώδικας και οι δοκιμές μένουν εκτός web root.
+2. Πάρε ιδιωτικό αντίγραφο ολόκληρης της εγκατάστασης, κρυφών αρχείων, ρυθμίσεων hosting, κανόνων .htaccess, .well-known, αρχείων επαλήθευσης, rank/config.php και της πραγματικής ιδιωτικής αποθήκης κατάταξης. Μη χρησιμοποιήσεις την παραγωγική αποθήκη για τη δοκιμή.
+3. Στο File Manager κάνε Upload και Extract του TAR.GZ. Τα index.html, en/, src/ και .htaccess βρίσκονται κατευθείαν στη ρίζα του αρχείου. Κατάλογοι 755, αρχεία 644. Μετέφερε επιλεκτικά τις ρυθμίσεις, χωρίς αντικατάσταση ιδιωτικών δεδομένων. Έλεγξε τα / και /en/ μέσα στη διαδρομή δοκιμής, κατάταξη, παρουσία, widgets, MIME types και απαγόρευση πρόσβασης στον ιδιωτικό φάκελο.
+4. Κλείσε τις άλλες καρτέλες. Στις Ρυθμίσεις ανανέωσε το offline αντίγραφο, περίπου 33 MB. Για AI πάτησε χωριστά Offline φωνές EL + EN, περίπου 165 MB, αφού φορτώσει ο Service Worker. Αν χρειαστεί ανανέωσε τη σελίδα. Υπάρχει χωριστή αφαίρεση φωνών. Δοκίμασε σε λειτουργία πτήσης. Η εγκατάσταση PWA γίνεται από το μενού του browser όπου προσφέρεται.
+5. Για επαναφορά φύλαξε πρώτα νεότερες βαθμολογίες και το Backup της Harmonia. Επανέφερε τα αρχεία του αντιγράφου ασφαλείας και τις ρυθμίσεις τους στην αρχική διαδρομή, με την κατάλληλη ιδιωτική αποθήκη. Έλεγξε πρόσβαση, κατάταξη και ανανέωσε το offline αντίγραφο. Μην κάνεις καθολική εκκαθάριση δεδομένων.
+
+    sha256sum --ignore-missing -c SHA256SUMS
+
+Έλεγξε το health.html, τις διαδρομές / και /en/ μέσα στην εγκατάσταση και την προστασία του ιδιωτικού φακέλου. Αρχεία 644 και φάκελοι 755. Μην εγκαθιστάς το Source στον ιστό.
+
+<details>
+<summary>Previous versions · Προηγούμενες εκδόσεις</summary>
+
 # GAIA 3.0.0
 
 [127 επιλογές · 27 ενορχηστρώσεις AI Songs με σήμανση Experimental](docs/GAIA-EL.md)
@@ -77,3 +96,6 @@
 Η εφαρμογή ανοίγει στη ρίζα του subdomain. Η αγγλική έκδοση βρίσκεται στο `en/`. Για δοκιμές σε άλλο υποφάκελο αρκεί ένα ξεχωριστό Extract και ο έλεγχος εγκατάστασης.
 
 [Ελεύθερα υποστηριζόμενες εκδόσεις PHP](https://www.php.net/supported-versions.php) · [Apache Require](https://httpd.apache.org/docs/2.4/mod/mod_authz_core.html) · [Nginx access rules](https://nginx.org/en/docs/http/ngx_http_access_module.html)
+
+
+</details>

@@ -8,12 +8,12 @@
     "For Humans & AI Agents"
   ],
   "title": [
-    "Σεισμοράδιο Πυθαγόρας ∞ — Η γεωμετρία της μουσικής",
-    "Seismoradio Pythagoras ∞ — The Geometry of Music"
+    "SEISMORADIO PYTHAGORAS ∞ — GAIA HARMONIA v4.0.0",
+    "SEISMORADIO PYTHAGORAS ∞ — GAIA HARMONIA v4.0.0"
   ],
   "description": [
-    "127 μουσικές επιλογές, Classic Engine και διαδραστικό παρατηρητήριο σεισμών Ελλάδας και κόσμου.",
-    "127 musical choices, Classic Engine and an interactive Greece and Worldwide earthquake observatory."
+    "127 μουσικές επιλογές και τρεις μηχανές. Άκου τη Γη να εμπνέει μουσική, στίχους και φωνές στη συσκευή σου. Παίξε με νότες και γεωμετρία.",
+    "127 musical choices and three engines. Hear Earth inspire music, lyrics and vocals on your device. Play with notes and geometry."
   ],
   "imageAlt": [
     "Σεισμοράδιο Πυθαγόρας ∞ — Η γεωμετρία της μουσικής",
@@ -520,8 +520,8 @@
     "Tzouras"
   ],
   "aboutText": [
-    "Πέντε μουσικά κανάλια και μια δική σου συνεδρία. Η παρτιτούρα συντίθεται όσο ακούς, με πραγματικές σεισμικές καταγραφές. Τα ακουστικά δείγματα οργάνων είναι δομικά υλικά, ενώ η σύνθεση εξελίσσεται εκείνη τη στιγμή.",
-    "Five music channels and a session of your own. The score is composed as you listen from real seismic recordings. Instrument samples provide the building blocks, while the composition develops in the moment."
+    "Το Σεισμοράδιο Πυθαγόρας ∞ συνδέει τη μουσική παιδεία με τη σεισμολογία. Εξερεύνησε 127 μουσικές επιλογές με τρεις μηχανές. Η σύνθεση δημιουργείται στη συσκευή σου από πραγματικές καταγραφές και μουσικούς κανόνες. Η εφαρμογή διατίθεται δωρεάν, χωρίς διαφημίσεις, συνδρομές ή υποχρεωτική εγγραφή.",
+    "Seismoradio Pythagoras ∞ connects music education with seismology. Explore 127 musical choices across three engines. Your device composes music from real recordings and musical rules. The application is free, with no ads, subscriptions or required registration."
   ],
   "howText": [
     "Τα χαρακτηριστικά των καταγραφών τροφοδοτούν την παρτιτούρα. Οι νότες, τα διαστήματα και οι παλμοί γίνονται σημεία, ακμές και διαδρομές. Με κάθε λύση μπορείς να προσθέσεις μια ψηφίδα στο έργο σου.",
@@ -1322,5 +1322,153 @@
   "pressPlay": [
     "Για να ξεκινήσει η μουσική, πατήστε το ▶ Play στον player.",
     "To start the music, press ▶ Play on the player."
+  ],
+  "hFreedom": [
+    "Ελεύθερη μουσική, ανοιχτός κώδικας και νέες δυνατότητες",
+    "Free music, open source and new possibilities"
+  ],
+  "hUses": [
+    "Μουσικοί και συνθέτες μπορούν να αναζητήσουν μελωδικές ιδέες. Εκπαιδευτικοί και μαθητές μπορούν να συγκρίνουν ρυθμούς. Ραδιοφωνικοί σταθμοί, δημιουργοί περιεχομένου και μικρομεσαίες επιχειρήσεις μπορούν να εξερευνήσουν νέους τρόπους ακρόασης. Ο κώδικας επιτρέπει σε ερευνητές και προγραμματιστές να μελετήσουν και να εξελίξουν τη μέθοδο.",
+    "Musicians and composers can explore melodic ideas. Teachers and students can compare rhythms. Radio stations, content creators and small businesses can explore new ways of listening. Researchers and developers can study and extend the method through its source code."
+  ],
+  "hRights": [
+    "Στόχος είναι η ελεύθερη διάδοση της γνώσης και η ανάπτυξη δωρεάν, νόμιμων επιλογών δημιουργίας και ακρόασης. Η AGPL v3 αφορά τον κώδικα του έργου και η CC BY-SA 4.0 την τεκμηρίωσή του. Τα δείγματα, τα μοντέλα και οι βιβλιοθήκες έχουν ιδιαίτερους όρους. Για μετάδοση, δημόσια εκτέλεση ή άλλη χρήση μουσικής έλεγξε τις σχετικές άδειες, τα πνευματικά και τα συγγενικά δικαιώματα. Η παραγωγή μουσικής δεν εξασφαλίζει αυτόματη απαλλαγή.",
+    "The aim is to share knowledge and develop free, lawful ways to create and listen. AGPL v3 covers the project code and CC BY-SA 4.0 covers its documentation. Samples, models and libraries have their own terms. For broadcasting, public performance or other uses, check applicable licences, copyright and related rights. Generation alone does not grant automatic clearance."
+  ],
+  "hTagline": [
+    "Η Γη εμπνέει. Η ΑΡΜΟΝΙΑ συνθέτει. Η ΠΟΙΗΣΙΣ γράφει. Η τεχνητή νοημοσύνη τραγουδά. Η γεωμετρία ζωντανεύει.",
+    "The Earth inspires. HARMONIA composes. POESIS writes. AI sings. Geometry comes alive."
+  ],
+  "hGuide": [
+    "GAIA HARMONIA v4.0.0 · Εγκατάσταση και ακρόαση",
+    "GAIA HARMONIA v4.0.0 · Installation and listening"
+  ],
+  "harmonia-help0": [
+    "GAIA HARMONIA ∞ — Η νέα μουσική μηχανή",
+    "GAIA HARMONIA ∞ — The new music engine"
+  ],
+  "harmonia-help1": [
+    "Επίλεξε GAIA HARMONIA v4, κανάλι και Play. Άκου πρώτα τη μικρή μελωδία της εισαγωγής. Όταν επιστρέψει, πρόσεξε ποια νότα, ποιο όργανο ή ποιος τονισμός έχει αλλάξει. Η μηχανή σχεδιάζει ένα ολόκληρο έργο με ανάπτυξη, κορυφώσεις και κατάληξη. Η μορφή διαφέρει ανά είδος.",
+    "Choose GAIA HARMONIA v4, a channel and Play. Listen for a short phrase in the introduction. When it returns, notice which note, instrument or accent has changed. The engine plans a whole piece with development, peaks and a closing cadence. The form varies with the genre."
+  ],
+  "harmonia-help2": [
+    "Η παρτιτούρα ξεκινά από ένα στιγμιότυπο σεισμικών καταγραφών. Η ενέργεια επηρεάζει την ένταση, οι συχνότητες το ηχόχρωμα και ο παλμός το τέμπο. Η κλίμακα ορίζει τα διαθέσιμα τονικά ύψη. Το μέτρο ομαδοποιεί τους χρόνους, ενώ οι διαδοχές συγχορδιών στηρίζουν το θέμα. Η ενορχήστρωση μοιράζει μελωδία, μπάσο, ρυθμό και απαντήσεις στα όργανα. Οι αντιστοιχίσεις είναι καλλιτεχνικές και δεν προβλέπουν σεισμούς.",
+    "The score begins with a snapshot of seismic recordings. Signal energy influences dynamics, frequency content affects tone color and pulse influences tempo. The scale supplies pitches, meter groups beats and a chord progression supports the theme. The arrangement assigns the melody, bass, rhythm and answering phrases to instruments. These are artistic mappings and do not predict earthquakes."
+  ],
+  "harmonia-help3": [
+    "Η Classic Engine v2 διατηρεί τα πέντε αρχικά κανάλια. Η Infinite Orchestra v3 εξελίσσει τη μουσική φράση προς φράση. Η HARMONIA σχεδιάζει εξαρχής τη μορφή και τη διάρκεια και επιτρέπει αποθήκευση και εξαγωγή. Ο κατάλογος περιλαμβάνει 127 επιλογές, με κοινά κανάλια μεταξύ μηχανών.",
+    "Classic Engine v2 retains the five original channels. Infinite Orchestra v3 develops the music phrase by phrase. HARMONIA plans the form and length in advance and lets you save and export the piece. The catalog has 127 choices, with some channels shared across engines."
+  ],
+  "harmonia-help4": [
+    "Στο ∞ · 5 min κάθε πεντάλεπτο δίνει τη θέση του σε νέα σύνθεση μέχρι να σταματήσεις. Για ένα μόνο έργο διάλεξε 3, 5, 10 ή 15 λεπτά. Η επιλογή σου αποθηκεύεται στον συγκεκριμένο browser και φάκελο εγκατάστασης. Αν αλλάξεις διάρκεια ή ποιότητα ενώ ακούς, αρχίζει νέο έργο.",
+    "With ∞ · 5 min a new composition follows every five minutes until you stop. Choose 3, 5, 10 or 15 minutes for one piece. Your browser remembers the duration for this installation. Changing length or quality during playback starts a new piece."
+  ],
+  "harmonia-help5": [
+    "Το Auto εκτιμά τους διαθέσιμους πόρους και προσαρμόζει την ποιότητα. Το Economy περιορίζει δείγματα και συνοδεία, το Standard διατηρεί περισσότερες στρώσεις, το High προσθέτει μουσικές απαντήσεις όπου προβλέπονται και το Ultra εμπλουτίζει ορχηστρικές κορυφώσεις και εξάγει στα 44,1 kHz. Αν ακούς διακοπές, δοκίμασε Economy.",
+    "Auto estimates device resources and adjusts quality. Economy reduces samples and accompaniment, Standard retains more layers, High adds answering lines where supported and Ultra enriches orchestral peaks and exports at 44.1 kHz. Try Economy if playback stutters."
+  ],
+  "poesis-help0": [
+    "GAIA POESIS ∞ — Η μηχανή στιχουργικής",
+    "GAIA POESIS ∞ — The lyrics engine"
+  ],
+  "poesis-help1": [
+    "Στα AI Songs επίλεξε Εμφάνιση στίχων. Η ΠΟΙΗΣΙΣ γράφει με κανόνες και επιμελημένες φράσεις, χωρίς μεγάλο γλωσσικό μοντέλο. Υπάρχουν 200 θεματικές εικόνες σε 20 οικογένειες και 27 στιχουργικά προφίλ, 11 ελληνικά και 16 αγγλικά. Κάθε είδος προτιμά ορισμένες θεματικές. Άφησε την επιλογή στο Αυτόματα ή διάλεξε μία εικόνα.",
+    "Choose Show Lyrics on an AI Songs channel. POESIS writes with rules and curated phrases, without a large language model. There are 200 images in 20 theme families and 27 genre profiles, 11 Greek and 16 English. Each style favors certain themes. Leave Automatic selected or choose an image."
+  ],
+  "poesis-help2": [
+    "Η κεντρική εικόνα τροφοδοτεί τον τίτλο και το ρεφρέν. Τα κουπλέ προχωρούν από τη σκηνή στη δράση, η γέφυρα εισάγει μια στροφή και η κατάληξη κλείνει την ιστορία. Στα πρόσθετα τετράστιχα τα ίδια γράμματα δείχνουν ποιες καταλήξεις ηχούν όμοια. Δοκίμασε να αναγνωρίσεις ζευγαρωτή AABB, πλεκτή ABAB ή σταυρωτή ABBA. Υπάρχει και ελεύθερος στίχος. Η φυσικότητα και η ακρίβεια του μέτρου ποικίλλουν.",
+    "The central image shapes the title and chorus. Verses move from a scene to an action, the bridge introduces a turn and the final line closes the story. Matching letters indicate similar sounds at the ends of lines. Listen for paired AABB, alternating ABAB or enclosed ABBA rhymes in additional quatrains. Free verse is also possible. Phrasing and meter vary."
+  ],
+  "poesis-help3": [
+    "Η τρέχουσα γραμμή επισημαίνεται σε συγχρονισμό με την παρτιτούρα. Πάτησε Αντιγραφή, TXT για κείμενο ή LRC για χρονισμένες γραμμές. Στο Δικό μου ρεφρέν γράψε τέσσερις γραμμές στη γλώσσα του τραγουδιού, με 5–11 συλλαβές η καθεμία. Η πρώτη γίνεται τίτλος. Αν μια λέξη δεν αναγνωρίζεται, έλεγξε τους τόνους ή δοκίμασε άλλη διατύπωση.",
+    "The current line is highlighted in time with the score. Choose Copy, TXT for plain text or LRC for timed lines. Under My own chorus enter four lines in the song language, each with 5–11 syllables. The first becomes the title. Check accents or rephrase any unrecognized words."
+  ],
+  "poesis-help4": [
+    "Ο browser κρατά υπογραφές έως 1.000 πρόσφατων τραγουδιών για να περιορίζει τις επαναλήψεις. Η Εκκαθάριση μνήμης σβήνει αυτές τις υπογραφές. Τα αποθηκευμένα έργα στο MY GAIA παραμένουν.",
+    "The browser keeps fingerprints of up to 1,000 recent songs to reduce repetition. Clear history removes these fingerprints. Your saved MY GAIA pieces remain available."
+  ],
+  "phoni-help0": [
+    "GAIA PHONI ∞ — Η φωνή της τεχνητής νοημοσύνης",
+    "GAIA PHONI ∞ — The voice of AI"
+  ],
+  "phoni-help1": [
+    "Η ΦΩΝΗ χωρίζει τη γραμμή σε ήχους και συλλαβές. Δίνει στις τονισμένες συλλαβές περισσότερο βάρος και αντιστοιχίζει νότες και διάρκειες στη μελωδία. Το vibrato είναι μια λεπτή ταλάντωση του τονικού ύψους. Το legato ενώνει τις νότες ομαλά. Οι παύσεις αφήνουν χώρο για αναπνοή και οργανικές απαντήσεις.",
+    "PHONI breaks each line into sounds and syllables, gives stressed syllables more weight and fits pitches and durations to the melody. Vibrato is a slight oscillation in pitch. Legato connects notes smoothly. Rests leave room for breath and instrumental answers."
+  ],
+  "phoni-help2": [
+    "Στα ελληνικά υπάρχει μία σόλο φωνή με προσαρμοσμένο μοντέλο ομιλίας Piper. Στα αγγλικά τέσσερα προφίλ Kokoro επιτρέπουν εναλλαγές, δύο και τέσσερις φωνές. Η μικτή χορωδία VocalSet χρησιμοποιεί ηχογραφημένα φωνήεντα χωρίς στίχους. Στη Μεγάλη Ορχήστρα μπορείς να ενεργοποιήσεις ελληνικό ή αγγλικό τραγούδι.",
+    "Greek uses one solo voice based on an adapted Piper speech model. Four English Kokoro profiles allow alternating voices, duets and four-part singing. The mixed VocalSet choir uses recorded vowels without words. Grand Orchestra can also include Greek or English singing."
+  ],
+  "phoni-help3": [
+    "Η πρώτη λήψη μοντέλων και ο τοπικός υπολογισμός κάθε γραμμής χρειάζονται χρόνο, ιδιαίτερα στην πολυφωνία. Η ένδειξη AI μετρά έτοιμες γραμμές. Αν ξεκινήσεις αμέσως, ορισμένα περάσματα μπορεί να μείνουν οργανικά. Για πλήρη εκτέλεση επίλεξε Αναμονή για όλες τις φωνές πριν πατήσεις Play. Σε αποτυχία του μοντέλου παραμένει η συνοδεία.",
+    "The initial model download and local synthesis of each line take time, especially with several voices. The AI counter shows completed lines. Some passages may be instrumental if playback starts immediately. Choose Wait for all voices before pressing Play for the full performance. If a model fails, accompaniment remains available."
+  ],
+  "phoni-help4": [
+    "Για ακρόαση χωρίς σύνδεση ετοίμασε τη βασική εφαρμογή και κατόπιν τις Offline φωνές EL + EN στο MY GAIA, περίπου 163 MB επιπλέον. Χρειάζεται υποστήριξη WebAssembly SIMD. Η φυσικότητα της νευρωνικής ερμηνείας παραμένει υπό εξέλιξη.",
+    "For offline listening prepare the base app, then download Offline voices EL + EN in MY GAIA, about 163 MB extra. WebAssembly SIMD support is required. The naturalness of neural singing is still evolving."
+  ],
+  "planet-help0": [
+    "Ένας πλανήτης. Κάθε ακροατής, μια διαφορετική μουσική εμπειρία.",
+    "One planet. A different musical experience for every listener."
+  ],
+  "planet-help1": [
+    "Φαντάσου δύο φίλους που πατούν Play την ίδια στιγμή, με την ίδια μηχανή, κανάλι, είδος, διάρκεια, ποιότητα και πηγή καταγραφών. Σε ένα συμβατικό διαδικτυακό ραδιόφωνο συντονίζονται στην ίδια μετάδοση. Εδώ κάθε συσκευή συνθέτει τοπικά το δικό της πρόγραμμα.",
+    "Imagine two friends pressing Play at the same instant, choosing the same engine, channel, genre, duration, quality and data source. On conventional internet radio they tune into the same broadcast. Here each device composes its own program locally."
+  ],
+  "planet-help2": [
+    "Κάθε συνεδρία παίρνει έναν αρχικό αριθμό, το seed. Η HARMONIA τον συνδυάζει με τις ψηφιακές υπογραφές των καταγραφών και το κανάλι. Χωριστές ακολουθίες επιλογών επηρεάζουν μουσική, στίχους, τίτλο, ενορχήστρωση, φωνές, θέμα και γεωμετρία μέσα στους κανόνες του είδους.",
+    "Each session has a starting number called a seed. HARMONIA combines it with the channel and fingerprints of the recordings. Separate sequences of choices influence music, lyrics, title, arrangement, voices, theme and geometry within the rules of the genre."
+  ],
+  "planet-help3": [
+    "Έτσι, ακόμη και με τα ίδια δεδομένα, συνήθως διαφέρουν οι μελωδίες και οι ενορχηστρώσεις και, στα τραγούδια, οι τίτλοι, οι στίχοι και τα ρεφρέν. Δεν υπάρχει κοινή λίστα τραγουδιών. Κάθε ακροατής έχει το δικό του προσωπικό ραδιόφωνο. Συμπτώσεις είναι δυνατές και η ίδια αποθηκευμένη συνταγή επιτρέπει επανάληψη της παρτιτούρας.",
+    "Even with identical data, melodies and arrangements usually differ. Songs can have different titles, words and choruses. There is no shared playlist. Each listener has a personal radio. Coincidences are possible, and a saved recipe lets you reproduce the same score."
+  ],
+  "mygaia-help0": [
+    "MY GAIA ∞ — Η προσωπική μουσική βιβλιοθήκη",
+    "MY GAIA ∞ — Your personal music library"
+  ],
+  "mygaia-help1": [
+    "Ενώ ακούς, άνοιξε MY GAIA και πάτησε ★ Αποθήκευση. Η συνταγή της σύνθεσης αποθηκεύεται στον browser της συσκευής σου. Διάλεξε ένα έργο στην Τοπική βιβλιοθήκη και πάτησε ▶ για επανάληψη. Μπορείς να το μετονομάσεις ή να το διαγράψεις. Το αστέρι στα αγαπημένα του player κρατά το κανάλι για γρήγορη πρόσβαση.",
+    "While listening, open MY GAIA and choose ★ Save. Your browser stores the composition recipe on your device. Choose a piece in Local library and press ▶ to replay it. You can rename or delete it. The player’s favorite star keeps a channel handy for quick access."
+  ],
+  "mygaia-help2": [
+    "Με JSON + Γεωμετρία κρατάς νότες, στίχους, γεωμετρία και διαθέσιμα στοιχεία προέλευσης, όπως σταθμούς, χρονικά παράθυρα, ψηφιακές υπογραφές και seed. Το MIDI αποδίδει τις οργανικές νότες κατά προσέγγιση. Το MusicXML περιέχει την κύρια μελωδία. Για ακρόαση εκτός εφαρμογής διάλεξε WAV, MP3, FLAC ή Ogg FLAC. Η εξαγωγή υπολογίζει εκ νέου το έργο και μπορεί να χρειαστεί χρόνο και μνήμη.",
+    "JSON + Geometry keeps notes, lyrics, geometry and available provenance, including stations, time windows, fingerprints and seed. MIDI approximates the instrumental notes. MusicXML contains the lead melody. Choose WAV, MP3, FLAC or Ogg FLAC for listening elsewhere. Rendering the piece again may take time and memory."
+  ],
+  "mygaia-help3": [
+    "Από την Εμφάνιση στίχων πάρε TXT ή LRC. Δώσε στο LRC το ίδιο βασικό όνομα με το αρχείο ήχου για συμβατό player. Η Κοινοποίηση, όπου υποστηρίζεται, περιλαμβάνει τη συνταγή JSON και το προσωπικό ρεφρέν σου. Έλεγξε το περιεχόμενο πριν το μοιραστείς.",
+    "Get TXT or LRC from Show Lyrics. Give the LRC and audio file matching base names for a compatible player. Share, where supported, includes the JSON recipe and your personal chorus. Check the content before sharing."
+  ],
+  "mygaia-help4": [
+    "Πάτησε Backup για αντίγραφο της βιβλιοθήκης σε JSON και Επαναφορά για εισαγωγή από αρχείο. Κράτησε αντίγραφο πριν αλλάξεις συσκευή ή καθαρίσεις τα δεδομένα του browser. Τα τραγούδια σου αποθηκεύονται τοπικά, χωρίς αντίγραφο στον server. Αν διαγράψεις τα δεδομένα του browser μπορεί να χαθούν.",
+    "Choose Backup for a JSON copy of the library and Restore to import a file. Back up before changing devices or clearing your browser data. Your songs are local, with no server copy. Clearing browser data can erase them."
+  ],
+  "education-help0": [
+    "Μουσική παιδεία — Η γνώση ανήκει σε όλους",
+    "Music education — Knowledge belongs to everyone"
+  ],
+  "education-help1": [
+    "Κύριος στόχος του έργου είναι η μουσική παιδεία, ιδιαίτερα των παιδιών. Κάθε παιδί αξίζει πρόσβαση στη μουσική γνώση, ανεξάρτητα από την οικονομική δυνατότητα της οικογένειάς του.",
+    "Music education, especially for children, is a central aim of this project. Every child deserves access to musical knowledge regardless of family income."
+  ],
+  "education-help2": [
+    "Δοκίμασε να τραγουδήσεις τρεις διαδοχικές νότες. Ποια είναι ψηλότερη; Μια κλίμακα οργανώνει φθόγγους σε σειρά. Όταν ακούς μαζί διαφορετικούς φθόγγους, παρατήρησε την αρμονία που σχηματίζουν οι συγχορδίες. Οι μουσικοί δρόμοι δίνουν ιδιαίτερο χρώμα στη μελωδία με χαρακτηριστικά διαστήματα και κινήσεις.",
+    "Try singing three successive notes. Which is highest? A scale orders pitches. When several pitches sound together, listen for chords and the harmony they create. Melodic modes, including Greek dromoi, use characteristic intervals and movements to give a tune its color."
+  ],
+  "education-help3": [
+    "Στο ζεϊμπέκικο μέτρησε εννέα όγδοα σε ομάδες 2 + 2 + 2 + 3. Χτύπα παλαμάκια στην αρχή κάθε ομάδας. Ξεχώρισε το όργανο που κρατά τον ρυθμό από εκείνο που παίζει τη μελωδία. Στο παιχνίδι παρατήρησε πώς τα διαστήματα γίνονται αποστάσεις και οι επαναλήψεις σχηματίζουν γεωμετρικά μοτίβα.",
+    "In zeibekiko count nine eighth notes grouped 2 + 2 + 2 + 3. Clap at the start of each group. Identify the instrument marking the beat and the one carrying the tune. In the game, notice how intervals become distances and repetitions form geometric patterns."
+  ],
+  "education-help4": [
+    "Οι σεισμογράφοι καταγράφουν την κίνηση του εδάφους. Η επεξεργασία σήματος μάς βοηθά να μετρήσουμε πώς αλλάζει η καταγραφή στον χρόνο και ποιες συχνότητες ξεχωρίζουν. Με την παρατήρηση, το παιχνίδι και το πείραμα συνδέουμε μουσική, μαθηματικά, γεωμετρία, σεισμολογία και φύση.",
+    "Seismographs record ground motion. Signal processing helps us measure how a recording changes over time and which frequencies stand out. Observation, play and experiments bring music, mathematics, geometry, seismology and nature together."
+  ],
+  "education-help5": [
+    "Ο ανοιχτός κώδικας προσκαλεί μουσικούς, εκπαιδευτικούς, προγραμματιστές και ερευνητές να μελετήσουν τη μουσική επιστήμη, να δοκιμάσουν νέες ιδέες και να δημιουργήσουν ακόμη φυσικότερη και εκφραστικότερη μουσική.",
+    "Open source invites musicians, teachers, programmers and researchers to explore the science of music, experiment with new ideas and create even more natural and expressive performances."
+  ],
+  "education-help6": [
+    "Η γνώση δεν λιγοστεύει όταν τη μοιραζόμαστε. Πολλαπλασιάζεται!",
+    "Knowledge grows when we share it. It multiplies!"
   ]
 }

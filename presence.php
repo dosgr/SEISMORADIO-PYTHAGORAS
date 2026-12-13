@@ -10,6 +10,7 @@ if(preg_match('/bot|crawler|spider/i',$_SERVER['HTTP_USER_AGENT']??''))fail(403)
 $x=json_decode(file_get_contents('php://input',false,null,0,513),true);
 foreach(['id','tab'] as $k)if(!is_string($x[$k]??null)||!preg_match('/^[0-9-]{15,48}$/D',$x[$k]))fail(400);
 $c=$x['channel']??null;
+if(is_string($c)&&str_starts_with($c,'harmonia:'))$c='atlas:'.substr($c,9);
 if(!is_string($c)||($c!==''&&!in_array($c,json_decode(file_get_contents(__DIR__.'/src/gaia/ids.json'),true),true)))fail(400);
 $dir=sys_get_temp_dir().'/pythagoras-'.hash('sha256',__DIR__.getmyuid());
 umask(0077);

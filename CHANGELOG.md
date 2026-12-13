@@ -1,3 +1,15 @@
+## 4.0.0 · 2026-12-13 · Official stable release · GAIA HARMONIA
+
+GAIA HARMONIA v4.0.0 · Continuous five-minute default after Play, local duration preference, six EL/EN help panels, unified credits, version metadata and refreshed offline cache. Composition, lyric and voice code unchanged from the private v4 build.
+
+POESIS and PHONI integrated into Harmonia. Added lyric timing, local fingerprints, personalized chorus and seven seed streams. Legacy recipes remain available. No new DOI.
+
+[Release notes · Σημειώσεις έκδοσης](RELEASE-NOTES.md) · [Integration](docs/INTEGRATION.md)
+
+## 4.0.0-preview · 2026-12-12 · Private review
+
+Opt-in Harmonia engine, long forms, local score library, exports, optional voice cache and widget selection. See docs/HARMONIA-en.md and docs/HARMONIA-el.md. Prior release entries follow.
+
 ## 3.0.0 · GAIA POLYPHONY · 2026-12-12
 
 - Bilingual player registration, query links and Media Session titles for 59 independent GAIA arrangements plus 27 experimental song arrangements. Same 36 Atlas choices and five Classic choices.
@@ -7,13 +19,7 @@
 - GAIA style layer, screen layouts, improved text-link affordance and shared offline build marker.
 - Sticker, eleven active embed views, builder and Web Component. Explicit embedding paths, frame policy, lazy loading, bilingual installation and test records.
 - On-device neural lyrics in Greek and English. Greek solo and English ensembles remain experimental. Physical-device testing and listening review are pending. See GAIA-EN.md and GAIA-EL.md in docs.
-### Ελληνικά
-
-- 59 νέες ενορχηστρώσεις και 27 AI Songs Experimental με τοπική σύνθεση, δίπλα στις 41 προηγούμενες επιλογές.
-- Χωριστή μίξη στη Grand, εννέα αποσπάσματα πεδίου, 12 τύποι widget, MY GAIA, αγαπημένα, πρόσφατα, ενδείξεις παρουσίας και φίλτρα κατάταξης.
-- [Αποτελέσματα και περιορισμοί](QA/QA-EL-EN.md)
-
-### Previous releases · Παλαιότερες εκδόσεις
+- Original records follow.
 
 ## 2.0.0 — 2026-12-09
 

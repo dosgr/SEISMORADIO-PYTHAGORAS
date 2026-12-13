@@ -1,3 +1,59 @@
+# SEISMORADIO PYTHAGORAS ∞ — GAIA HARMONIA v4.0.0 — Natural Music Engine
+
+[v4.0.0](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v4.0.0) · [Ελληνικά](https://pythagoras.dos.gr/) · [English](https://pythagoras.dos.gr/en/) · [README EL](README.el.md) · [README EN](README.md)
+
+[Guide / Οδηγίες](docs/HARMONIA-el.md) · [cPanel](INSTALL-cPanel.el.md) · [Developers / SDK](docs/INTEGRATION.md) · [AI agents](docs/AGENTS-EL.md) · [Credits / Άδειες](CREDITS.md) · [Science](GAIA-SCIENCE.md) · [History](CHANGELOG.md)
+
+Η Γη εμπνέει.  
+Η ΑΡΜΟΝΙΑ συνθέτει.  
+Η ΠΟΙΗΣΙΣ γράφει.  
+Η τεχνητή νοημοσύνη τραγουδά.  
+Η γεωμετρία ζωντανεύει.
+
+## Από την κίνηση του εδάφους σε ένα ολοκληρωμένο έργο
+
+Επίλεξε **GAIA HARMONIA ∞**, άνοιξε το Relaxing Ambient και πάτησε Play. Αναγνώρισε το αρχικό θέμα όταν επιστρέψει με διαφορετικό ρυθμό, αρμονία ή ενορχήστρωση. Έπειτα δοκίμασε ένα ελληνικό τραγούδι και άνοιξε την εμφάνιση στίχων.
+
+Δύο ακροατές που επιλέγουν το ίδιο κανάλι την ίδια στιγμή συνήθως ακούν διαφορετικά έργα. Κάθε συσκευή συνδυάζει χαρακτηριστικά πραγματικών σεισμικών καταγραφών με ανεξάρτητο seed και μουσικούς κανόνες. Ο server παρέχει δεδομένα και αρχεία. Η σύνθεση, η στιχουργική και η παραγωγή φωνής εκτελούνται τοπικά. Οι συνδυασμοί μπορούν να επαναληφθούν και μια αποθηκευμένη συνταγή επιτρέπει επανάληψη του έργου. Η καλλιτεχνική ηχοποίηση δεν προβλέπει σεισμούς.
+
+- **127 επιλογές σε τρεις ανεξάρτητες μηχανές.** Η Classic Engine v2 διατηρεί τις πέντε αρχικές επιλογές. Η Infinite Orchestra v3 αναπτύσσει τη μουσική φράση προς φράση. Η GAIA HARMONIA ∞ σχεδιάζει ολόκληρη τη φόρμα από την εισαγωγή μέχρι την κατάληξη. Οι δύο νεότερες μηχανές μοιράζονται κατάλογο 122 καναλιών.
+- **Natural Music Engine.** Διάλεξε 3, 5, 10 ή 15 λεπτά. Η προεπιλογή **∞ · 5 min** ξεκινά διαδοχικά πεντάλεπτα έργα με ένα Play. Ο browser θυμάται την προτίμησή σου ανά εγκατάσταση.
+- **GAIA POESIS ∞ — Intelligent Lyrics Engine.** Η μηχανή συνδυάζει πρωτότυπες εικόνες, λέξεις και στάδια αφήγησης με κανόνες, σε 200 θεματολογίες και 27 στιχουργικά προφίλ. Δημιουργεί τίτλους, κουπλέ, ρεφρέν και γέφυρες, με ομοιοκαταληξίες AABB, ABAB, ABBA ή ελεύθερο στίχο. Παρακολούθησε τους συγχρονισμένους στίχους, γράψε δικό σου τετράστιχο ρεφρέν και αποθήκευσε TXT ή LRC. Δεν απαιτείται γλωσσικό μοντέλο.
+- **GAIA PHONI ∞ — Vocal Engine.** Οι συλλαβές ακολουθούν τις νότες με τονισμό, παύσεις, legato και vibrato. Οι 11 ελληνικές ενορχηστρώσεις χρησιμοποιούν μία προσαρμοσμένη φωνή Piper. Οι 16 αγγλικές αξιοποιούν τέσσερα προφίλ Kokoro με επιλογές πολυφωνίας. Τα ηχογραφημένα φωνήεντα της χορωδίας είναι χωριστή πηγή. Η νευρωνική ερμηνεία βασίζεται σε μοντέλα ομιλίας και παραμένει πειραματική. Η άρθρωση και η φυσικότητα ποικίλλουν. Η πρώτη λήψη και η σύνθεση απαιτούν χρόνο και μνήμη. Επίλεξε **Αναμονή για όλες τις φωνές** πριν το Play για να μη χαθούν πρώτες φράσεις κατά τη σταδιακή παραγωγή. Αν αποτύχει η σύνθεση φωνής, η συνοδεία μπορεί να συνεχιστεί.
+- **MY GAIA ∞.** Αποθήκευσε τοπικά τη συνταγή, άκουσέ την ξανά και κράτησε αντίγραφο πριν διαγράψεις δεδομένα του browser. Εξαγωγές σε JSON με προέλευση, οργανικό MIDI, MusicXML κύριας μελωδίας, WAV, MP3, FLAC και Ogg FLAC. Για ακρόαση εκτός σύνδεσης προετοίμασε χωριστά την εφαρμογή και τις προαιρετικές φωνές. Οι νευρωνικές φωνές απαιτούν WebAssembly SIMD.
+- **Μουσική παιδεία.** Ακολούθησε τις νότες στα γεωμετρικά σχήματα, μέτρησε τον ρυθμό και σύγκρινε κλίμακες, δρόμους και όργανα. Μαθητές και εκπαιδευτικοί μπορούν να ανακαλύψουν πώς ένα σήμα επηρεάζει μια μουσική απόφαση. Δωρεάν για όλους, χωρίς διαφημίσεις, συνδρομές ή υποχρεωτική εγγραφή.
+
+## Downloads · Λήψεις
+
+- **Final-cPanel-Install.tar.gz** — HTTPS, Apache, PHP 8.1+ 64-bit. Verify SHA256SUMS, back up, then extract in an empty directory. Ελέγξτε το SHA-256, κρατήστε αντίγραφο και αποσυμπιέστε σε άδειο φάκελο.
+- **Final-Source.tar.gz** — complete approved source and test materials. Keep outside the web root. Ο πλήρης εγκεκριμένος κώδικας παραμένει αυτούσιος. The Git tag updates publication documentation and the corresponding offline manifest. Private-test labels inside the unchanged downloads record their provenance.
+- **Listening-EL-EN.zip** — 15 five-minute tracks, 14 TXT/LRC pairs, scores and four short vocal comparisons. A is the earlier reference, B is PHONI. Το 14 είναι χορωδία χωρίς λέξεις. Στο Α/Β οι προηγούμενες φωνές ακούγονται μόνο ως μέτρο σύγκρισης.
+- **Guide, QA, comparison CSV, screenshots, SHA256SUMS** — bilingual instructions, test boundaries, file hashes and 36 captures. Οδηγίες, δοκιμές, σύγκριση αρχείων και εικόνες οθόνης.
+
+Software and documentation licences do not automatically clear every use of a recording. Διατηρήστε τις επιμέρους άδειες και τις αναφορές των ηχητικών πηγών και μοντέλων.
+
+[Credits · Αναφορές](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/blob/v4.0.0/CREDITS.md) · [VocalSet · Wilkins, Seetharaman, Wahl & Pardo · CC BY 4.0](https://doi.org/10.5281/zenodo.1442513) · [Models · Μοντέλα](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/blob/v4.0.0/docs/GAIA-MODELS.md)
+
+## Citation · Επιστημονικές αναφορές
+
+Cite **Lykourgos Kekempanos (2026), SEISMORADIO PYTHAGORAS ∞ — GAIA HARMONIA v4.0.0**, GitHub tag v4.0.0. No version DOI or SWHID is assigned here. Για τη v4 χρησιμοποιήστε το tag του GitHub. Οι προηγούμενες αρχειακές εκδόσεις διατηρούν τα δικά τους αναγνωριστικά.
+
+[Series / Σειρά](https://doi.org/10.5281/zenodo.24962170) · [v3.0.0-archive.1](https://doi.org/10.5281/zenodo.25126584) · [v2.0.0-archive.1](https://doi.org/10.5281/zenodo.25023556)
+
+**One Planet. Infinite Stories. Infinite Songs. ∞**
+
+Original concept, design and development by Lykourgos Kekempanos (Λυκ).
+
+**Created in Greece. Open to the world. Powered by dOs.Gr.**
+
+(ↄ) Copyleft 2026–2027 • Λυκούργος Κεκεμπάνος (Λυκ)  
+AGPL v3 · CC BY-SA 4.0  
+[dOs.Gr — Research, Innovation & Open Source](https://dos.gr/)
+
+
+<details>
+<summary>GAIA POLYPHONY v3 · Historical record / Ιστορικό</summary>
+
 # SEISMORADIO PYTHAGORAS ∞ v3.0.0 — GAIA POLYPHONY
 
 2026-12-12 · [Ελληνικά](https://pythagoras.dos.gr/) · [English](https://pythagoras.dos.gr/en/)
@@ -139,3 +195,6 @@ Kekempanos, L. (2026). *SEISMORADIO PYTHAGORAS ∞ – Σεισμοράδιο Π
   url = {https://doi.org/10.5281/zenodo.25126584}
 }
 ```
+
+
+</details>
