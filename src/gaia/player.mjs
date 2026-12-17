@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import {EarthAudio as Original} from '../audio.js?v=2.0.2'
 // Engine selection and playback stay in the shared player. A private score queue is used only in GAIA.
+import {adjust,speed} from '../genesis/select.mjs'
 export class EarthAudio extends Original{
  async loadBank(channel,signal){
   const profile=this.gaiaChoice?.()
@@ -38,7 +39,7 @@ export class EarthAudio extends Original{
    const inputs=this.rows.map(({id,normal,sha256,windowStart})=>({id,normal,sha256,windowStart}))
    const cycle=this.director?.take(before.phrase,this.queue.length===0)
    if(cycle===false)break
-   const phrase=this.gaiaScore.compose(profile,inputs,before.phrase,this.initialSeed,this.program,cycle)
+   const phrase=adjust(this.gaiaScore.compose(profile,inputs,before.phrase,this.initialSeed,this.program,cycle),speed())
    const end=start+phrase.duration,after={...before,phrase:before.phrase+1}
    this.queue.push({before,after,start,end,phrase,inputs,records:this.rows,algorithm:'gaia-3',clips:cycle?.clips[phrase.line]})
    before=after;start=end

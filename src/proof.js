@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+import {arrangeProgram,replayTempo} from './genesis/performance.mjs';
 import {analyze,decode,encode,sha} from './seismic.js';
 import {generateBar,VERSION} from './score.js';
 import {generatePhrase,version} from './phrase-score.mjs';
@@ -44,7 +45,9 @@ export async function verifyProof(proof) {
       return {id:record.id,normal:record.normal,sha256:record.sha256,...(phrases?{windowStart:record.windowStart}:{})};
     });
     const expected=phrases?phraseGenerator(frame.before,actual).phrase:generateBar(frame.before,actual).bar;
-    if(JSON.stringify(expected)!==JSON.stringify(phrases?frame.phrase:frame.bar)) throw Error('score');
+    let played=expected;
+    if(phrases&&frame.performance)played=replayTempo(expected,frame.performance,proof.algorithm===version);
+    if(JSON.stringify(played)!==JSON.stringify(phrases?frame.phrase:frame.bar)) throw Error('score');
   }
   return proof.frames.length;
 }

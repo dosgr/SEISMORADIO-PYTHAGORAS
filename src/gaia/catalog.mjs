@@ -34,3 +34,9 @@ styles.forEach((slug,i)=>{
  const label=language.toUpperCase()+' · '
  catalog[id]={id,group:'songs',i,language,base:i<5?'bouzouki':i<10?'traditional':i===24?'ambient':'symphony',el:label+(greek[i]||names[i]),en:label+names[i]}
 })
+groups.christmas='Christmas ∞'
+add('christmas','christmas-traditional christmas-symphony christmas-jazz christmas-ambient christmas-songs',
+ 'Παραδοσιακά Χριστούγεννα|Χριστουγεννιάτικη Συμφωνία|Χριστουγεννιάτικη Τζαζ|Χριστουγεννιάτικη Ατμόσφαιρα|Χριστουγεννιάτικα Τραγούδια AI',
+ 'Traditional Christmas|Christmas Symphony|Christmas Jazz|Christmas Ambient|Christmas AI Songs',
+ 'chimes symphony jazz ambient symphony')
+Object.assign(catalog['gaia-christmas-songs'],{category:'christmas',group:'songs',i:11,festive:true, get language(){return globalThis.document?.documentElement?.lang==='en'?'en':'el'}})

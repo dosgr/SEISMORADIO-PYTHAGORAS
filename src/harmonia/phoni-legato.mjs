@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Pitch-synchronous overlap-add. Leave noise, breaths and unvoiced consonants in place.
-export function legato(x,rate,contour){
+export function legato(x,rate,contour,warp=1){
  const y=new Float32Array(x.length),w=new Float32Array(x.length)
  const hop=Math.round(rate*.006),lo=Math.floor(rate/420),hi=Math.ceil(rate/115)
  const frames=[]
@@ -51,7 +51,7 @@ export function legato(x,rate,contour){
    const j=at+k
    if(j<0||j>=x.length)continue
    const h=.5+.5*Math.cos(Math.PI*k/width)
-   y[j]+=h*(frame.confidence*(x[mark+k]||0)+(1-frame.confidence)*x[j]);w[j]+=h
+   y[j]+=h*(frame.confidence*(x[mark+Math.round(warp*k)]||0)+(1-frame.confidence)*x[j]);w[j]+=h
   }
   cursor+=step
  }

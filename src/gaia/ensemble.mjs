@@ -22,6 +22,7 @@ const fields=new Map()
 export async function prepare(c,profile,clips){
  const tasks=[]
  if(clips)for(const id of clips)if(!fields.has(id))tasks.push(fetch(new URL('field/'+id+'.wav',import.meta.url)).then(r=>r.arrayBuffer()).then(b=>c.decodeAudioData(b)).then(b=>fields.set(id,b)))
+ if(profile.id==='gaia-christmas-symphony')profile={...profile,group:'voices',i:9}
  if(['voices','grand'].includes(profile.group)){
   roots??=await fetch(url('roots.json')).then(r=>r.json())
   for(const name of casts[profile.group==='grand'?9:profile.i].split(' '))for(const vowel of 'aou')tasks.push(load(c,name+'-'+vowel))
@@ -42,6 +43,10 @@ export async function play(a,frame,profile,levels,valid){
  const c=a.context,layer=a.layer,{start,end,phrase,before}=frame
  const notes=phrase.notes.filter(n=>Number.isFinite(n.pitch)&&n.instrument!=='drums'&&!n.cue)
  if(!notes.length||!valid())return
+ if(profile.id==='gaia-christmas-symphony'){
+   if(phrase.index%4===0)return
+   profile={...profile,group:'voices',i:9}
+ }
  const index=profile.i,mixed=profile.group==='grand',turn=before.phrase||0
  let seed=(parseInt(frame.inputs[0].sha256.slice(0,8),16)^turn^(index*373))>>>0
  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)

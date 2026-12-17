@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Original half-lines. Each unit contains three syllables and their phone timing boundaries.
+import {carol,winterLex} from '../genesis/carols.mjs'
+import {scan} from '../harmonia/poesis.mjs'
 const banks={
  en:[
  ['The old stones|ðɪ ˈOld stOnz','The white sails|ðə wIt sAlz','The blue hills|ðə blu hɪlz','Our two hands|ɑɹ tu hændz'],
@@ -59,6 +61,13 @@ export function song(seed,lang,nativeSolo=false,d=null){
    else if(i===4)voices=lead[1]==='m'?[lead,'af_heart']:[lead,'bm_george']
   }
   lines.push({text:a+' '+b,words:[a,b],syllables,voices:nativeSolo&&lang==='el'?['el_solo']:voices})
+ }
+ if(d?.festive){
+  const {out,hook}=carol(seed,lang)
+  for(const [i,text] of [...out.slice(0,4),...hook,...out.slice(4,8)].entries()){
+   const sy=scan(text,lang,winterLex)
+   lines[i]={...lines[i],text,words:text.split(' '),syllables:sy.map((x,j)=>({...x,note:key+scale[j===sy.length-1?0:orders[(i+variant)%8][j%6]],beats:3.1/sy.length}))}
+  }
  }
  return {seed,key,scale,lines,lang,bpm}
 }

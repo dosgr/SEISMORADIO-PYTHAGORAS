@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-const BUILD='harmonia-400-ui2';
+const BUILD='genesis-500-controls1';
 const scope=new URL(self.registration.scope);
 const prefix='atlas-offline:'+encodeURIComponent(scope.href)+':';
 const marker=new URL('offline-active',scope);
@@ -11,7 +11,19 @@ self.addEventListener('fetch',event=>{
   const path=url.pathname.slice(scope.pathname.length);
   if(/^(rank|api)\//.test(path)||path==='build.json'||path==='sw.js'||path==='offline-manifest.json')return;
   event.respondWith((async()=>{
-    if(path.startsWith('src/gaia/neural/')){const hit=await caches.match(request,{cacheName:'harmonia-voices-4:'+scope.href});if(hit)return hit;}
+    if(path.startsWith('src/gaia/neural/')){const hit=await caches.match(request,{cacheName:'harmonia-voices-4:'+scope.href});if(hit)return hit;
+      if(/\/(ort-wasm-simd-threaded\.(mjs|wasm)|ort\.wasm\.min\.mjs)$/.test(path)){
+       const c=await caches.open(prefix+'ort-1.22');const saved=await c.match(request)
+       if(saved)return saved
+       const r=await fetch(request)
+       if(r.ok){const m=await (await fetch(new URL('harmonia-voices.json',scope))).json()
+        const f=m.find(x=>x.path===path)
+        const sum=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await r.clone().arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('')
+        if(f&&f.sha256===sum)await c.put(request,r.clone()).catch(()=>{})
+       }
+       return r
+      }
+    }
     const control=await caches.open(prefix+'control');
     const active=await control.match(marker);
     if(!active)return fetch(request);

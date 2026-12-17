@@ -1,3 +1,4 @@
+import {tree} from "../genesis/tree.mjs"
 // SPDX-License-Identifier: AGPL-3.0-only
 import {atlasChannels} from '../orchestra/atlas-catalog.mjs';
 import {difficulties,extract,grade,levelOf,makePuzzle,modes,pitch,structure} from './model.mjs';
@@ -247,11 +248,14 @@ export function mountVoyage({audio,by,word,scope,getSeeds,restart,getSource,setM
     if(!store(saveKey,{seeds:getSeeds(),before:f.before,algorithm:f.algorithm,source:getSource(),difficulty:difficulty(),level:level.value,mode:mode()}))userWords('saveFailed');
     syncSave();
   }
+  let revision=0;
   function draw() {
     if(document.hidden||scene==='radio')return;
     const now=time();
     const audible=audio.playing&&audio.produced.find(f=>f.start<=now&&f.end>now&&f.generation===audio.generation);
-    if(audible&&audible!==frame){
+    if(audible&&(audible!==frame||revision!==(audible.revision||0))){
+      if(audible===frame)models.delete(audible);
+      revision=audible.revision||0;
       frame=audible;model=artModel(frame);const family=atlasChannels[frame.phrase.genre]?.legacy??activeChannel();
       layer={shape:structure(model,family,getSeeds()[1]),rotation:0,id:frame.generation+':'+model.index,
         score:{algorithm:frame.algorithm,index:model.index,sources:model.sources,meter:model.meter,tonic:model.tonic,scoreSeed:getSeeds()[0],artSeed:getSeeds()[1],source:getSource()}};
@@ -265,7 +269,15 @@ export function mountVoyage({audio,by,word,scope,getSeeds,restart,getSource,setM
     const active=[...new Set(playingNotes.filter(n=>n.instrument!=='drums').map(n=>pitch(n.pitch)))];
     const stack=scene==='creation'&&layers.length?layers:[layer];
     const key=stack.map(l=>l.id+'/'+l.rotation).join(',')+'|'+active.join(',')+'|'+quality.value;
-    if(key!==artKey) {
+    const holiday=String(audio.gaiaChoice?.()?.id||'').startsWith('gaia-christmas-')&&String(frame.phrase.gaia||'').startsWith('gaia-christmas-')&&['world','autopilot'].includes(scene)
+    if(holiday){
+      const fingerprint=parseInt(frame.inputs?.[0]?.sha256?.slice(0,8)||'0',16)
+      const seed=(audio.initialSeed^fingerprint)>>>0
+      tree(canvas,frame,audible?now:frame.start,seed,reduce.checked,quality.value==='low')
+      artKey='christmas'
+      heading.textContent='GAIA CHRISTMAS ∞'
+      caption.textContent=document.documentElement.lang==='el'?'Η Γη φωτίζει τα Χριστούγεννα':'The Earth Lights Up Christmas'
+    }else if(key!==artKey) {
       canvas.innerHTML=image(stack,active,quality.value!=='low',scene==='creation'&&stack.length>1);artKey=key;
       const family=stack.at(-1).shape.family;heading.textContent=palettes[family][document.documentElement.lang==='en'?4:3];
       caption.textContent=`${atlasChannels[activeChannel()]?.[document.documentElement.lang]??word(family)} · ${model.meter.join('+')}`;

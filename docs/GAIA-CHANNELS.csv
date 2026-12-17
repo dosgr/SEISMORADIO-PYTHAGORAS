@@ -126,3 +126,8 @@ atlas,gaia-song-epic,songs,EN · Epic · Experimental,EN · Epic · Experimental
 atlas,gaia-song-ambient,songs,EN · Ambient · Experimental,EN · Ambient · Experimental,ambient,gaia-song-ambient,63,1+1+1+1,lyd,glass orbit strings
 atlas,gaia-song-electronic,songs,EN · Electronic · Experimental,EN · Electronic · Experimental,symphony,gaia-song-electronic,95,1+1+1+1,phr,pluck glass bass drums
 atlas,gaia-song-world,songs,EN · World Music · Experimental,EN · World Music · Experimental,symphony,gaia-song-world,152,3+3+2,mix,flogera kalimba laouto drums
+atlas,gaia-christmas-traditional,christmas,Παραδοσιακά Χριστούγεννα,Traditional Christmas,chimes,gaia-christmas-traditional,116,3+3,ion,celesta harp pizzicato
+atlas,gaia-christmas-symphony,christmas,Χριστουγεννιάτικη Συμφωνία,Christmas Symphony,symphony,gaia-christmas-symphony,90,2+2,ion,violin harp cello horn strings
+atlas,gaia-christmas-jazz,christmas,Χριστουγεννιάτικη Τζαζ,Christmas Jazz,jazz,gaia-christmas-jazz,134,2+2,mix,winterSax piano bass drums
+atlas,gaia-christmas-ambient,christmas,Χριστουγεννιάτικη Ατμόσφαιρα,Christmas Ambient,ambient,gaia-christmas-ambient,54,3+3,lyd,glassBell harp strings
+atlas,gaia-christmas-songs,christmas,Χριστουγεννιάτικα Τραγούδια AI,Christmas AI Songs,symphony,gaia-christmas-songs,92,1+1+1+1,ion,celesta piano bass drums

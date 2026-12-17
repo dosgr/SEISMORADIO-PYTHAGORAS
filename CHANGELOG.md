@@ -1,3 +1,21 @@
+## 5.0.0 · 2026-12-17 · GAIA GENESIS ∞ · genesis-500-controls1
+
+### Ελληνικά
+
+- Τα πέντε χριστουγεννιάτικα κανάλια αυξάνουν τον κατάλογο από 127 σε 132. Το γεωμετρικό δέντρο συνοδεύει τις νέες ενορχηστρώσεις. Ενημερώθηκαν αναγνωριστικά για MY GAIA και στατιστικά.
+- Οι τρεις μηχανές διατηρούν 259 διαθέσιμες διαδρομές συνολικά. Νέα παρτιτούρα με RANDOM στο ίδιο κανάλι, παραλλαγές από σεισμικά χαρακτηριστικά και τοπική τυχαιότητα, ομαλή μετάβαση στο επόμενο διαθέσιμο μουσικό τμήμα.
+- 14 επιλογές για τραγούδι, μεταξύ τους Iris, υβριδικές φωνές, ντουέτο, χορωδία και CHiAKi. Βελτιώσεις στην επεξεργασία μεμονωμένων ελληνικών γραμμάτων και στην άρθρωση.
+- Νέα προφίλ με BOOST +20% ενεργό και Tempo +4. Τοπικές προτιμήσεις, εξομάλυνση 22 ms και ανεξάρτητη Ταχύτητα φωνής AI από −4 έως +4 ανά 0,5. Οι ήδη προγραμματισμένοι ήχοι ολοκληρώνονται.
+- Διορθώθηκε η διάταξη του τίτλου σε πλάτος tablet και ανανεώθηκε η ταυτότητα offline cache. Τα Controls αλλάζουν 14 αρχεία και προσθέτουν ένα στην προηγούμενη υποψήφια έκδοση. Η αύξηση στο συμπιεσμένο πακέτο είναι 2.207 bytes.
+
+### English
+
+- Five Christmas stations bring the catalogue from 127 to 132. Live geometry adds the tree for the seasonal arrangements. Statistics and MY GAIA recognize the new IDs.
+- The three engines expose 259 playback routes. RANDOM creates a new score on the same station. Seismic features and device entropy add variation. Arrangement changes respect queued music.
+- Fourteen singing choices include Iris, hybrids, duet, choir and CHiAKi. Revised handling of isolated Greek letters and articulation.
+- Fresh profiles enable BOOST +20% and Tempo +4. Controls feature local preferences, 22 ms gain smoothing and independent AI Voice Tempo from −4 to +4 in half steps. Queued audio finishes before phrase changes.
+- Adjusted the title at tablet widths and updated the offline cache identity. Compared with the preceding candidate, Controls changes 14 files and adds one, increasing the compressed installation by 2,207 bytes.
+
 ## 4.0.0 · 2026-12-13 · Official stable release · GAIA HARMONIA
 
 GAIA HARMONIA v4.0.0 · Continuous five-minute default after Play, local duration preference, six EL/EN help panels, unified credits, version metadata and refreshed offline cache. Composition, lyric and voice code unchanged from the private v4 build.

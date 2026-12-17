@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Original composition engine • Lykourgos Kekempanos (Λυκ) • DOS.GR
 import {split,random,poem,timeline} from './poesis.mjs'
+import {arrangeProgram} from '../genesis/performance.mjs'
 import {catalog} from '../gaia/catalog.mjs'
 import {design,field,songDesign} from '../gaia/score.mjs'
 import {song} from '../gaia/lyrics.mjs'
@@ -15,7 +16,7 @@ const home={
 const sum=a=>a.reduce((x,y)=>x+y,0)
 const mod=(a,b)=>(a%b+b)%b
 const seq=s=>[...s].map(Number)
-export function plan({id,rows,seed,seconds=300,q=1,language='',program='original',edition,theme=-1,attempt=0,custom}){
+export function plan({id,rows,seed,seconds=300,q=1,language='',program='original',edition,theme=-1,attempt=0,speed=1,custom}){
  if(!ids.includes(id)||!rows.length||![180,300,600,900].includes(seconds)||![0,1,2,3].includes(q))throw Error('Invalid score')
  const p=catalog[id],a=atlasChannels[id],d=p&&design(p),group=p?.group
  const avg=k=>sum(rows.map(r=>r.normal[k]??.5))/rows.length
@@ -27,7 +28,7 @@ export function plan({id,rows,seed,seconds=300,q=1,language='',program='original
  let s=key
  const orchestra=modern&&random(streams.orchestra),geo=modern&&random(streams.geometry)
  const draw=modern?random(key):n=>((s=(Math.imul(s,1664525)+1013904223)>>>0)>>>8)%n
- const grand=group==='grand',lang=p?.language||(grand?language:'')
+ const grand=group==='grand',lang=(p?.festive&&language)||p?.language||(grand?language:'')
  const jazz=/jazz|blues/.test(id),rock=id==='rock'||d?.drive,folk=/bouzouki|traditional|greekFolk/.test(id)||group==='songs'&&p.i<10
  const calm=a?.category==='relax'||/^(ambient|space|sleep|meditation|earth|chimes)$/.test(id)||group==='nature'||id.endsWith('-ambient')
  const orchestral=grand||/symphony|chamber|classical|cinematic|opera/.test(id)
@@ -37,18 +38,21 @@ export function plan({id,rows,seed,seconds=300,q=1,language='',program='original
  const [lead,keys,low,other]=parts
  const groups=d?.groups||a?.meters?.[draw(a.meters.length)]||(id==='traditional'?[3,2,2]:[1,1,1,1])
  const rate=d?.bpm||(a?.bpm?(a.bpm[0]+a.bpm[1])/2:id==='traditional'?165:calm?58:orchestral?86:100)
+ if(!Number.isFinite(speed)||speed<.8||speed>2)throw Error("Tempo")
  const bpm=rate*(.93+.14*pulse)*({sleep:.78,meditation:.87,wind:1.07}[program]||1)
- const count=Math.max(modern&&lang?22:16,Math.round(seconds*bpm/60/sum(groups)/2))
- const unit=seconds/count,bar=unit/2,tempo=sum(groups)*60/bar
+ const count=Math.max(modern&&lang?custom?.lines&&!custom.complete?Math.max(22,custom.lines.length+4):({180:custom?25:22,300:custom?28:22,600:custom?40:22,900:custom?56:22}[seconds])+({180:2,300:2,600:3,900:5}[seconds])*Math.max(0,(custom?.lines?.length||0)-4):16,Math.round(seconds*bpm/60/sum(groups)/2))
+ const spanSeconds=custom?Math.max(seconds,count*2.9):seconds
+ const unit=spanSeconds/count,bar=unit/2,tempo=sum(groups)*60/bar
  const set=a?.sets?.[(draw(a.sets.length)+Math.floor(3*colour))%a.sets.length]
  const scale=pitchSets[set]?.map(x=>x/100)??modes[d?.scale??(folk?'hij':colour>.52?'lyd':'aeo')]
- const tonic=55+draw(7),path=d?.path||seq(jazz?id==='blues'?'000033004300':'14250340':rock?'05360354':calm?'00553320':folk?'01403040':'05231440')
+ const tonic=55+draw(7),path=d?.path?.slice()||seq(jazz?id==='blues'?'000033004300':'14250340':rock?'05360354':calm?'00553320':folk?'01403040':'05231440')
+ if(modern&&path.length>3){const j=1+draw(path.length-2);path[j]=(path[j]+1+Math.floor(4*energy)+draw(2))%7}
  const motif=d?.motif?.slice()||seq(['02453210','04235642','21024532','02467542'][draw(4)])
  motif[1]=Math.min(5,draw(3)+Math.round(direction*2));motif[5]=3+draw(4)
  if(modern)motif[3]=2+geo(4)
  const answer=motif.map((_,i)=>Math.max(-1,5-motif[7-i]))
  if(modern&&(!Number.isInteger(theme)||theme< -1||theme>=200))throw Error('Theme')
- const vocal=lang&&modern?poem({streams,lang,index:grand?(lang==='el'?1:22):p.i,seconds,unit,energy,pulse,colour,direction,theme,custom,tonic,scale,motif}):lang?song(key,lang,lang==='el',p&&songDesign(p)):null
+ const vocal=lang&&modern?poem({festive:p?.festive,streams,lang,index:p?.festive&&lang==='el'?1:grand?(lang==='el'?1:22):p.i,seconds,unit,energy,pulse,colour,direction,theme,custom,tonic,scale,motif}):lang?song(key,lang,lang==='el',p&&songDesign(p)):null
  const grid=modern&&vocal?timeline(vocal,count,pulse):null
  if(vocal&&!modern)for(const [i,line] of vocal.lines.entries())for(const [j,x] of line.syllables.entries()){
    x.note+=tonic-vocal.key
@@ -61,7 +65,7 @@ export function plan({id,rows,seed,seconds=300,q=1,language='',program='original
  const sections=shape.split(' '),frames=[]
  let verse=0,chorus=0,previous=0
  const bend=(direction-.5)*.11
- const boundaries=Array.from({length:count+1},(_,i)=>seconds*(i/count+bend*Math.sin(2*Math.PI*i/count)/Math.PI))
+ const boundaries=Array.from({length:count+1},(_,i)=>spanSeconds*(i/count+bend*Math.sin(2*Math.PI*i/count)/Math.PI))
  for(let i=0;i<count;i++){
   const u=i/count,ix=Math.floor(u*sections.length),section=grid?.[i].section??sections[ix],pos=grid?.[i].pos??i-Math.ceil(ix*count/sections.length)
   const intro=section==='intro',last=i===count-1,returning=u>.78,peak=section==='refrain',solo=section==='solo',bridge=section==='bridge'
@@ -123,13 +127,21 @@ export function plan({id,rows,seed,seconds=300,q=1,language='',program='original
     while(x-previous>5)x-=scale.length
     while(previous-x>5)x+=scale.length
     x=last?0:Math.max(-2,Math.min(9,x));previous=x
-    const swing=jazz&&j%2?.28:0
+    const swing=jazz&&j%2?.28:modern&&j%2?.018*(streams.music%6):0
     const time=t+(j+swing)*b/steps+(j?Math.sin(j/steps*Math.PI)*(intro&&folk?.084:.013):.009)
     const ins=m&&pos%3===2&&q?keys:lead
     const len=last?b*1.56:b/steps*(j===steps-1?.69:calm?1.04:rock?.63:.94)
     if(folk&&q&&j&&len>.38&&draw(5)===0)add(ins,'grace',degree(x-1),time-.069,.067,46,-.19)
     add(ins,'lead',degree(x)+(peak&&q>=2&&pos%3===1?12:0),time,len,(line>=0?36:joint(calm,solo))+(j?0:7)+draw(7),-.22,{articulation:folk&&len>.76?'tremolo':'normal'})
     if(q>=2&&orchestral&&j%2&&!intro&&line<0)add(keys,'answer',degree(4-x),time+.025,len*.8,44,.3)
+   }
+  }
+  if(id.startsWith('gaia-christmas-')){
+   for(let j=0;j<(calm?1:2);j++){
+    const x=(i+j+Math.floor(pulse*6))%5
+    add(j?'bronze':'glassBell','star',degree(x)+12,b*j,b*.68,j?39:51,.46-j*.92)
+    if(orchestral&&!lang){add('strings','texture',degree(x),b*j,b*.96,43,-.35);if(q<2)add('horn','answer',degree(x-2),b*j+.04,b*.76,42,.35)}
+    if(id.endsWith('traditional'))for(let h=1;h<=3;h++)add('woodBell','chime',degree(x+h)+12,b*j+h*beat,b*.12,34,-.4+.22*h)
    }
   }
   const clips=field[id]
@@ -140,11 +152,19 @@ export function plan({id,rows,seed,seconds=300,q=1,language='',program='original
   if(group==='nature'||grand)add('soundscape','texture',48,0,duration,32,0,{cue:true,scene:id})
   if(group==='voices'||grand)for(const n of notes.filter(n=>n.role==='lead'))add('voices','colour',n.pitch,n.time,n.duration+.3,63,0,{cue:true})
   notes.sort((a,b)=>a.time-b.time)
-  frames.push({genre:p?.base||id,lead,arrangement:id,gaia:p?.id,program,tonic,index:i,duration,sources:rows.map(r=>r.id),notes,degreeCents:scale.map(x=>100*x),
-   mapping:{energy,colour,pulse,direction},plan:[0,1].map(()=>({bpm:+(tempo*unit/duration).toFixed(2),beatGroups:groups,duration:b})),section,line,lyric:vocal?.lines[line]?.text,clip:clips?.[i%clips.length],offset:boundaries[i]})
+  frames.push(arrangeProgram({genre:p?.base||id,lead,arrangement:id,gaia:p?.id,program,tonic,index:i,duration,sources:rows.map(r=>r.id),notes,degreeCents:scale.map(x=>100*x),
+   mapping:{energy,colour,pulse,direction},plan:[0,1].map(()=>({bpm:+(tempo*unit/duration).toFixed(2),beatGroups:groups,duration:b})),section,line,lyric:vocal?.lines[line]?.text,clip:clips?.[i%clips.length],offset:boundaries[i]},program))
  }
  const title=vocal?.title||vocal?.lines[4].text||['Pelagos','Nostos','Iris','Aeolia','Selene','Thalassa','Orion','Helix'][key%8]+' · '+key.toString(36).toUpperCase()
- return {frames,parts,tonic,groups,scale,tempo,title,vocal,p,rock,calm,jazz,orchestral,meta:{id,rows,seed,seconds,q,language,program,...(modern?{edition,theme,attempt,custom}:{})}}
+ if(speed!==1){
+  for(const f of frames){
+   f.offset/=speed;f.duration/=speed
+   for(const n of f.notes){n.time/=speed;n.duration/=speed}
+   for(const b of f.plan){b.bpm*=speed;b.duration/=speed}
+  }
+  for(const line of vocal?.lines||[])for(const s of line.syllables)s.beats/=speed
+ }
+ return {length:spanSeconds/speed,frames,parts,tonic,groups,scale,tempo:tempo*speed,title,vocal,p,rock,calm,jazz,orchestral,meta:{id,rows,seed,seconds,q,language,program,...(modern?{edition,theme,attempt,speed,custom}:{})}}
 }
 function joint(calm,solo){return calm?60:solo?77:69}
 function phaseDrum(id){return id==='daouli'||id==='frameDrum'}

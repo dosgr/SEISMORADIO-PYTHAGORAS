@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+import {trim} from '../genesis/gain.mjs'
 import {playbackGain} from '../orchestra/playback-mix.mjs'
 export function attach(audio,entry,fail){
  const levels={songs:.94,voices:.86,birds:.64,animals:.76,nature:.85,music:.78}
@@ -15,7 +16,7 @@ export function attach(audio,entry,fail){
  }
  function music(){
   if(!entry()||!audio.layer||audio.layer!==activeLayer)return
-  for(const node of [audio.layer.dry,audio.layer.wet])node.gain.setTargetAtTime(levels.music*playbackGain(audio.activeChannel,audio.program),audio.context.currentTime,.08)
+  for(const node of [audio.layer.dry,audio.layer.wet])node.gain.setTargetAtTime(levels.music*trim('atlas',entry().id)*playbackGain(audio.activeChannel,audio.program),audio.context.currentTime,.08)
  }
  audio.onFrame=frame=>{
   const profile=entry()

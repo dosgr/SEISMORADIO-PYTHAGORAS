@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+import {trim} from './genesis/gain.mjs'
+import {arrangeProgram} from './genesis/performance.mjs'
+import {speed,adjust,get} from './genesis/select.mjs'
 import * as atlas from './orchestra/atlas.mjs';
 import * as classic from './phrase-score.mjs';
 const engines={classic,atlas};
@@ -25,7 +28,7 @@ export class EarthAudio {
     this.onChange=onChange;
     this.rows=[];this.produced=[];this.activity=[];
     this.bank=new Map();this.layers=new Set();this.pending=[];this.channelStates=new Map();
-    this.engine='atlas';this.activeEngine='atlas';this.stateKey=null;this.channel='ambient';this.program='original';this.volume=.7;this.muted=false;this.bufferSeconds=150;
+    this.engine='atlas';this.activeEngine='atlas';this.stateKey=null;this.channel='ambient';this.program='original';this.volume=1;this.plus20=get("plus20","1")==="1";this.muted=false;this.bufferSeconds=150;
     this.playing=false;this.token=0;this.initialSeed=crypto.getRandomValues(new Uint32Array(1))[0];
     this.quality='samples';this.savedWindow=48;this.generation=0;
   }
@@ -43,7 +46,10 @@ export class EarthAudio {
     this.room.connect(wet).connect(this.input);
     const high=context.createBiquadFilter();high.type='highpass';high.frequency.value=26;high.Q.value=.7;
     this.input.connect(high);
-    this.volumeNode.connect(this.analyzer).connect(context.destination);
+    // Master caps absolute sample amplitude at .733. Even at +20% this stays below .88.
+    this.outputTrim=context.createGain();
+    this.outputTrim.gain.value=this.plus20?1.2:1;
+    this.volumeNode.connect(this.outputTrim).connect(this.analyzer).connect(context.destination);
     this.setVolume(this.volume,this.muted);
     await context.resume();
     try {
@@ -53,12 +59,17 @@ export class EarthAudio {
     try {
       await context.audioWorklet.addModule(new URL('master-worklet.js',import.meta.url));
       const worklet=new AudioWorkletNode(context,'earth-master',{outputChannelCount:[2]});
-      high.connect(worklet).connect(this.volumeNode);
+      this.master=worklet;worklet.port.postMessage(get('boost','1')==='1');high.connect(worklet).connect(this.volumeNode);
       worklet.port.onmessage=()=>this.tick();
     } catch {
       const limiter=context.createDynamicsCompressor();
       limiter.threshold.value=-5;limiter.knee.value=3;limiter.ratio.value=5;
-      high.connect(limiter).connect(this.volumeNode);
+      const guard=context.createWaveShaper();
+      guard.curve=Float32Array.from({length:4097},(_,i)=>{
+        const x=i/2048-1,a=Math.abs(x);
+        return a<=.63?x:Math.sign(x)*(.63+.103*Math.tanh((a-.63)/.103));
+      });
+      high.connect(limiter).connect(guard).connect(this.volumeNode);
     }
     this.timer=setInterval(()=>this.tick(),200);
   }
@@ -114,6 +125,10 @@ export class EarthAudio {
       samples.sort((a,b)=>a.root-b.root||(a.layer??0)-(b.layer??0)||a.file.localeCompare(b.file));
     }
     return result;
+  }
+  setPlus20(on) {
+    this.plus20=!!on;
+    if(this.outputTrim)this.outputTrim.gain.setTargetAtTime(on?1.2:1,this.context.currentTime,.022);
   }
   setVolume(volume,muted) {
     this.volume=volume; this.muted=muted;
@@ -187,7 +202,7 @@ export class EarthAudio {
   transition(fade=.95) {
     const now=this.context.currentTime;
     if(this.layer) this.release(this.layer,fade);
-    const targetGain=this.activeEngine==='classic'?1:playbackGain(this.channel,this.program);
+    const targetGain=this.activeEngine==='classic'?trim('classic',this.channel):trim('atlas',this.gaiaChoice?.()?.id||this.channel)*playbackGain(this.channel,this.program);
     const layer={dry:this.context.createGain(),wet:this.context.createGain(),nodes:new Set()};
     for(const [node,target] of [[layer.dry,this.input],[layer.wet,this.room]]) {
       node.gain.value=.001;node.gain.setTargetAtTime(targetGain,now,.45);node.connect(target);
@@ -223,11 +238,30 @@ export class EarthAudio {
     if(this.layer){this.release(this.layer,fade);this.layer=null;}
     this.activity=[];this.queue=[];this.onChange('paused');
   }
+  retimeBars(rate){
+    // Leave scheduled sound intact. Only move notes beyond the scheduling horizon.
+    if(!this.playing||this.hRun||!this.layer||this.layer.gaia)return;
+    const f=this.produced.at(-1),now=this.context.currentTime;
+    if(!f||f.generation!==this.generation||!f.rate||f.rate===rate)return;
+    let at=0;
+    const bars=f.phrase.plan||[],cut=now+(document.hidden?8:1.05);
+    let j=0;
+    while(j<bars.length&&f.start+at<=cut)at+=bars[j++].duration;
+    if(j>=bars.length)return;
+    const k=f.rate/rate;
+    if(f.performance.bars.length>=256)return;
+    f.performance.bars.push([j,rate]);
+    for(const n of f.phrase.notes)if(n.time>=at){n.time=at+(n.time-at)*k;n.duration*=k}
+    for(const pending of this.pending)if(pending.time>=f.start+at)pending.time=f.start+at+(pending.time-f.start-at)*k;
+    for(;j<bars.length;j++){bars[j].duration*=k;bars[j].bpm/=k}
+    f.phrase.duration=at+(f.phrase.duration-at)*k;
+    f.end=this.next=f.start+f.phrase.duration;f.rate=rate;f.revision=(f.revision||0)+1;
+  }
   setProgram(program) {
     if(this.program===program) return;
     this.program=program;
     this.queue=[];
-    if(this.engine==='atlas'&&this.activeEngine===this.engine&&this.layer&&this.playing&&this.channel===this.activeChannel) this.transition();
+    if(this.layer&&this.playing&&this.activeEngine==='atlas')for(const bus of [this.layer.dry,this.layer.wet])bus.gain.setTargetAtTime(trim('atlas',this.gaiaChoice?.()?.id||this.channel)*playbackGain(this.channel,program),this.context.currentTime,.12);
     this.tick();
   }
   fill() {
@@ -240,17 +274,17 @@ export class EarthAudio {
     while(time-this.next<this.bufferSeconds&&queue.length<130) {
       const inputs=this.rows.map(({id,normal,sha256,windowStart})=>({id,normal,sha256,windowStart}));
       const result=engine.generatePhrase(state,inputs);
-      const next=time+result.phrase.duration;
-      queue.push({algorithm:engine.version,before:state,after:result.state,phrase:result.phrase,inputs,start:time,end:next,records:this.rows});
+      const rate=speed();const timed=adjust(this.activeEngine==='classic'?arrangeProgram(result.phrase,this.program):result.phrase,rate);const next=time+timed.duration;
+      queue.push({rate,performance:{rate,program:this.program,bars:[]},algorithm:engine.version,before:state,after:result.state,phrase:timed,inputs,start:time,end:next,records:this.rows});
       state=result.state;time=next;
     }
   }
   tick() {
     if(!this.layer||!this.playing||!this.rows.length||this.context.state!=='running') return;
     const now=this.context.currentTime;
-    if(this.next<now-.06) {this.next=now+.08;this.queue=[];}
+    if(this.next<now-.06) {this.lateTicks=(this.lateTicks||0)+1;this.next=now+.08;this.queue=[];}
     this.fill();
-    const horizon=document.hidden?16:4.7;
+    const horizon=document.hidden?10:1.15;
     while(this.queue.length&&this.queue[0].start<now+horizon) {
       const frame=this.queue.shift();
       for(const note of frame.phrase.notes) this.pending.push({note,time:frame.start+note.time});
@@ -261,7 +295,7 @@ export class EarthAudio {
       this.onFrame?.({...frame,generation:this.generation});
     }
     this.pending.sort((a,b)=>a.time-b.time);
-    const noteHorizon=document.hidden?12:2.4;
+    const noteHorizon=document.hidden?8:1.05;
     while(this.pending.length&&this.pending[0].time<now+noteHorizon) {
       const item=this.pending[0];
       const start=Math.max(item.time,now+.008);
@@ -343,7 +377,7 @@ export class EarthAudio {
     const algorithm=engines[this.activeEngine].version;
     const frames=this.produced.filter(frame=>frame.algorithm===algorithm).slice(-48).map(frame=>{
       for(const item of frame.records) sources.set([item.id,item.windowStart,item.sha256].join(':'),item);
-      return {before:frame.before,inputs:frame.inputs,phrase:frame.phrase};
+      return {before:frame.before,inputs:frame.inputs,phrase:frame.phrase,performance:frame.performance};
     });
     return {format:'SEISMORADIO evidence v2',algorithm,seed:this.initialSeed,
       generated:new Date().toISOString(),frames,sources:[...sources.values()]};

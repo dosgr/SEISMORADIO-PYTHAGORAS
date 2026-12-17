@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 const root=new URL('../../',import.meta.url);
-const build='harmonia-400-ui2';
+const build='genesis-500-controls1';
 const prefix='atlas-offline:'+encodeURIComponent(root.href)+':';
 const marker=new URL('offline-active',root);
 const labels={

@@ -1,0 +1,23 @@
+HTTP 501 /presence.php
+games ['odyssey', 'copy', 'complete', 'melody', 'infinity', 'harmony', 'memory', 'rhythm', 'quiz']
+game copy The next phrase changes the drawing.
+game melody The next phrase changes the drawing.
+game rhythm The next phrase changes the drawing.
+game quiz The next phrase changes the drawing.
+download Backup 4458
+download JSON + Geometry 349492
+download MIDI 8775
+download MusicXML · Lead 35337
+download Lyrics 722
+HTTP 501 /presence.php
+['  Duration: 00:02:07.28, bitrate: 768 kb/s', '[Parsed_volumedetect_0 @ 0x7fd76c003140] max_volume: -7.7 dB']
+download WAV 12218848
+['  Duration: 00:02:07.34, start: 0.000000, bitrate: 128 kb/s', '[Parsed_volumedetect_0 @ 0x7f0f24003140] max_volume: -8.1 dB']
+download MP3 2037504
+['  Duration: 00:02:07.28, start: 0.000000, bitrate: 413 kb/s', '[Parsed_volumedetect_0 @ 0x7fc4d4003140] max_volume: -7.7 dB']
+download FLAC 6579967
+HTTP 501 /presence.php
+['  Duration: 00:02:07.28, start: 0.000000, bitrate: 416 kb/s', '[Parsed_volumedetect_0 @ 0x7f7dc4003140] max_volume: -7.7 dB']
+download Ogg FLAC 6626386
+HTTP 501 /presence.php
+library reload 1

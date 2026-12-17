@@ -21,11 +21,11 @@ const root=new URL('../',import.meta.url);
 const preferencesKey=`pythagoras.1.0.1:${root.pathname}:preferences`;
 const randomSeeds=()=>[...crypto.getRandomValues(new Uint32Array(2))];
 let sessionSeeds=randomSeeds(), voyageUI, mode='radio', modeRequest=0;
-const words=await fetch(new URL('words.json?v=4.0.0-r2',import.meta.url)).then(response=>response.json());
+const words=await fetch(new URL('words.json?v=5.0.0',import.meta.url)).then(response=>response.json());
 const by=id=>document.getElementById(id);
 let lang=document.documentElement.lang==='en'?'en':'el';
 const word=key=>words[key]?.[lang==='en'?1:0]||key;
-const prefs={channel:'ambient',source:'priority',volume:.7,mute:false,graphics:true,effects:true,
+const prefs={channel:'ambient',source:'priority',volume:1,mute:false,graphics:true,effects:true,
   rotate:!matchMedia('(prefers-reduced-motion: reduce)').matches,low:innerWidth<730,eco:false,bufferSeconds:150};
 try {
   const prior=JSON.parse(localStorage.getItem(preferencesKey)||'{}');
@@ -64,13 +64,13 @@ function applyChannels(){
   }
   channel.querySelectorAll('[data-gaia]').forEach(node=>node.remove());
   if(!classicRadio())for(const [key,name] of Object.entries(groups)){
-    const group=document.createElement('optgroup');group.label='GAIA · '+name;group.dataset.gaia=key;
-    for(const entry of Object.values(catalog))if(entry.group===key)group.append(new Option(entry[lang],entry.id));
+    const group=document.createElement('optgroup');group.label=key==='christmas'?'GAIA CHRISTMAS ∞':'GAIA · '+name;group.dataset.gaia=key;
+    for(const entry of Object.values(catalog))if((entry.category||entry.group)===key)group.append(new Option(entry[lang],entry.id));
     channel.append(group);
   }
   channel.value=gaia?.id??prefs.channel;
   gaiaUI?.refresh();
-  by('orchestra-program').closest('label').hidden=classicRadio();
+  by('orchestra-program').closest('label').hidden=false;
 }
 if(classicRadio()&&!baseIds.includes(prefs.channel))prefs.channel='ambient';
 engineChoice.value=engine;
@@ -110,6 +110,7 @@ for(const [id,names] of Object.entries(programs))programControl.add(new Option(n
 programControl.value=program;
 const audio=new EarthAudio(state=>{if(state==='paused'&&audio.hEnded&&playingFrom){renderedTime+=(performance.now()-playingFrom)/1000;playingFrom=0;audio.hEnded=false}currentState=state;renderPlayer();});
 audio.initialSeed=sessionSeeds[0];audio.program=program;
+audio.onScoreSeed=seed=>{sessionSeeds=[seed,(Math.imul(seed,2654435761)^sessionSeeds[1])>>>0]};
 audio.engine=engine;audio.channel=prefs.channel;audio.volume=prefs.volume;audio.muted=prefs.mute;audio.bufferSeconds=prefs.bufferSeconds;
 const globe=new Globe(by('stage'),by('earth'),by('markers'),selectStation);
 by('stage').classList.remove('fallback');
@@ -146,7 +147,7 @@ engineChoice.addEventListener('change',async()=>{
   if(engineChoice.value==='classic'||engine==='classic')gaia=null;engine=engineChoice.value;
   try {if(engine!=='harmonia')localStorage.setItem(engineKey,engine);}catch{}
   if(classicRadio()&&!baseIds.includes(prefs.channel))prefs.channel='ambient';
-  if(!classicRadio()&&infiniteChannel)prefs.channel=infiniteChannel;
+  if(!classicRadio()&&infiniteChannel)prefs.channel=gaia?.base??infiniteChannel;
   audio.engine=engine;displayHarmonia();
   audio.channel=prefs.channel;
   applyChannels();renderPlayer();save();
@@ -263,6 +264,13 @@ settings();
 applyChannels();
 by('source').value=prefs.source;
 by('volume').value=prefs.volume;
+const plus20=by('boost20');
+plus20.setAttribute('aria-pressed',String(audio.plus20));
+plus20.onclick=()=>{
+  audio.setPlus20(!audio.plus20);
+  plus20.setAttribute('aria-pressed',String(audio.plus20));
+  try{localStorage.setItem('genesis.plus20',audio.plus20?'1':'0')}catch{}
+};
 by('buffer-setting').value=String(prefs.bufferSeconds);
 by('buffer-setting').addEventListener('change',()=>{
   prefs.bufferSeconds=Number(by('buffer-setting').value);
@@ -453,7 +461,7 @@ by('verify').addEventListener('change',async()=>{
 
 function translate(nextLanguage,push=false) {
   lang=nextLanguage;
-  document.documentElement.lang=lang;
+  document.documentElement.lang=lang;audio.genesisTranslate?.(lang);
   applyChannels();
   for(const option of programControl.options)option.textContent=programs[option.value][lang];
   const target=new URL(lang==='en'?'en/':'./',root);
@@ -614,3 +622,4 @@ function displayHarmonia(){
  }
 }
 displayHarmonia()
+import {mountGenesis} from './genesis/ui.mjs';mountGenesis(audio,lang)

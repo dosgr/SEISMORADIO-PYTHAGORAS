@@ -1,0 +1,34 @@
+{
+  "LICENSE": {
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "NOTICE.txt": {
+    "bytes": 1043,
+    "sha256": "55e8482a0c454e599aac03864a863cca11895092d2a1e34161148bae5780a195"
+  },
+  "acoustic.onnx": {
+    "bytes": 205018663,
+    "sha256": "0d628df9a59071eef625162e1217541d3722841d6dd1f8d7678a199b2a0fac5c"
+  },
+  "chiaki.emb": {
+    "bytes": 1536,
+    "sha256": "69061a90eb0b079ade03ca6daca26a85eed28e72d7b09607c58fab992ecf95c2"
+  },
+  "chiaki_vocoder_2026.12.1.onnx": {
+    "bytes": 56762629,
+    "sha256": "3880a7bf207da0f02b1f33c5db790f00e62a1cf15789d80298a3652e1fed71eb"
+  },
+  "credits.txt": {
+    "bytes": 940,
+    "sha256": "17de5001772d77eaec01d9603ebe5206b486da3b4d29857ff3860cf8bc7f1743"
+  },
+  "phonemes.json": {
+    "bytes": 15526,
+    "sha256": "e26a102bf7c99ccbf1ee6448b972b9c2927969d382c505e770f9237920db4bf9"
+  },
+  "terms.txt": {
+    "bytes": 19358,
+    "sha256": "11b1030d2e58f17b7156003a9883d4395687011346acb6acef35ec7544502cf1"
+  }
+}

@@ -12,6 +12,6 @@ Seismoradio Pythagoras ∞ is a music, memory and geometry game designed for peo
 
 Open the game, watch the demonstration, choose numbered points and follow the prompts. You can optionally enter a name and declare “AI Agent” or “AI-assisted”. Participation types are self-declared. Verification checks gameplay answers. The built-in autopilot records its own results and does not publish to competitive rankings.
 
-For embeds see the [widget SDK](INTEGRATION.md). A separate competitive agent SDK and public OpenAPI remain future work. You can play this version from the browser.
+A specialised public API, OpenAPI and SDKs are future possibilities. You can play this version from the browser.
 
 [Game guide](GUIDE-EN.html) · [Future roadmap](FUTURE-EN.html) · [Ελληνικά](AGENTS-EL.html)

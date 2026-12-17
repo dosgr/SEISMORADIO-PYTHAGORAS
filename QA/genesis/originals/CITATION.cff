@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Private GAIA HARMONIA build. No version DOI. The concept DOI and earlier archival references belong to the existing project."
+version: "4.0.0"
+type: software
+title: SEISMORADIO PYTHAGORAS ∞ — GAIA HARMONIA v4.0.0
+authors:
+- family-names: Kekempanos
+  given-names: Lykourgos
+doi: 10.5281/zenodo.24962170
+repository-code: https://github.com/dosgr/SEISMORADIO-PYTHAGORAS
+url: https://pythagoras.dos.gr/
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25126584
+    description: "GAIA POLYPHONY v3.0.0-archive.1"
+  - type: doi
+    value: 10.5281/zenodo.25023556
+    description: "Zenodo version DOI for v2.0.0-archive.1, the archival source variant of GitHub release v2.0.0."

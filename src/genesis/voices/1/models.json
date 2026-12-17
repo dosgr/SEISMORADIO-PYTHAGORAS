@@ -1,0 +1,30 @@
+{
+  "f1": {
+    "sha256": "e776f741a55b697eef10b33ec6949950c2fb279d7bda88ad675dce3d5733a6bd",
+    "epoch": 51,
+    "validation": 0.0718270043869884,
+    "train": 3742,
+    "val": 3361
+  },
+  "f2": {
+    "sha256": "f4fd91caf05ac68a8b761327e976d0da243507a9bdd06d12acfd30f18339ebc6",
+    "epoch": 60,
+    "validation": 0.052371946208577276,
+    "train": 5809,
+    "val": 4281
+  },
+  "m1": {
+    "sha256": "7e4db67dd3fb44c5cf866aa9a71582d29aaa85bbb1f4409be0bbf0cc4368c9c1",
+    "epoch": 60,
+    "validation": 0.08652877705492662,
+    "train": 5092,
+    "val": 4592
+  },
+  "m2": {
+    "sha256": "d4f400f59bdebc58d7520eb43d11b4c172b33ca6357783b225a1e7e88399e1a2",
+    "epoch": 56,
+    "validation": 0.07983346579066315,
+    "train": 8508,
+    "val": 5760
+  }
+}

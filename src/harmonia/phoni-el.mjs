@@ -2,7 +2,7 @@
 // Experimental Greek solo. Neural duration expansion and pitch-synchronous resynthesis.
 import {legato} from './phoni-legato.mjs'
 let model,dict,phones
-export async function greek(ort,local,{words,syllables}){
+export async function greek(ort,local,{words,syllables,hybrid}){
  const k=syllables.length
  if(!model){
 
@@ -34,5 +34,5 @@ export async function greek(ort,local,{words,syllables}){
  const f=(a,s=[a.length])=>new ort.Tensor('float32',Float32Array.from(a),s)
  const {output,w_ceil}=await model.run({input:t(ids,[1,n]),input_lengths:t([n]),scales:f([.35,1,.25]),groups:f(groups,[n,k]),distribute:f(spread,[k,n]),beats:f(syllables.map(s=>Math.round(s.beats*22050/256)),[1,1,k])})
  const contour=vowels.map((v,i)=>({sample:w_ceil.data.subarray(0,v).reduce((a,b)=>a+b,0)*256,note:syllables[i].note,stress:syllables[i].stress}))
- return {pcm:legato(output.data,22050,contour),rate:22050,contour}
+ return {pcm:legato(output.data,22050,contour,hybrid==="m2"?.84:1),rate:22050,contour}
 }

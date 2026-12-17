@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import {prefixes,detail,themes,styles,arcs,subjects,moves,endings,memory,response,moods} from './images.mjs'
+import {spoken,single,fallback} from '../genesis/diction.mjs'
+import {poems,dictionary} from '../genesis/stanzas.mjs'
 import phones from './phones.mjs'
+import {carol,winterLex} from '../genesis/carols.mjs'
 export {themes}
 export function hash(str){
  let a=2166136261
@@ -9,8 +12,8 @@ export function hash(str){
  return (a^(a>>>16))>>>0
 }
 export function split(seed,id,rows,attempt=0){
- const base=[seed>>>0,id,...rows.map(x=>x.sha256),attempt].join('|')
- return Object.fromEntries('music lyrics title orchestra voice theme geometry'.split(' ').map(k=>[k,hash(base+'|'+k)]))
+ const base=[seed>>>0,id,...rows.map(x=>x.sha256+'|'+['energy','brightness','pulse','direction'].map(k=>x.normal?.[k]??.5).join(',')),attempt].join('|')
+ return Object.fromEntries('music lyrics title orchestra voice theme geometry'.split(' ').map(k=>[k,hash(base+'|'+k+(['lyrics','theme'].includes(k)?rows.map((r,i)=>[r.windowStart,r.normal.transients,Math.abs(r.normal.energy-rows[(i+1)%rows.length].normal.energy)]).join(';'):''))]))
 }
 // xoshiro128** with four independently mixed words
 export function random(seed){
@@ -22,11 +25,12 @@ export function random(seed){
   return Math.floor(r/4294967296*n)
  }
 }
-export const words=text=>text.normalize('NFC').toLowerCase().match(/\p{L}+/gu)||[]
+export const words=text=>spoken(text).normalize('NFC').toLowerCase().match(/\p{L}+/gu)||[]
 export function scan(text,lang,lex={}){
  const el=lang==='el',out=[]
  for(const word of words(text)){
-  const ipa=phones[word]||lex[word]
+  let ipa=single(word)||phones[word]||lex[word]||winterLex[word]||dictionary[word]||fallback(word)
+  if(el)ipa=ipa.replace(/[ɛæɜəɚA]/g,'e').replace(/[ɑʌIW]/g,'a').replace(/[ɪY]/g,'i').replace(/[ɔQO]/g,'o').replace(/ʊ/g,'u').replace(/ɹ/g,'r').replace(/ʧ/g,'ts').replace(/ʤ/g,'dz')
   if(typeof ipa!=='string')throw Error('Missing • '+word)
   const v=Array.from(ipa.matchAll(el?/[aeiou]/g:/[aeiouɛɪæʌɑɔəɚɜʊAIWYQO]/g),x=>x.index)
   if(!v.length)throw Error(word)
@@ -41,7 +45,7 @@ export function rhyme(text,lang){
 }
 const lengths=['el','en'].map((lang,l)=>prefixes.map(x=>[x[l],scan(x[l],lang).length]))
 export const shortStems=['Φως κυλά','Φως περνά','Φως ανθεί','Φως γυρνά','Φως ξυπνά','Φως πετά','Σκιά ζει','Φως χορεύει','Φως ταξιδεύει','Ήχος περνά','Καπνός περνά','Παλμός χτυπά','Σκιά μιλά','Φωνή μιλά','Φωνή γυρνά','Καρδιά χτυπά','Ήχος σβήνει','Χρόνος κυλά','Η γη ζει','Η γη ξυπνά','Το φως ζει','Η γη πια ζει','Η καρδιά ζει','Ο ήχος ζει','Το φως περνά','Η σκιά ζει','Το φως κυλά','Η γη ανθεί']
-export function poem({streams,lang,index,seconds,unit,energy,pulse,colour,direction,theme=-1,custom,tonic,scale,motif}){
+export function poem({festive,streams,lang,index,seconds,unit,energy,pulse,colour,direction,theme=-1,custom,tonic,scale,motif}){
  const el=lang==='el',l=el?0:1,draw=random(streams.lyrics),topic=random(streams.theme),sing=random(streams.voice),titleDraw=random(streams.title)
  const style=styles[index],pool=style[0][0].split(' ').map(Number)
  const family=theme<0?pool[(topic(4)+Math.floor(energy*3+colour*2))%4]:Math.floor(theme/10)
@@ -54,7 +58,7 @@ export function poem({streams,lang,index,seconds,unit,energy,pulse,colour,direct
  const cast=([12,13,15,16].includes(index)?'am_michael':[19,20,21].includes(index)?'bf_emma':[18,23].includes(index)?'bm_george':'af_heart')
  function line(text,role,i){
   const syllables=scan(text,lang,custom?.lex),n=syllables.length
-  const weights=syllables.map((x,j)=>1+(x.stress?.35:0)+(j===n-1?.79:0)+(j%2?0:.08))
+  const weights=syllables.map((x,j)=>1+(/^[οηή]$/.test(x.word)?.32:0)+(x.stress?.35:0)+(j===n-1?.79:0)+(j%2?0:.08))
   const span=Math.min(unit*.72,n*(.31+.085*(1-pulse))+.23),total=weights.reduce((a,b)=>a+b)
   const shift=sing(3)-1
   let prev=2
@@ -118,9 +122,27 @@ export function poem({streams,lang,index,seconds,unit,energy,pulse,colour,direct
   for(let tries=0;tries<12&&rhyme(a,lang)===rhyme(c,lang);tries++) [c,d]=pair()
   return ({AABB:[a,b,c,d],ABAB:[a,c,b,d],ABBA:[a,c,d,b],free:[a,c,pair()[0],pair()[1]]})[scheme].map(phrase).map(x=>scheme==='free'?x:fit(x))
  }
- const opening=pair(),middle=detail[family].map(x=>x[l])
- block('verse',[scene,arc[0],...opening.map(phrase)])
- const chorus=block('refrain',custom?.lines||[hook,a,phrase(pair()[0]),b])
+ if(custom?.lines&&!custom.complete){
+  block('refrain',custom.lines)
+  return {lines,blocks,lang,title,key:tonic,scale,theme:number,image,mood,scheme,target,arc,scene,streams,actor:'I',voiceSeed:streams.voice}
+ }
+ if(festive){
+  const {out,hook}=carol(streams.lyrics,lang)
+  block('verse',out.slice(0,4))
+  const refrain=block('refrain',custom?.lines||hook)
+  block('verse',out.slice(4,8))
+  if(seconds>180)block('verse',out.slice(8,12))
+  if(seconds>=600){block('verse',out.slice(12,16));blocks.push({name:'refrain',ids:refrain})}
+  block('bridge',out.slice(16,18))
+  blocks.push({name:'refrain',ids:refrain})
+  block('finale',out.slice(18))
+  return {lines,blocks,lang,title:hook[0],key:tonic,scale,theme:number,image,mood,scheme,target,arc,scene,streams,actor:'I',voiceSeed:streams.voice}
+ }
+ const opening=pair(),choice=(streams.lyrics+Math.floor(pulse*11+energy*19+direction*7)+index)%3
+ const freshPair=poems[family].slice(2*l,2*l+2)
+ const middle=choice===0?detail[family].map(x=>x[l]):freshPair
+ block('verse',choice===1?[arc[0],scene,...opening.map(phrase)]:[scene,arc[0],...opening.map(phrase)])
+ const chorus=block('refrain',custom?.lines?(custom.complete?[...custom.lines,...[hook,a,phrase(pair()[0]),b].slice(custom.lines.length)]:custom.lines):[hook,a,phrase(pair()[0]),b])
  const extra=seconds===900?6:seconds===600?3:seconds===300?1:0
  for(let j=0;j<extra;j++){
   if(j===Math.min(1,Math.floor(extra*direction*.99)))block('verse',[arc[1],...middle,reply[0]])
@@ -137,6 +159,11 @@ export function poem({streams,lang,index,seconds,unit,energy,pulse,colour,direct
  return {lines,blocks,lang,title,key:tonic,scale,theme:number,image,mood,scheme,target,arc,scene,streams,actor:'I',voiceSeed:streams.voice}
 }
 export function timeline(v,n,pulse){
+ if(v.blocks.length===1){
+  const ids=v.blocks[0].ids,m=ids.length,passes=Math.max(1,Math.floor((n-2)/(m+1))),out=Array.from({length:n},(_,i)=>({section:i===0?'intro':i===n-1?'finale':'interlude',line:-1,pos:i}))
+  for(let k=0;k<passes;k++)ids.forEach((line,pos)=>{out[1+Math.floor(k*(n-2)/passes)+pos]={section:'refrain',line,pos}})
+  return out
+ }
  const pad=n-v.blocks.reduce((z,x)=>z+x.ids.length,0)
  if(pad<0)throw Error('Insufficient musical space')
  const frames=[],pause=(section,count)=>{for(let i=0;i<count;i++)frames.push({section,line:-1,pos:i})}
@@ -153,6 +180,7 @@ export function timeline(v,n,pulse){
  return frames
 }
 export function sheet(s,lrc=false){
+ if(!lrc&&s.meta?.custom&&!s.meta.custom.complete)return s.meta.custom.original
  const stamp=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+(t%60).toFixed(2).padStart(5,'0')
  let out=lrc?'[ti:'+s.title+']\n':s.title+'\n',last=''
  for(const f of s.frames){

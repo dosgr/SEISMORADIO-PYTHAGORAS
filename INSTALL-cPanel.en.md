@@ -1,21 +1,18 @@
-# SEISMORADIO PYTHAGORAS ∞ — GAIA HARMONIA v4.0.0 — Natural Music Engine
+# SEISMORADIO PYTHAGORAS ∞ — GAIA HARMONIA v4.0.0
 
-[v4.0.0](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v4.0.0) · [Ελληνικά](https://pythagoras.dos.gr/) · [English](https://pythagoras.dos.gr/en/) · [README EL](README.el.md) · [README EN](README.md)
+[Installation, listening and rollback](docs/HARMONIA-en.html) · [EL](docs/HARMONIA-el.html) · [EN](docs/HARMONIA-en.html)
 
-[Guide / Οδηγίες](docs/HARMONIA-en.md) · [cPanel](INSTALL-cPanel.en.md) · [Developers / SDK](docs/INTEGRATION.md) · [AI agents](docs/AGENTS-EN.md) · [Credits / Άδειες](CREDITS.md) · [Science](GAIA-SCIENCE.md) · [History](CHANGELOG.md)
+HARMONIA starts with **∞ · 5 min** selected. Press Play once. A new piece starts every five minutes. Choose 3, 5, 10 or 15 minutes for a single work. When local storage is available, this browser remembers your choice across both languages for this installation.
 
-1. Test the complete cPanel Install in an empty staging directory over HTTPS with Apache, AllowOverride, PHP 8.1+ 64-bit. Use the release asset ending in Final-cPanel-Install.tar.gz. Verify SHA256SUMS. Keep Source, tests and reports outside the web root.
-2. Back up the entire current site privately, including hidden files, hosting settings, .htaccess, .well-known, verification files, rank/config.php and the actual private ranking directory. Isolate staging from live score storage.
-3. In File Manager upload and extract the TAR.GZ. The archive has index.html, en/, src/ and .htaccess at its root. Set directories to 755 and files to 644. Merge custom configuration selectively. Keep existing private data intact. Check both language paths under the chosen directory, rankings, presence, widgets, MIME types and private directory access denial.
-4. Close other tabs. Refresh the offline copy in Settings, about 33 MB. After service worker activation or a reload, choose Offline voices EL + EN separately, about 165 MB. There is a dedicated voice removal button. Test in airplane mode. Use the browser installation menu where available.
-5. To roll back, first save current scores and the Harmonia backup. Restore the backed-up files and settings at the original path with the correct private store. Verify access controls and ranking, then renew the offline cache. Preserve site data.
+The 127 choices include 122 catalogue channels and 5 Classic channels. For embeds use the widget builder and the local `widgets/gaia.js` SDK with the `<gaia-radio>` element. Existing agent and ranking rules still apply.
 
-    sha256sum --ignore-missing -c SHA256SUMS
+Private test in an empty HTTPS directory. Make a full backup. Check SHA-256 and extract only Final-cPanel-Install.tar.gz using File Manager. Files 644, directories 755. Keep Source outside the web root. Refresh the offline copy in Settings and prepare voices separately. · `harmonia-400-ui2`
 
-Check health.html, both language paths within the installation and access denial to private storage. Files 644 and directories 755. Keep Source off the public web.
+---
 
-<details>
-<summary>Previous versions · Προηγούμενες εκδόσεις</summary>
+## Historical documentation for earlier releases
+
+
 
 # GAIA 3.0.0
 
@@ -96,6 +93,3 @@ The runtime works on a domain, subdomain or subdirectory and uses relative app a
 The application opens at the subdomain root, with English at `en/`. To try another subdirectory, use a separate extraction and run the installation check.
 
 [Supported PHP releases](https://www.php.net/supported-versions.php) · [Apache authorization](https://httpd.apache.org/docs/2.4/mod/mod_authz_core.html) · [Nginx access rules](https://nginx.org/en/docs/http/ngx_http_access_module.html)
-
-
-</details>

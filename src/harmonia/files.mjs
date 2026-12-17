@@ -23,7 +23,7 @@ export function midi(s){
  }
  let last=0
  for(const [t,...ev] of events.sort((a,b)=>a[0]-b[0]||a[1]-b[1])){track.push(...vlq(t-last),...ev);last=t}
- track.push(...vlq(Math.max(0,s.meta.seconds*1000-last)),255,47,0)
+ track.push(...vlq(Math.max(0,Math.round(s.length*1000)-last)),255,47,0)
  const n=track.length
  return new Uint8Array([...bytes('MThd'),0,0,0,6,0,0,0,1,231,40,...bytes('MTrk'),n>>>24,n>>>16&255,n>>>8&255,n&255,...track])
 }

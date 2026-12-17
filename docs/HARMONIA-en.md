@@ -48,7 +48,7 @@ JSON includes notes, geometry, lyrics and provenance. Instrumental MIDI approxim
 
 ## Installation, upgrade and rollback
 
-1. Test the complete cPanel Install in an empty staging directory over HTTPS with Apache, AllowOverride, PHP 8.1+ 64-bit. Use the release asset ending in Final-cPanel-Install.tar.gz. Verify SHA256SUMS. Keep Source, tests and reports outside the web root.
+1. Test the complete cPanel Install in an empty staging directory over HTTPS with Apache, AllowOverride, PHP 8.1+ 64-bit and v3 prerequisites. Production deployment is pending approval. Verify SHA256SUMS. Keep Source, tests and reports outside the web root.
 2. Back up the entire current site privately, including hidden files, hosting settings, .htaccess, .well-known, verification files, rank/config.php and the actual private ranking directory. Isolate staging from live score storage.
 3. In File Manager upload and extract the TAR.GZ. The archive has index.html, en/, src/ and .htaccess at its root. Set directories to 755 and files to 644. Merge custom configuration selectively. Keep existing private data intact. Check both language paths under the chosen directory, rankings, presence, widgets, MIME types and private directory access denial.
 4. Close other tabs. Refresh the offline copy in Settings, about 33 MB. After service worker activation or a reload, choose Offline voices EL + EN separately, about 165 MB. There is a dedicated voice removal button. Test in airplane mode. Use the browser installation menu where available.

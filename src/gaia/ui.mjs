@@ -61,7 +61,7 @@ export function mountGaia({by,audio,root,params,entry,lang,mode,setVoyageMode}){
    if(previous!==f){
     previous=f
     const plan=f?.phrase?.plan?.[0]
-    meta.textContent=plan?plan.beatGroups.join('+')+'   ·   '+plan.bpm+' BPM   /   '+(1+f.phrase.index):'∞'
+    meta.textContent=plan?plan.beatGroups.join('+')+'   ·   '+plan.bpm.toFixed(1)+' BPM   /   '+(1+f.phrase.index):'∞'
    }
    const on=new Set()
    if(f)for(const n of f.phrase.notes)if(Number.isFinite(n.pitch)&&n.instrument!=='call'&&n.time<=time-f.start&&time-f.start<n.time+n.duration)on.add(n.pitch%12)
@@ -103,7 +103,7 @@ export function mountGaia({by,audio,root,params,entry,lang,mode,setVoyageMode}){
   const profile=entry()
   if(profile&&profile.group!=='songs')preload()
 
-  const sources=profile?.group==='grand'?['voices','animals','birds','nature',...(audio.enableAI?['songs']:[])]:profile?[profile.group]:[]
+  const sources=profile?.group==='grand'?['voices','animals','birds','nature',...(audio.enableAI?['songs']:[])]:profile?.id==='gaia-christmas-symphony'?['voices']:profile&&profile.group!=='christmas'?[profile.group]:[]
   const labels={songs:t('Τραγούδι AI','AI singing'),music:t('Μουσική','Music'),voices:t('Φωνές','Voices'),animals:t('Ζώα','Animals'),birds:t('Πουλιά','Birds'),nature:t('Φύση','Nature')}
   const details=profile?.group==='songs'?(profile.language==='el'?'Ελληνικά · Solo':'English · Solo / Duet / Choir'):profile?(profile.group==='voices'?'VocalSet · '+t('φωνήεντα','vowels'):profile.group==='grand'?'VocalSet + '+t('κύματα και σύνθεση','waves and synthesis'):t('Συνθετική προσομοίωση','Synthesized sound'))+' · GAIA':''
   box.innerHTML='<div id="gaia-info" role="status">'+details+'</div><div class="g-row">'+button('star','☆')+button('back',t('Προηγούμενο','Previous'))+button('random',t('Τυχαίο','Shuffle'))+'<span id="g-now"></span></div><details id="g-more"><summary>MY GAIA ∞ · '+t('Αναζήτηση και αγαπημένα','Search and favorites')+'</summary><input type="search" id="g-search"><select id="g-kind"><option value="all">'+t('Όλα','All')+'</option><option value="stars">'+t('Αγαπημένα','Favorites')+'</option><option value="recent">'+t('Πρόσφατα','Recent')+'</option></select><select id="g-list" size="5"></select><p id="g-stats"></p>'+button('reset',t('Μηδενισμός στατιστικών','Reset statistics'))+'<p id="g-top"></p></details>'
@@ -135,7 +135,7 @@ export function mountGaia({by,audio,root,params,entry,lang,mode,setVoyageMode}){
   if(engine.value!=='harmonia')for(const code of [...fav,...recent])if(code.startsWith('harmonia:')&&names.has(code.replace('harmonia:','atlas:')))names.set(code,names.get(code.replace('harmonia:','atlas:'))+' · v4')
   const restrict=embed&&embed!=='full'&&category&&Object.hasOwn(groups,category)
   for(const opt of channel.options){
-   if(restrict&&catalog[opt.value]?.group!==category){opt.disabled=true;opt.hidden=true;continue}
+   if(restrict&&(catalog[opt.value]?.category||catalog[opt.value]?.group)!==category){opt.disabled=true;opt.hidden=true;continue}
    if(!opt.disabled&&!opt.closest('optgroup')?.disabled)names.set(engine.value+':'+opt.value,opt.textContent)
   }
   if(restrict)engine.closest('label').hidden=true

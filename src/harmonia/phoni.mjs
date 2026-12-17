@@ -51,6 +51,7 @@ onmessage=({data})=>{serial=serial.then(async()=>{
  const t=performance.now()
  try{
   const {pcm,rate,contour}=data.voice==="el_solo"?await (await import("./phoni-el.mjs")).greek(ort,local,data):{pcm:await synth(data),rate:24000}
+  if(data.hybrid)await (await import('../genesis/iris.mjs')).colour(pcm,rate,contour,data)
   // Swell and release with a soft phrase boundary.
   for(let i=0;i<pcm.length;i++)pcm[i]*=(.91+.14*Math.sin(Math.PI*i/pcm.length))*Math.min(1,i/180,(pcm.length-i)/500)
   postMessage({id:data.id,pcm,rate,contour,ms:performance.now()-t},[pcm.buffer])

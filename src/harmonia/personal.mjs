@@ -1,28 +1,36 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import {scan,words} from './poesis.mjs'
+import {single,spoken,fallback} from '../genesis/diction.mjs'
 import phones from './phones.mjs'
-let dictionary,locale
-export async function personal(text,lang){
- const lines=text.trim().normalize('NFC').split(/\r?\n/).map(x=>x.trim())
- if(lines.length!==4||lines.some(x=>x.length>90||!(lang==='el'?/^[Α-Ωα-ωάέήίόύώϊϋΐΰΆΈΉΊΌΎΏ ,.!;·-]+$/:/^[a-zA-Z ,.!?-]+$/).test(x)))throw Error('4 × '+lang.toUpperCase())
- const lex=Object.create(null),need=lines.flatMap(words).filter(w=>!Object.hasOwn(phones,w))
- if(need.length){
-  if(locale!==lang){
-   const response=await fetch(new URL('./'+lang+'.lex.gz',import.meta.url))
-   if(!response.ok)throw Error('Lexicon')
-   const bytes=new Uint8Array(await response.arrayBuffer())
-   const body=new Blob([bytes])
-   const list=bytes[0]===31?await new Response(body.stream().pipeThrough(new DecompressionStream('gzip'))).text():await body.text()
-   dictionary=new Map(list.trim().split('\n').map(l=>l.split(' ')));locale=lang
-  }
-  for(const w of need){
-   if(!dictionary.has(w))throw Error('⚠ '+w)
-   lex[w]=dictionary.get(w)
-  }
+const dicts=new Map()
+async function dictionary(lang){
+ if(!dicts.has(lang)){
+ const r=await fetch(new URL('./'+lang+'.lex.gz',import.meta.url))
+ if(!r.ok)throw Error('Lexicon')
+ const b=new Uint8Array(await r.arrayBuffer()),blob=new Blob([b])
+ const list=b[0]===31?await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).text():await blob.text()
+ dicts.set(lang,new Map(list.trim().split('\n').map(l=>l.split(' '))))
  }
- for(const x of lines){
-  const n=scan(x,lang,lex).length
-  if(n<5||n>11)throw Error(n+' ∉ 5–11 · '+x)
+ return dicts.get(lang)
+}
+export async function personal(text,lang,complete=false){
+ const original=text.split(/\r?\n/),lines=[],lex=Object.create(null)
+ for(const line of original.filter(l=>l.trim())){
+  for(const w of words(line)){
+   if(single(w)||Object.hasOwn(phones,w))continue
+   const greek=/[\u0370-\u03ff]/.test(w)
+   let ipa=(await dictionary(greek?'el':'en')).get(w)
+   if(!ipa&&greek)ipa=fallback(w)
+   if(!ipa)throw Error((lang==='el'?'Δεν βρέθηκε προφορά για τη λέξη «':'No pronunciation found for “')+w+(lang==='el'?'». Δοκίμασε άλλη γραφή.':'”. Try a different spelling.'))
+   lex[w]=ipa
+  }
+  let part=''
+  for(const token of line.match(/\S+\s*/gu)||[]){
+   if(part&&scan(part+token,lang,lex).length>14){lines.push(part);part=''}
+   part+=token
+  }
+  if(part)lines.push(part)
  }
- return {lang,lines,lex}
+ if(!lines.length||lines.some(x=>!scan(x,lang,lex).length||scan(x,lang,lex).length>24))throw Error(lang==='el'?'Γράψε τουλάχιστον έναν στίχο. Κάθε αδιαίρετη φράση χρειάζεται 1 έως 24 συλλαβές.':'Enter at least one line. Each indivisible phrase needs 1 to 24 syllables.')
+ return {lang,lines,lex,original:text,complete}
 }

@@ -1,10 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+import {lease} from '../genesis/pool.mjs'
+import {phraseVoice} from '../genesis/articulation.mjs'
 // One worker per active player, with a single outstanding inference and two bounded song buffers.
+import {isIris,get,cast,speed} from '../genesis/select.mjs'
 import {song,lineParts,layout} from './lyrics.mjs'
 export function prepareCycle(audio,lang,seed,report,design=null){
- const worker=new Worker(new URL('./neural/singer.mjs',import.meta.url),{type:'module'})
+ const singer=get('singer')
+ const worker=lease(new URL(singer==='chiaki'?'../genesis/chiaki.mjs':isIris(singer)?'../genesis/worker.mjs':design?.festive||/^h[fm]/.test(singer)?'../harmonia/phoni.mjs':'./neural/singer.mjs',import.meta.url))
  let job=0,stopped=false,pending,ready=null,current=null,started=-1,rendering=false
- const stop=()=>{stopped=true;worker.terminate();pending?.reject(Error('Cancelled'));pending=null;ready=current=null}
+ const stop=()=>{stopped=true;worker.park();pending?.reject(Error('Cancelled'));pending=null;ready=current=null}
  worker.onerror=e=>pending?.reject(Error(e.message))
  worker.onmessage=({data})=>{
   if(data.id!==pending?.id)return
@@ -16,13 +20,14 @@ export function prepareCycle(audio,lang,seed,report,design=null){
   if(rendering||ready||stopped)return
   rendering=true
   try{
-   const score=song(seed,lang,lang==='el',design),clips=[],n=score.lines.flatMap(lineParts).length
+   const score=song(seed,lang,lang==='el',design),clips=[],n=score.lines.flatMap(x=>cast(lineParts(x),1,singer)).length
    seed=(Math.imul(seed,1664525)+1013904223)>>>0
    let done=0
    report({done,n,next:!!current})
    for(const line of score.lines){
     const stack=[]
-    for(const part of lineParts(line)){
+    for(const part of cast(lineParts(line),1,singer)){
+     const rateAt=speed();part.syllables=part.syllables.map(s=>({...s,beats:s.beats/speed()}))
      const {pcm,ms,rate,contour}=await new Promise((resolve,reject)=>{
       pending={id:++job,resolve,reject}
       worker.postMessage({...part,id:job})
@@ -32,7 +37,7 @@ export function prepareCycle(audio,lang,seed,report,design=null){
      const buffer=audio.context.createBuffer(1,pcm.length,rate)
      buffer.copyToChannel(pcm,0)
      if(contour)line.contour=contour.map(c=>c.sample/rate)
-     stack.push(buffer);report({done:++done,n,ms,next:!!current})
+     buffer.beats=part.syllables.map(x=>x.beats);buffer.scoredAt=rateAt;stack.push(buffer);report({done:++done,n,ms,next:!!current})
     }
     clips.push(stack)
    }
@@ -61,7 +66,7 @@ export function sing(audio,frame,mix){
   const src=c.createBufferSource(),gain=c.createGain(),pan=c.createStereoPanner()
   gain.gain.value=.93/Math.sqrt(clips.length)
   pan.pan.value=clips.length===1?0:(i/(clips.length-1)-.5)*.84
-  src.buffer=buffer;src.connect(gain).connect(pan).connect(mix.bus('songs'))
+  src.buffer=phraseVoice(c,buffer,speed(),frame.phrase.duration-.06);src.connect(gain).connect(pan).connect(mix.bus('songs'))
   layer.nodes.add(src);src.onended=()=>{layer.nodes.delete(src);pan.disconnect()}
   src.start(frame.start)
  })

@@ -6,7 +6,7 @@ HARMONIA starts with **∞ · 5 min** selected. Press Play once. A new piece sta
 
 The 127 choices include 122 catalogue channels and 5 Classic channels. For embeds use the widget builder and the local `widgets/gaia.js` SDK with the `<gaia-radio>` element. Existing agent and ranking rules still apply.
 
-Test in an empty HTTPS directory. Make a full backup. Check SHA-256 and extract only Final-cPanel-Install.tar.gz using File Manager. Files 644, directories 755. Keep Source outside the web root. Refresh the offline copy in Settings and prepare voices separately. · `harmonia-400-ui2`
+Private test in an empty HTTPS directory. Make a full backup. Check SHA-256 and extract only Final-cPanel-Install.tar.gz using File Manager. Files 644, directories 755. Keep Source outside the web root. Refresh the offline copy in Settings and prepare voices separately. · `harmonia-400-ui2`
 
 ---
 

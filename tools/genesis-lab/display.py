@@ -1,0 +1,3 @@
+exec(open('dev/update.py').read().split('for file in')[0])
+patch('voyage/player.mjs',('      revision=audible.revision||0;', '      if(audible===frame)models.delete(audible);\n      revision=audible.revision||0;'),("const holiday=String(frame.phrase.gaia||'').startsWith('gaia-christmas-')", "const holiday=String(audio.gaiaChoice?.()?.id||'').startsWith('gaia-christmas-')&&String(frame.phrase.gaia||'').startsWith('gaia-christmas-')"))
+patch('genesis/tree.mjs',('unit=Math.min(W/680,H/600)','unit=Math.min(W/680,H/(w<620?755:600))'),('W/2,H/2)','W/2,H*(w<620?.565:.5))'),('const X=W/2/unit,Y=H/2/unit','const X=W/2/unit,Y=H*(w<620?.57:.5)/unit'),('  s.cost=', '  s.cost=') if False else (' const palette=', ' const palette='))

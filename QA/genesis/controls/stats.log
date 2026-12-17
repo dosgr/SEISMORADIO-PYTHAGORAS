@@ -1,0 +1,10 @@
+live 259 259 Counter({'atlas': 127, 'harmonia': 127, 'classic': 5})
+anomalies []
+classic max RSS 1132 medianCPU 114 median delay 3.184 peak 0.45486968755722046
+atlas max RSS 1246 medianCPU 117 median delay 2.051 peak 0.848578155040741
+harmonia max RSS 1120 medianCPU 106 median delay 1.599 peak 0.6790585517883301
+levels 132 132
+LUFS -23.13 -17.174999999999997 -13.28 1.173915445677257 true peak -1.02
+loudest ['Harmonia', 'gaia-night', 'f1', 1018, '-19.03', '-1.02', {'length': 7.919870055628139}]
+previews 84
+coverage 1295

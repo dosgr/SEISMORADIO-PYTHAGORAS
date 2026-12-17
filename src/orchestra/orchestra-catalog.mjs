@@ -3,6 +3,7 @@
 // Ratios describe synthetic resonators. They are illustrative models, not
 // measurements of named instruments or recordings of natural phenomena.
 export const resonators = {
+  winterSax: {ratios:[1,2.003,2.997,4.006,5.01,6.01],amplitudes:[.94,.69,.34,.26,.115,.065],attack:.048,decay:[1,.92,.78,.62,.48,.39],mix:.22,breath:true},
   bamboo: { ratios: [1, 2.76, 5.40], amplitudes: [1, .34, .12], decay: [.62, .20, .09] },
   bronze: { ratios: [1, 2.01, 2.71, 4.07, 5.43], amplitudes: [1, .45, .34, .20, .09], decay: [1, .74, .41, .26, .12] },
   glass: { ratios: [1, 2.32, 3.60, 5.11], amplitudes: [1, .33, .24, .12], decay: [1, .84, .38, .21] },

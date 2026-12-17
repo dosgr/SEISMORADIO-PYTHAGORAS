@@ -1,0 +1,14 @@
+http 501 presence.php
+ Ταχύτητα φωνής AI 0
+harmony Επίλεξε τους φθόγγους που ηχούν μαζί στο επιλεγμένο σημείο. 15
+memory Κράτησε τη σειρά της κύριας φωνής και επανάλαβέ τη. 2
+quiz Ποιο σημείο φτάνεις ανεβαίνοντας ημιτόνια; G + 12 4
+rhythm Ένα πάτημα ανά παλμό. Περίμενε την ένδειξη. 1
+engine ['running', 'classic', 1, 1.2000000476837158]
+http 501 presence.php
+en/ AI Voice Tempo 0
+harmony Select the pitches sounding together at the selected point. 15
+memory Remember and repeat this sequence from the lead voice. 2
+quiz Which point do you reach by moving clockwise in semitones? G♯ + 1 4
+rhythm Tap once per beat. Wait for the cue. 1
+engine ['running', 'classic', 1, 1.2000000476837158]

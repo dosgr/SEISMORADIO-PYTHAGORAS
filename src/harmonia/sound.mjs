@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+import {lease} from '../genesis/pool.mjs'
+import {normalize} from '../genesis/master.mjs'
+import {phraseVoice} from '../genesis/articulation.mjs'
 import {EarthAudio} from '../gaia/player.mjs'
 import {lineParts} from '../gaia/lyrics.mjs'
 import {field} from '../gaia/score.mjs'
@@ -26,10 +29,12 @@ export async function samples(c,s,signal){
  await Promise.all([load(),load(),load(),s.p&&ensemble.prepare(c,s.p,field[s.p.id])])
  return out
 }
+import {isIris,get,cast} from '../genesis/select.mjs'
 export async function voices(c,s,signal,progress=()=>{}){
  if(!s.vocal)return
  signal.throwIfAborted()
- const worker=new Worker(new URL(s.meta.edition===4?'./phoni.mjs':'../gaia/neural/singer.mjs',import.meta.url),{type:'module'})
+ const singer=get('singer')
+ const worker=lease(new URL(singer==='chiaki'?'../genesis/chiaki.mjs':isIris(singer)?'../genesis/worker.mjs':s.meta.edition===4||/^h[fm]/.test(singer)?'./phoni.mjs':'../gaia/neural/singer.mjs',import.meta.url))
  let fail
  const cancel=()=>{worker.terminate();fail?.(Error('Cancelled'))}
  signal.addEventListener('abort',cancel,{once:true})
@@ -39,14 +44,14 @@ export async function voices(c,s,signal,progress=()=>{}){
   let done=0
   for(const i of order){
    const stack=[]
-   for(const part of lineParts(s.vocal.lines[i])){
+   for(const part of cast(lineParts(s.vocal.lines[i]),s.meta.q,singer)){
     const {pcm,rate}=await new Promise((ok,no)=>{
      fail=no;worker.onerror=e=>no(Error(e.message))
      worker.onmessage=({data})=>data.error?no(Error(data.error)):ok(data)
      worker.postMessage({...part,id:i})
     })
     if(!pcm.some(x=>Math.abs(x)>.002)||pcm.some(x=>!Number.isFinite(x)))throw Error('Invalid vocal audio')
-    const buffer=c.createBuffer(1,pcm.length,rate);buffer.copyToChannel(pcm,0);stack.push(buffer)
+    const buffer=c.createBuffer(1,pcm.length,rate);buffer.copyToChannel(pcm,0);buffer.beats=part.syllables.map(x=>x.beats);buffer.scoredAt=s.originSpeed||s.meta.speed||1;stack.push(buffer)
    }
    if(s.meta.edition===4){
     const limit=Math.min(...s.frames.filter(f=>f.line===i).map(f=>f.duration-.17))
@@ -54,7 +59,7 @@ export async function voices(c,s,signal,progress=()=>{}){
    }
    s.clips[i]=stack;progress({done:++done,n:order.length,ready:done===order.length})
   }
- }finally{worker.terminate();signal.removeEventListener('abort',cancel)}
+ }finally{worker.park();signal.removeEventListener('abort',cancel)}
 }
 export function mixer(audio,s,layer,levels={}){
  const c=audio.context,buses={},compress=c.createDynamicsCompressor()
@@ -88,7 +93,8 @@ export async function extra(audio,s,frame,mix,valid){
  const {phrase,start}=frame,c=audio.context,layer=audio.layer
  if(!s.p)return
  const clips=s.clips?.[phrase.line]||[]
- for(const [i,buffer] of clips.entries()){
+ for(const [i,raw] of clips.entries()){
+  const buffer=phraseVoice(c,raw,s.meta.speed||1,phrase.duration-.14)
   const source=c.createBufferSource(),gain=c.createGain(),pan=c.createStereoPanner()
   const t=start+.055+i*.013,len=Math.min(buffer.duration,phrase.duration-.14)
   source.buffer=buffer
@@ -106,7 +112,7 @@ export function frame(s,f,start){
  return {algorithm:'harmonia-4',before:{phrase:f.index,channel:f.genre},after:{phrase:f.index+1,channel:f.genre},start,end:start+f.duration,inputs:s.meta.rows,records:s.meta.rows,phrase:f}
 }
 export async function render(meta,signal,report=()=>{},legacy=false){
- const s=plan(meta),rate=meta.q>2?44100:24000,c=new OfflineAudioContext(2,rate*meta.seconds,rate)
+ const s=plan(meta),rate=meta.q>2?44100:24000,c=new OfflineAudioContext(2,Math.round(rate*s.length),rate)
  const audio=new EarthAudio(()=>{});audio.context=c;audio.initialSeed=meta.seed
  audio.input=c.createGain();audio.input.gain.value=.86
  const high=c.createBiquadFilter();high.type='highpass';high.frequency.value=26;high.Q.value=.7
@@ -136,7 +142,7 @@ export async function render(meta,signal,report=()=>{},legacy=false){
    else await c.resume()
    await paused
    edge=f.offset+18
-   report({seconds:f.offset,total:meta.seconds})
+   report({seconds:f.offset,total:s.length})
   }
   signal.throwIfAborted()
   const start=f.offset+.01
@@ -150,7 +156,7 @@ export async function render(meta,signal,report=()=>{},legacy=false){
  if(result)await c.resume()
  const buffer=await (result||c.startRendering())
  signal.throwIfAborted()
- const l=buffer.getChannelData(0),r=buffer.getChannelData(1)
+ normalize(buffer);const l=buffer.getChannelData(0),r=buffer.getChannelData(1)
  let peak=0,power=0,env=0
  for(let i=0;i<l.length;i++){
   env=Math.max(Math.abs(l[i]),Math.abs(r[i]),env*.99955)

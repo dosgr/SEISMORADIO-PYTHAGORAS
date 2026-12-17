@@ -6,7 +6,7 @@ import {plan,ids} from './score.mjs'
 import {autoQuality} from './live.mjs'
 import {render,wav} from './sound.mjs'
 import {midi,xml,packageScore} from './files.mjs'
-const levels=['Economy','Standard','High','Ultra']
+const levels=['LIGHT','BALANCED','HIGH','ULTRA']
 const clock=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')
 function download(name,data){
  const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.download='Harmonia-'+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
@@ -29,7 +29,7 @@ export function mount(a,box,by,lang){
  }catch{}
  const o=a.hOptions??={seconds:preferred||300,q:-1,continuous:preferred===0}
  const element=(parent,tag,text='')=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
- element(box,'summary','GAIA HARMONIA ∞ · 4.0.0')
+ element(box,'summary','GAIA HARMONIA ∞ · GENESIS')
  const body=element(box,'div');body.style.cssText='padding:12px;display:grid;gap:10px;overflow-wrap:anywhere;min-width:0'
  const state=element(body,'strong'),info=element(body,'small')
  const bar=element(body,'input');bar.type='range';bar.min=0;bar.max=1000;bar.value=0;bar.style.width='100%';bar.ariaLabel=t('Θέση','Position')
@@ -69,8 +69,9 @@ export function mount(a,box,by,lang){
  }
  quality.onchange=change
  a.hRestore=m=>{
+  const complete=document.getElementById('gComplete');if(complete)complete.checked=!!m.custom?.complete
   theme.value=m.theme??-1;o.theme=+theme.value
-  o.personal=m.custom;input.value=m.custom?.lines.join('\n')||''
+  o.personal=m.custom;input.value=m.custom?.original||m.custom?.lines.join('\n')||''
   duration.value=m.seconds;quality.value=m.q
   Object.assign(o,{seconds:m.seconds,q:m.q,continuous:false})
   a.program=m.program;by('orchestra-program').value=m.program
@@ -88,14 +89,14 @@ export function mount(a,box,by,lang){
  bar.onchange=()=>{
   dragging=false
   const s=current()
-  replay(s.meta,Math.max(0,s.frames.findLastIndex(f=>f.offset<=s.meta.seconds*bar.value/1000)))
+  replay(s.meta,Math.max(0,s.frames.findLastIndex(f=>f.offset<=s.length*bar.value/1000)))
  }
  action(actions,'↺ '+t('Αρχή','Restart'),()=>replay(current().meta))
  action(actions,'★ '+t('Αποθήκευση','Save'),()=>{const s=current();commit([{name:s.title,meta:s.meta},...library])})
  action(actions,'JSON + '+t('Γεωμετρία','Geometry'),()=>download('score.json',packageScore(current())))
  action(actions,'MIDI',()=>download('score.mid',midi(current())))
  action(actions,'MusicXML · '+t('Μελωδία','Lead'),()=>download('lead.musicxml',xml(current())))
- const lyrics=action(actions,t('Στίχοι','Lyrics'),()=>download('lyrics.txt',current().frames.filter(f=>f.lyric).map(f=>clock(f.offset)+' '+f.lyric).join('\n')))
+ const lyrics=action(actions,t('Στίχοι','Lyrics'),()=>download('lyrics.txt',current().meta.custom?.original??current().frames.filter(f=>f.lyric).map(f=>clock(f.offset)+' '+f.lyric).join('\n')))
  function compress(buffer,signal,format){
   return new Promise((ok,no)=>{
    const w=new Worker(new URL(format==='MP3'?'./mp3.mjs':'./lossless.mjs',import.meta.url),{type:'module'})
@@ -154,7 +155,7 @@ export function mount(a,box,by,lang){
    for(const {meta:m} of data)if(m.edition===4){
     if(m.custom){
      const {personal}=await import('./personal.mjs')
-     m.custom=await personal(m.custom.lines.join('\n'),catalog[m.id]?.language||m.language)
+     m.custom=await personal(m.custom.original||m.custom.lines.join('\n'),catalog[m.id]?.language||m.language,m.custom.complete)
     }
     plan(m)
    }
@@ -192,7 +193,7 @@ export function mount(a,box,by,lang){
    if((await cache.keys()).length===manifest.length)voiceButton.textContent='EL + EN ✓'
   }
  }).catch(()=>{})
- action(more,t('Αφαίρεση offline φωνών','Remove offline voices'),async()=>{await caches.delete('harmonia-voices-4:'+new URL('../../',import.meta.url).href);notice.textContent='✓';voiceButton.textContent='Offline EL + EN · ~165 MB'})
+ action(more,t('Αφαίρεση offline φωνών','Remove offline voices'),async()=>{await caches.delete('genesis-chiaki-1.8:'+new URL('../genesis/voices/chiaki-1.8/',import.meta.url).href);await caches.delete('harmonia-voices-4:'+new URL('../../',import.meta.url).href);notice.textContent='✓';voiceButton.textContent='Offline EL + EN · ~165 MB'})
  const singer=()=>catalog[a.hId()]?.language||(a.hId()==='gaia-grand'&&a.enableAI?(a.nativeSolo?'el':'en'):'')
  const poetry=element(body,'details')
  poetry.style.order="0";more.style.order="1";notice.style.order="2"
@@ -208,11 +209,11 @@ export function mount(a,box,by,lang){
  label.append(t(' Αναμονή για όλες τις φωνές από την επόμενη έναρξη',' Wait for all voices from the next start'))
  const editor=element(poetry,'details')
  element(editor,'summary',t('Δικό μου ρεφρέν','My own chorus'))
- element(editor,'p',t('4 γραμμές στη γλώσσα του τραγουδιού, 5–11 συλλαβές ανά γραμμή. Η εφαρμογή αρχίζει νέο τραγούδι. Το κείμενο περιλαμβάνεται στις αποθηκεύσεις και στην κοινοποίηση JSON.','4 lines in the song language, 5–11 syllables each. Apply starts a new song. Text is included in saves and shared JSON.'))
- const input=element(editor,'textarea');input.rows=4;input.maxLength=364;input.style.width='95%';input.ariaLabel=t('Ρεφρέν','Chorus');input.value=o.personal?.lines.join('\n')||''
+ element(editor,'p',t('Μία ή περισσότερες γραμμές ρεφρέν. Οι μεγάλες γραμμές χωρίζονται σε φράσεις.','One or more chorus lines. Long lines split into phrases.'))
+ const input=element(editor,'textarea');input.rows=4;input.maxLength=16384;input.style.width='95%';input.ariaLabel=t('Ρεφρέν','Chorus');input.value=o.personal?.original||o.personal?.lines.join('\n')||''
  action(editor,t('Εφαρμογή','Apply'),async()=>{
   const {personal}=await import('./personal.mjs')
-  o.personal=await personal(input.value,singer());change()
+  o.personal=await personal(input.value,singer(),document.getElementById('gComplete')?.checked);change()
  })
  action(editor,t('Αυτόματο ρεφρέν','Automatic chorus'),()=>{input.value='';o.personal=null;change()})
  const heading=element(poetry,'h3'),buttons=element(poetry,'div')
@@ -257,14 +258,14 @@ export function mount(a,box,by,lang){
   }
   if(!s)follow(null,null)
   if(!s){state.textContent=a.hError||t('Πάτησε Play','Press Play');info.textContent=desc.textContent='';bar.value=0;return}
-  const elapsed=Math.min(s.meta.seconds,Math.max(0,(a.context?.currentTime||0)-a.hBegin))
+  const elapsed=Math.min(s.length,Math.max(0,(a.context?.currentTime||0)-a.hBegin))
   const f=s.frames.findLast(x=>x.offset<=elapsed)||s.frames[0]
   if(a.playing||s!==shown||!log.textContent)follow(s,f)
   const progress=s.vocal&&a.gaiaProgress
   state.textContent=s.title+' · '+levels[s.meta.q]+(progress?.error?t(' · Χωρίς φωνή',' · No voice'):progress?.n?' · AI '+progress.done+'/'+progress.n:'')
   if(a.playing||!info.textContent){
-   info.textContent=clock(elapsed)+' / '+clock(s.meta.seconds)+' · '+t(section[f.section],f.section)+' · '+f.plan[0].bpm+' BPM · '+s.groups.join('+')+' · '+(f.lyric&&!s.clips?.[f.line]?t('Οργανική συνοδεία','Instrumental'):(f.lyric||''))
-   if(!dragging)bar.value=elapsed/s.meta.seconds*1000
+   info.textContent=clock(elapsed)+' / '+clock(s.length)+' · '+t(section[f.section],f.section)+' · '+f.plan[elapsed-f.offset>=f.plan[0].duration?1:0].bpm.toFixed(1)+' BPM · '+s.groups.join('+')+' · '+(f.lyric&&!s.clips?.[f.line]?t('Οργανική συνοδεία','Instrumental'):(f.lyric||''))
+   if(!dragging)bar.value=elapsed/s.length*1000
   }
   const src=s.meta.rows.map(r=>r.id+' '+(r.historic?'historical':r.availability)+' '+new Date(r.windowStart).toISOString()).join(' · ')
   desc.textContent='MIDI '+s.tonic+' · '+s.parts.join(', ')+' · Seed '+s.meta.seed+' · '+src

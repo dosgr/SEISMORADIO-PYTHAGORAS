@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Each score owns a mode, pulse grouping, degrees, root movement and ensemble.
+import {arrangeProgram} from '../genesis/performance.mjs'
 import {resonators} from '../orchestra/orchestra-catalog.mjs'
 import {layout,lineParts} from './lyrics.mjs'
 import {chart,arrange} from './arrangements.mjs'
 const modes={ion:[0,2,4,5,7,9,11],dor:[0,2,3,5,7,9,10],aeo:[0,2,3,5,7,8,10],mix:[0,2,4,5,7,9,10],lyd:[0,2,4,6,7,9,11],hij:[0,1,4,5,7,8,10],har:[0,2,3,5,7,8,11],phr:[0,1,3,5,7,8,10]}
 const plans={
+ christmas:['116 33 ion 02454210 03450430 celesta harp pizzicato','90 22 ion 04265742 05341450 violin harp cello horn strings','134 22 mix 24654210 16251420 winterSax piano bass drums','54 33 lyd 04675420 00553340 glassBell harp strings'],
  voices:[
  '78 33 lyd 02467542 0345 violin harp cello','66 32 dor 02135420 0320 reedPipe harp cello',
  '98 22 mix 02435642 0354 clarinet piano bass','76 33 dor 03242010 0034 guitar piano bass',
@@ -41,6 +43,7 @@ const plans={
  grand:['84 22 har 02467542 0534 violin harp cello']
 }
 export function design(p){
+ if(p.festive)return {...chart(11),bpm:92,parts:['celesta','piano','bass','drums'],scale:'ion',festive:true}
  if(p.group==='songs')return chart(p.i)
  const [bpm,meter,scale,motif,path,...parts]=plans[p.group][p.i].split(' ')
  return {bpm:+bpm,groups:[...meter].map(Number),scale,motif:[...motif].map(Number),path:[...path].map(Number),parts}
@@ -78,7 +81,8 @@ export function compose(profile,inputs,index,seed,program,cycle=null){
   const sound=Object.hasOwn(resonators,instrument)?{instrument:"resonator",material:instrument}:{instrument}
   notes.push({...sound,role,pitch,time,duration:Math.min(len,duration-time),velocity:Math.round(velocity),pan,cents:0,slide:0,vibrato:role==='lead'?7:0,variant:(trace+index+notes.length)%3,station:row.id,source:row.sha256,...extra})
  }
- const rootIndex=section?.line>=0?section.line:index
+ const flip=((seed^trace)>>>0)
+ const rootIndex=(section?.line>=0?section.line:index)+(flip%5)
  const vocal=section?.line>=0?song.lines[section.line]:null
  const level=(.73+.33*energy)*(program==='sleep'?.72:1)
  for(let b=0;b<bars;b++){
@@ -99,10 +103,10 @@ export function compose(profile,inputs,index,seed,program,cycle=null){
   const steps=sparse?3:section?.section==='solo'?8:4
   for(let j=0;j<steps;j++){
    const k=b*4+j,offset=(index%4===3?7-k:k)+8
-   let value=d.motif[(offset+(index>>2)%4)%8]
+   let value=d.motif[(offset+(index>>2)%4+(flip>>>4)%8)%8]
    if(index%8===7&&b===1&&j===steps-1)value=0
    else if(j===2)value+=Math.round((direction-.5)*3)
-   const start=pos+bar*j/steps
+   const start=pos+bar*(j+(j%2)*((flip>>>9)%6)*.024)/steps
    add(index%6===5&&j%2?keys:solo,vocal?'response':'lead',degree(value),start,bar/steps*(.63+.32*colour),(vocal?30:62)*level,-.21)
   }
  }
@@ -134,8 +138,20 @@ export function compose(profile,inputs,index,seed,program,cycle=null){
    add('voices','colour',x.pitch,x.time,Math.min(next-x.time,x.duration+.35),62,0,{cue:true})
   }
  }
+ if(profile.id.startsWith('gaia-christmas-')){
+   const swing=profile.id.endsWith('-jazz')
+   if(swing)for(const n of notes)if(n.role==='lead'){
+     if(n.time%unit>unit*.3)n.time=Math.min(duration-.05,n.time+.13*unit)
+     n.slide=-22;n.vibrato=9
+   }
+   if(profile.id.endsWith('-symphony')){
+    for(let j=0;j<2;j++){add('horn','answer',degree((index+j)%5),bar*j+.08,bar*.72,46,.32);add('strings','texture',degree(4),bar*j,bar*.95,32,-.32)}
+   }
+   for(let j=0;j<2;j++)add('glassBell','star',degree((index+j+flip)%5)+12,j*bar,bar*.75,47,.45-j*.9)
+   if(swing)for(let j=0;j<8;j++)add('drums','rhythm',42,j*unit,.08,j%2?34:22,.26)
+ }
  notes.sort((a,b)=>a.time-b.time)
- return {genre:profile.base,lead:solo,arrangement:profile.id,gaia:profile.id,program,tonic,index,duration,sources,notes,
+ return arrangeProgram({genre:profile.base,lead:solo,arrangement:profile.id,gaia:profile.id,program,tonic,index,duration,sources,notes,
   degreeCents:scale.map(x=>100*x),mapping:{energy,colour,pulse,direction},plan:Array.from({length:bars},()=>({bpm,beatGroups,duration:bar})),
-  section:section?.section,lyric:vocal?.text,line:section?.line,clip:field[profile.id]?.[index%field[profile.id]?.length]}
+  section:section?.section,lyric:vocal?.text,line:section?.line,clip:field[profile.id]?.[index%field[profile.id]?.length]},program)
 }
