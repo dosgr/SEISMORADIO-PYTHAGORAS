@@ -1,3 +1,23 @@
+## 5.0.1 · 2026-12-18 · GAIA GENESIS ∞ · genesis-501-turbo1
+
+### Ελληνικά
+
+- **GAIA TURBO ∞**. Το PLAY ξεκινά τη μουσική χωρίς να περιμένει φωνητική σύνθεση. Ο διακόπτης AI Voices ξεκινά στο OFF σε καθαρό προφίλ. Τα οργανικά δείγματα και οι ηχογραφήσεις φύσης παραμένουν διαθέσιμα.
+- **GAIA NAVIGATION ∞**. Αναζήτηση και αλφαβητική ταξινόμηση ανά γλώσσα σε πτυσσόμενες κατηγορίες. Διατηρούνται τα 132 κανάλια, οι Classic, Atlas και GAIA HARMONIA, τα πέντε προγράμματα και τα πέντε κανάλια GAIA CHRISTMAS.
+- **GAIA PHONI ∞**. Με ON η επιλεγμένη φωνή προετοιμάζεται ασύγχρονα ενώ η μουσική συνεχίζει. Οι 14 επιλογές περιλαμβάνουν συνδυασμούς φωνών. Η επαναχρησιμοποίηση φράσεων και ενός αδρανούς worker περιορίζει την επανάληψη εργασίας. Η πρώτη σύνθεση μπορεί ακόμη να αργεί.
+- **Mobile Player**. Κυκλικό PLAY/PAUSE με ένδειξη προετοιμασίας, 68 px σε υπολογιστή, 76 px στην αφή και 72 px σε πολύ στενή οθόνη. Παραμένουν τα BOOST +20%, Tempo +4 και ανεξάρτητο AI Voice Tempo.
+- **PWA**. Προετοίμασε ξανά την offline αποθήκευση. Κλείσε όλες τις παλιές καρτέλες και άνοιξε ξανά την εφαρμογή. Στην τοπική δοκιμή μετάβασης η άμεση επανεκκίνηση είχε μία λήξη χρόνου ενώ η επανάληψη με αναμονή τεσσάρων δευτερολέπτων πέτυχε.
+
+### English
+
+- **GAIA TURBO ∞** starts music independently of singing. AI Voices defaults to OFF in a fresh profile. Instrument samples and field recordings remain available without neural voice downloads.
+- **GAIA NAVIGATION ∞** adds language-aware alphabetical groups, expandable menus and station search. All 132 channels, Classic, Atlas and GAIA HARMONIA, five programs and five Christmas stations remain available.
+- **GAIA PHONI ∞** prepares the selected voice asynchronously during playback. Its 14 choices include ensemble profiles. Phrase reuse and a single idle worker reduce repeat work. Initial synthesis can still take time.
+- **Mobile Player** keeps the circular control and shows loading feedback. PLAY/PAUSE measures 68 px on desktop, 76 px for touch and 72 px on narrow screens. BOOST +20%, Tempo +4 and independent AI Voice Tempo remain available.
+- **PWA**. Prepare offline storage again. Close all old tabs before reopening. One immediate local upgrade timed out. A repeat with a four-second wait succeeded.
+
+[Μετρήσεις / Measurements](docs/RELEASE-v5.0.1.md)
+
 ## 5.0.0 · 2026-12-17 · GAIA GENESIS ∞ · genesis-500-controls1
 
 ### Ελληνικά

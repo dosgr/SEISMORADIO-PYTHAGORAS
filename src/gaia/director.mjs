@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+import {gate} from '../genesis/optional.mjs'
 import {lease} from '../genesis/pool.mjs'
 import {phraseVoice} from '../genesis/articulation.mjs'
 // One worker per active player, with a single outstanding inference and two bounded song buffers.
@@ -8,7 +9,7 @@ export function prepareCycle(audio,lang,seed,report,design=null){
  const singer=get('singer')
  const worker=lease(new URL(singer==='chiaki'?'../genesis/chiaki.mjs':isIris(singer)?'../genesis/worker.mjs':design?.festive||/^h[fm]/.test(singer)?'../harmonia/phoni.mjs':'./neural/singer.mjs',import.meta.url))
  let job=0,stopped=false,pending,ready=null,current=null,started=-1,rendering=false
- const stop=()=>{stopped=true;worker.park();pending?.reject(Error('Cancelled'));pending=null;ready=current=null}
+ const stop=()=>{stopped=true;if(!audio.aiEnabled)worker.terminate();else worker.park();pending?.reject(Error('Cancelled'));pending=null;ready=current=null}
  worker.onerror=e=>pending?.reject(Error(e.message))
  worker.onmessage=({data})=>{
   if(data.id!==pending?.id)return
@@ -40,11 +41,12 @@ export function prepareCycle(audio,lang,seed,report,design=null){
      buffer.beats=part.syllables.map(x=>x.beats);buffer.scoredAt=rateAt;stack.push(buffer);report({done:++done,n,ms,next:!!current})
     }
     clips.push(stack)
+    if(clips.length===1&&!current){ready={score,clips};audio.queue=[]}
    }
-   ready={score,clips};report({done:n,n,ready:true,next:!!current})
+   if(current?.score!==score)ready={score,clips};report({done:n,n,ready:true,next:!!current})
    audio.queue=[]
   }catch(e){if(!stopped){report({error:String(e)});stop()}}
-  finally{rendering=false}
+  finally{rendering=false;if(current&&!ready&&!stopped&&current.score.lines.length===current.clips.length)queueMicrotask(next)}
  }
  next()
  return {stop,take(index,commit){
@@ -60,14 +62,18 @@ export function prepareCycle(audio,lang,seed,report,design=null){
 }
 export function sing(audio,frame,mix){
  const clips=frame.clips
- if(!clips)return
+ if(!audio.aiEnabled||!clips)return
  const c=audio.context,layer=audio.layer
  clips.forEach((buffer,i)=>{
   const src=c.createBufferSource(),gain=c.createGain(),pan=c.createStereoPanner()
-  gain.gain.value=.93/Math.sqrt(clips.length)
+  const at=Math.max(frame.start,c.currentTime)
+  gain.gain.setValueAtTime(0,at)
+  gain.gain.linearRampToValueAtTime(.93/Math.sqrt(clips.length),at+.008)
   pan.pan.value=clips.length===1?0:(i/(clips.length-1)-.5)*.84
-  src.buffer=phraseVoice(c,buffer,speed(),frame.phrase.duration-.06);src.connect(gain).connect(pan).connect(mix.bus('songs'))
+  src.buffer=phraseVoice(c,buffer,speed(),frame.phrase.duration-.06);src.connect(gain).connect(pan).connect(gate(audio,mix.bus('songs')))
   layer.nodes.add(src);src.onended=()=>{layer.nodes.delete(src);pan.disconnect()}
-  src.start(frame.start)
+  const len=Math.min(src.buffer.duration,frame.phrase.duration-.025)
+  gain.gain.setTargetAtTime(0,at+Math.max(.012,len-.05),.012)
+  src.start(at);src.stop(at+len)
  })
 }

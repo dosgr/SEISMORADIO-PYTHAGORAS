@@ -48,7 +48,7 @@ export function mountGaia({by,audio,root,params,entry,lang,mode,setVoyageMode}){
    select.onchange=async()=>{
     audio.stopSinging();audio.enableAI=select.value!=='off';audio.nativeSolo=select.value==='el'
     refresh()
-    if(audio.playing)await audio.start(profile.base)
+    audio.setAI(audio.enableAI)
    }
    label.append(select);song.after(label)
   }

@@ -13,7 +13,7 @@ import {mountRestControls} from './project/rest-controls.mjs';
 import {atlasChannels} from './orchestra/atlas-catalog.mjs';
 import {renderAtlasOptions} from './orchestra/atlas-ui.mjs';
 import {STYLE} from './channel-info.js?v=2.0.2';
-import {encodeProof,verifyProof} from './proof.js?v=2.0.2';
+const proofTools=()=>import('./proof.js?v=2.0.2');
 import {mountSupport} from './support.js';
 import {deployment} from './deployment.mjs';
 
@@ -21,7 +21,7 @@ const root=new URL('../',import.meta.url);
 const preferencesKey=`pythagoras.1.0.1:${root.pathname}:preferences`;
 const randomSeeds=()=>[...crypto.getRandomValues(new Uint32Array(2))];
 let sessionSeeds=randomSeeds(), voyageUI, mode='radio', modeRequest=0;
-const words=await fetch(new URL('words.json?v=5.0.0',import.meta.url)).then(response=>response.json());
+const words=await fetch(new URL('words.json?v=5.0.1',import.meta.url)).then(response=>response.json());
 const by=id=>document.getElementById(id);
 let lang=document.documentElement.lang==='en'?'en':'el';
 const word=key=>words[key]?.[lang==='en'?1:0]||key;
@@ -108,7 +108,7 @@ let program='original';
 try {const saved=localStorage.getItem(programKey)??localStorage.getItem(legacyProgramKey);if(Object.hasOwn(programs,saved))program=saved;} catch {}
 for(const [id,names] of Object.entries(programs))programControl.add(new Option(names[document.documentElement.lang==='el'?'el':'en'],id));
 programControl.value=program;
-const audio=new EarthAudio(state=>{if(state==='paused'&&audio.hEnded&&playingFrom){renderedTime+=(performance.now()-playingFrom)/1000;playingFrom=0;audio.hEnded=false}currentState=state;renderPlayer();});
+const audio=new EarthAudio(state=>{if(state==='paused'&&audio.hEnded&&playingFrom){renderedTime+=(performance.now()-playingFrom)/1000;playingFrom=0;audio.hEnded=false}currentState=state;renderPlayer();audio.updateAI?.();});
 audio.initialSeed=sessionSeeds[0];audio.program=program;
 audio.onScoreSeed=seed=>{sessionSeeds=[seed,(Math.imul(seed,2654435761)^sessionSeeds[1])>>>0]};
 audio.engine=engine;audio.channel=prefs.channel;audio.volume=prefs.volume;audio.muted=prefs.mute;audio.bufferSeconds=prefs.bufferSeconds;
@@ -148,6 +148,8 @@ engineChoice.addEventListener('change',async()=>{
   try {if(engine!=='harmonia')localStorage.setItem(engineKey,engine);}catch{}
   if(classicRadio()&&!baseIds.includes(prefs.channel))prefs.channel='ambient';
   if(!classicRadio()&&infiniteChannel)prefs.channel=gaia?.base??infiniteChannel;
+  if(classicRadio()&&baseIds.includes(engineChoice.dataset.requested))prefs.channel=engineChoice.dataset.requested
+  delete engineChoice.dataset.requested
   audio.engine=engine;displayHarmonia();
   audio.channel=prefs.channel;
   applyChannels();renderPlayer();save();
@@ -241,17 +243,29 @@ function renderPlayer() {
   by('play-cue').hidden=playedOnce;
   text('engine-state',word(interrupted?'audioInterrupted':currentState)+(audio.playing&&audio.quality==='synthetic'?` · ${word('synthetic')}`:''));
   text('track-name',gaia?.[lang]??channelName(prefs.channel));
+  const loading=audio.playing&&!interrupted&&['loadingAudio','waitingData'].includes(currentState)
+  by('play').setAttribute('aria-busy',String(loading))
   by('play').dataset.playing=String(audio.playing&&!interrupted);
   by('sea-play').hidden=audio.playing&&!interrupted;
   by('sea-play').textContent=word(interrupted?'resume':'voyageStart');
-  by('play').setAttribute('aria-label',word(interrupted?'resume':audio.playing?'pause':'play'));
+  by('play').setAttribute('aria-label',loading?(lang==='el'?'Προετοιμασία · Ακύρωση':'Loading · Cancel'):word(interrupted?'resume':audio.playing?'pause':'play'));
   by('mute').setAttribute('aria-pressed',String(prefs.mute));
   by('mute').setAttribute('aria-label',word(prefs.mute?'unmute':'mute'));
   text('mute',prefs.mute?'◖×':'◖))');
 }
+let adaptiveLow=navigator.connection?.saveData||navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2
+let frames=0,slow=0,lastFrame=0
+function assess(t){
+ if(document.hidden){lastFrame=0;return}
+ if(lastFrame&&t-lastFrame>48)slow++
+ lastFrame=t
+ if(++frames===100){if(slow>23&&!adaptiveLow){adaptiveLow=true;settings()}return}
+ requestAnimationFrame(assess)
+}
+if(!adaptiveLow)requestAnimationFrame(assess)
 function settings() {
   const night=document.body.classList.contains('night-listening');
-  globe.setSettings({graphics:prefs.graphics&&!prefs.eco&&!night,effects:prefs.effects&&!prefs.eco&&!night,rotate:prefs.rotate&&!night,low:prefs.low||prefs.eco||night});
+  globe.setSettings({graphics:prefs.graphics&&!prefs.eco&&!night,effects:prefs.effects&&!prefs.eco&&!night,rotate:prefs.rotate&&!night,low:adaptiveLow||prefs.low||prefs.eco||night});
   save();
 }
 for(const key of ['graphics','effects','rotate','low','eco']) {
@@ -442,10 +456,11 @@ document.addEventListener('visibilitychange',()=>{
   if(!document.hidden&&audio.playing&&['suspended','interrupted'].includes(audio.context?.state))resumeAudio();
 });
 
-by('export').addEventListener('click',()=>{
+by('export').addEventListener('click',async()=>{
   if(gaia||engine==='harmonia'){text('proof-status',lang==='el'?'Η εξαγωγή αποδεικτικών διατίθεται για Atlas και Classic.':'Proof export is available for Atlas and Classic.');return;}
   const bundle=audio.proof();
   if(!bundle.frames.length){editedProof='proofEmpty';text('proof-status',word(editedProof));return;}
+  const {encodeProof}=await proofTools();
   const url=URL.createObjectURL(new Blob([JSON.stringify(encodeProof(bundle),null,2)],{type:'application/json'}));
   const anchor=elm('a');anchor.href=url;anchor.download='pythagoras-v1-seismic-evidence.json';
   anchor.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
@@ -453,7 +468,7 @@ by('export').addEventListener('click',()=>{
 by('verify').addEventListener('change',async()=>{
   const file=by('verify').files[0];
   if(!file)return;
-  try {if(file.size>35_000_000)throw Error('size');const proof=JSON.parse(await file.text());await verifyProof(proof);
+  try {if(file.size>35_000_000)throw Error('size');const proof=JSON.parse(await file.text());await (await proofTools()).verifyProof(proof);
     editedProof='proofOk';}
   catch {editedProof='proofFail';}
   text('proof-status',word(editedProof));by('verify').value='';
@@ -461,7 +476,7 @@ by('verify').addEventListener('change',async()=>{
 
 function translate(nextLanguage,push=false) {
   lang=nextLanguage;
-  document.documentElement.lang=lang;audio.genesisTranslate?.(lang);
+  document.documentElement.lang=lang;audio.genesisTranslate?.(lang);audio.updateAI?.();
   applyChannels();
   for(const option of programControl.options)option.textContent=programs[option.value][lang];
   const target=new URL(lang==='en'?'en/':'./',root);
@@ -623,3 +638,7 @@ function displayHarmonia(){
 }
 displayHarmonia()
 import {mountGenesis} from './genesis/ui.mjs';mountGenesis(audio,lang)
+import {controls} from './genesis/optional.mjs'
+import {navigation} from './genesis/navigation.mjs'
+controls(audio,()=>lang)
+navigation(by('channel'))

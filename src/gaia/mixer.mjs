@@ -22,7 +22,10 @@ export function attach(audio,entry,fail){
   const profile=entry()
   if(!profile||frame.before.channel!==profile.base||audio.activeEngine!=='atlas')return
   if(frame.phrase.gaia!==profile.id)return
-  if(frame.clips)audio.sing(audio,frame,mix)
+  if(audio.aiEnabled){
+   frame.clips??=frame.cycleClips?.[frame.phrase.line]
+   if(frame.clips)audio.sing(audio,frame,mix)
+  }
   activeLayer=audio.layer;music()
   const valid=()=>entry()===profile&&audio.playing&&frame.generation===audio.generation&&audio.layer===activeLayer
   if(profile.group==='songs')return

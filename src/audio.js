@@ -289,10 +289,12 @@ export class EarthAudio {
       const frame=this.queue.shift();
       for(const note of frame.phrase.notes) this.pending.push({note,time:frame.start+note.time});
       frame.generation=this.generation;
+      if(frame.cycleClips){frame.clips=frame.cycleClips[frame.phrase.line];delete frame.cycleClips}
       this.produced.push(frame);
       if(this.produced.length>this.savedWindow) this.produced.shift();
       this.state=frame.after;this.next=frame.end;
       this.onFrame?.({...frame,generation:this.generation});
+      this.optionalFrame?.(frame);
     }
     this.pending.sort((a,b)=>a.time-b.time);
     const noteHorizon=document.hidden?8:1.05;

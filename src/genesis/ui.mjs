@@ -8,7 +8,7 @@ export function mountGenesis(audio,lang){
  audio.genesisTranslate=next=>{
   if(next===lang)return
   const keep=el.open,complete=$('Complete').checked
-  playing.forEach(s=>s.stop());ctx?.close();el.remove();strip.remove();clearInterval(meterTimer)
+  audio.cancelPreview?.();ctx?.close();el.remove();strip.remove();clearInterval(meterTimer)
   mountGenesis(audio,next)
   document.querySelector('#genesis').open=keep;document.querySelector('#gComplete').checked=complete
  }
@@ -22,7 +22,7 @@ export function mountGenesis(audio,lang){
  <label><input id="gBoost" type="checkbox"> ${t('Ενίσχυση 100%','Boost 100%')}</label>
  <label><input id="gComplete" type="checkbox"> ${t('Συμπλήρωση ρεφρέν','Complete chorus')}</label>
  <small id="gStatus" role="status"></small></div>
- <details><summary>${t('Βοήθεια','Help')}</summary><p>${t('Επίλεξε AI Song. Η Iris είναι πειραματική τραγουδιστική χροιά με συνθετικά σύμφωνα. Οι αγγλικές φωνές Kokoro προσεγγίζουν τα ελληνικά. Η αλλαγή τραγουδιστή στη Harmonia ξαναρχίζει τη φράση. Χωρίς συμπλήρωση παραμένουν μόνο οι δικές σου γραμμές στο ρεφρέν.','Choose an AI Song. Iris uses experimental sung timbre and synthetic consonants. English Kokoro voices approximate Greek. Harmonia restarts the phrase on singer changes. With completion off, the chorus keeps your lines.')}</p></details>`
+ <details><summary>${t('Βοήθεια','Help')}</summary><p>${t('Επίλεξε AI Song. Η Iris είναι πειραματική τραγουδιστική χροιά με συνθετικά σύμφωνα. Οι αγγλικές φωνές Kokoro προσεγγίζουν τα ελληνικά. Ενεργοποίησε τις AI Φωνές για ακρόαση. Χωρίς συμπλήρωση παραμένουν μόνο οι δικές σου γραμμές στο ρεφρέν.','Choose an AI Song. Iris uses experimental sung timbre and synthetic consonants. English Kokoro voices approximate Greek. Enable AI Voices to listen. With completion off, the chorus keeps your lines.')}</p></details>`
  document.querySelector('#settings').before(el)
  const $=s=>el.querySelector('#g'+s),sel=$('Voice'),tempo=$('Tempo'),status=$('Status')
  const save=(k,v)=>{try{localStorage.setItem('genesis.'+k,v)}catch{status.textContent='Storage unavailable'}}
@@ -33,8 +33,7 @@ export function mountGenesis(audio,lang){
  const display=()=>out.value=(+vt.value>0?'+':'')+vt.value
  display()
  vt.oninput=vt.onchange=()=>{display();save('voiceTempo',vt.value)}
- const restart=async()=>{if(audio.playing){const bank=audio.hRun&&audio.hScore?.meta.id===audio.hId?.()?audio.bank:null;audio.pause(.14);if(audio.hResume&&bank)audio.hResume.bank=bank;await audio.start().catch(e=>status.textContent=e.message)}}
- sel.onchange=()=>{save('singer',sel.value);restart()}
+ sel.onchange=()=>{save('singer',sel.value);audio.setAI(audio.aiEnabled)}
  const showTempo=tempo.oninput;tempo.oninput=tempo.onchange=()=>{showTempo();if(get("tempo","4")===tempo.value)return;save('tempo',tempo.value);audio.queue=[];audio.retimeBars(speed());cancelAnimationFrame(audio.tempoFrame);audio.tempoFrame=requestAnimationFrame(()=>audio.tick())}
  const strip=document.createElement('div')
  strip.style.cssText='display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0'
@@ -87,22 +86,28 @@ export function mountGenesis(audio,lang){
  el.querySelector('details p').append(' '+t('RANDOM δημιουργεί νέα παρτιτούρα στο ίδιο κανάλι. Στο +8 η ταχύτητα διπλασιάζεται. Η ταχύτητα αλλάζει από την επόμενη διαθέσιμη φράση. Η CHiAKi χρειάζεται ισχυρή συσκευή και προσεγγίζει τα ελληνικά με ισπανικά και αγγλικά φωνήματα.','RANDOM creates a new score on this channel. +8 doubles the score tempo. Tempo takes effect at the next available phrase. CHiAKi needs a powerful device and approximates Greek with Spanish and English phonemes.'))
  const boost=$('Boost');boost.checked=get('boost','1')==='1'
  boost.onchange=()=>{save('boost',+boost.checked);audio.master?.port.postMessage(boost.checked)}
- let ctx,playing=[]
+ let ctx,playing=[],serial=0,pending
+ audio.cancelPreview=()=>{
+  serial++;pending?.();pending=null;playing.forEach(s=>{try{s.stop()}catch{}});playing=[]
+  audio.previewing=false;$('Preview').disabled=!audio.aiEnabled;status.textContent=''
+ }
  $('Preview').onclick=async()=>{
-  $('Preview').disabled=true;status.textContent='…';let worker
+  if(!audio.aiEnabled||audio.previewing)return
+  const token=++serial
+  audio.previewing=true;$('Preview').disabled=true;status.textContent='…';let worker
   try{
    ctx??=new AudioContext();await ctx.resume();playing.forEach(s=>s.stop());playing=[]
    const {scan}=await import('../harmonia/poesis.mjs'),{personal}=await import('../harmonia/personal.mjs')
    const pick=auditions.value==='*'?sel.value:auditions.value
    const text=t('Ο άνεμος φυσά','The wind is calling'),{lex}=await personal(text,lang)
    const part={voice:t('el_solo','af_heart'),words:[],syllables:scan(text,lang,lex).map((a,i)=>({...a,note:[62,65,67,65,64,62][i%6],beats:.42}))}
-   worker=lease(new URL(pick==='chiaki'?'chiaki.mjs':isIris(pick)?'worker.mjs':'../harmonia/phoni.mjs',import.meta.url))
+   if(token!==serial)return;worker=lease(new URL(pick==='chiaki'?'chiaki.mjs':isIris(pick)?'worker.mjs':'../harmonia/phoni.mjs',import.meta.url))
    const list=cast([part],1,pick),vtAtClick=voiceTempo()
    for(const v of list){
-    const {rate,pcm}=await new Promise((ok,no)=>{worker.onmessage=e=>e.data.error?no(Error(e.data.error)):ok(e.data);worker.onerror=e=>no(Error(e.message));worker.postMessage(v)})
-    const src=ctx.createBufferSource(),gain=ctx.createGain();gain.gain.value=.65/list.length;const raw=ctx.createBuffer(1,pcm.length,rate);raw.copyToChannel(pcm,0);raw.beats=v.syllables.map(x=>x.beats);src.buffer=phraseVoice(ctx,raw,1,Infinity,vtAtClick);src.connect(gain).connect(ctx.destination);playing.push(src)
+    const {rate,pcm}=await new Promise((ok,no)=>{pending=()=>{worker.terminate();no(Error("Cancelled"))};worker.onmessage=e=>e.data.error?no(Error(e.data.error)):ok(e.data);worker.onerror=e=>no(Error(e.message));worker.postMessage(v)})
+    if(token!==serial)return;const src=ctx.createBufferSource(),gain=ctx.createGain();gain.gain.value=.65/list.length;const raw=ctx.createBuffer(1,pcm.length,rate);raw.copyToChannel(pcm,0);raw.beats=v.syllables.map(x=>x.beats);src.buffer=phraseVoice(ctx,raw,1,Infinity,vtAtClick);src.connect(gain).connect(ctx.destination);playing.push(src)
    }
    const at=ctx.currentTime+.03;playing.forEach(s=>s.start(at));status.textContent=text
-  }catch(e){status.textContent=String(e)}finally{worker?.park();$('Preview').disabled=false}
+  }catch(e){if(token===serial)status.textContent=String(e)}finally{worker?.park();if(token===serial){pending=null;audio.previewing=false;$('Preview').disabled=!audio.aiEnabled}}
  }
 }

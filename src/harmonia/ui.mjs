@@ -15,6 +15,7 @@ export function mount(a,box,by,lang){
  const t=(el,en)=>lang==='el'?el:en
  const key='my.gaia.4:'+new URL('../../',import.meta.url).pathname
  let library=[],exporter
+ a.cancelExport=()=>exporter?.abort()
  a.hTranslate=next=>{
   if(next===lang)return
   clearInterval(timer);box.replaceChildren();mount(a,box,by,next)
@@ -54,7 +55,7 @@ export function mount(a,box,by,lang){
  }
  function current(){
   if(!a.hScore||a.hScore.meta.id!==a.hId())throw Error(t('Πάτησε Play','Press Play'))
-  return a.hScore
+  return {...a.hScore,meta:{...a.hScore.meta,aiEnabled:!!a.aiEnabled,singer:by("gVoice").value}}
  }
  function change(){
   o.seconds=+duration.value||300;o.continuous=duration.value==='0';o.q=+quality.value
@@ -75,6 +76,11 @@ export function mount(a,box,by,lang){
   duration.value=m.seconds;quality.value=m.q
   Object.assign(o,{seconds:m.seconds,q:m.q,continuous:false})
   a.program=m.program;by('orchestra-program').value=m.program
+  if(m.singer!==undefined&&[...by('gVoice').options].some(o=>o.value===m.singer)){
+   by('gVoice').value=m.singer
+   try{localStorage.setItem('genesis.singer',m.singer)}catch{}
+  }
+  if(typeof m.aiEnabled==='boolean'&&a.aiEnabled&&m.aiEnabled===false)a.setAI(false)
   a.enableAI=!!m.language;a.nativeSolo=m.language==='el'
  }
  async function replay(meta,index=0){
@@ -167,16 +173,19 @@ export function mount(a,box,by,lang){
  const capacity=element(more,'p')
  navigator.storage?.estimate?.().then(x=>{capacity.textContent=t('Εκτίμηση διαθέσιμου χώρου ','Estimated free space ')+Math.round((x.quota-x.usage)/1048576)+' MiB'}).catch(()=>{})
  const voiceButton=action(more,t('Offline φωνές EL + EN','Offline voices EL + EN'),async()=>{
+  if(!a.aiEnabled)throw Error(t('Ενεργοποίησε τις AI Φωνές','Enable AI Voices'))
   if(!navigator.serviceWorker?.controller)throw Error(t('Ανανέωσε τη σελίδα','Reload the page'))
+  const downloadJob=a.voiceDownload=new AbortController()
   const root=new URL('../../',import.meta.url)
   const manifest=await (await fetch(new URL('harmonia-voices.json',root))).json()
   const cache=await caches.open('harmonia-voices-4:'+root.href)
   let done=0
   for(const f of manifest){
+   downloadJob.signal.throwIfAborted()
    const url=new URL(f.path,root)
    if(!url.href.startsWith(new URL('src/gaia/neural/',root).href))throw Error('Path')
    if(!await cache.match(url)){
-    const r=await fetch(url),bytes=await r.clone().arrayBuffer()
+    const r=await fetch(url,{signal:downloadJob.signal}),bytes=await r.clone().arrayBuffer()
     const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('')
     if(hash!==f.sha256)throw Error('SHA-256')
     await cache.put(url,r)
@@ -193,7 +202,7 @@ export function mount(a,box,by,lang){
    if((await cache.keys()).length===manifest.length)voiceButton.textContent='EL + EN ✓'
   }
  }).catch(()=>{})
- action(more,t('Αφαίρεση offline φωνών','Remove offline voices'),async()=>{await caches.delete('genesis-chiaki-1.8:'+new URL('../genesis/voices/chiaki-1.8/',import.meta.url).href);await caches.delete('harmonia-voices-4:'+new URL('../../',import.meta.url).href);notice.textContent='✓';voiceButton.textContent='Offline EL + EN · ~165 MB'})
+ action(more,t('Αφαίρεση offline φωνών','Remove offline voices'),async()=>{await caches.delete('iris-1:'+new URL('../genesis/voices/1/',import.meta.url).href);await caches.delete('genesis-chiaki-1.8:'+new URL('../genesis/voices/chiaki-1.8/',import.meta.url).href);await caches.delete('harmonia-voices-4:'+new URL('../../',import.meta.url).href);notice.textContent='✓';voiceButton.textContent='Offline EL + EN · ~165 MB'})
  const singer=()=>catalog[a.hId()]?.language||(a.hId()==='gaia-grand'&&a.enableAI?(a.nativeSolo?'el':'en'):'')
  const poetry=element(body,'details')
  poetry.style.order="0";more.style.order="1";notice.style.order="2"
@@ -204,9 +213,10 @@ export function mount(a,box,by,lang){
  theme.onchange=()=>{o.theme=+theme.value;change()}
  const label=element(poetry,'label')
  label.style.display='block'
+ label.hidden=false
  const ready=element(label,'input');ready.type='checkbox';ready.checked=!!o.waitVoice
  ready.onchange=()=>{o.waitVoice=ready.checked}
- label.append(t(' Αναμονή για όλες τις φωνές από την επόμενη έναρξη',' Wait for all voices from the next start'))
+ label.append(t(' Είσοδος φωνής όταν ετοιμαστούν όλες οι φράσεις',' Enter after all vocal phrases are ready'))
  const editor=element(poetry,'details')
  element(editor,'summary',t('Δικό μου ρεφρέν','My own chorus'))
  element(editor,'p',t('Μία ή περισσότερες γραμμές ρεφρέν. Οι μεγάλες γραμμές χωρίζονται σε φράσεις.','One or more chorus lines. Long lines split into phrases.'))
@@ -261,7 +271,7 @@ export function mount(a,box,by,lang){
   const elapsed=Math.min(s.length,Math.max(0,(a.context?.currentTime||0)-a.hBegin))
   const f=s.frames.findLast(x=>x.offset<=elapsed)||s.frames[0]
   if(a.playing||s!==shown||!log.textContent)follow(s,f)
-  const progress=s.vocal&&a.gaiaProgress
+  const progress=a.aiEnabled&&s.vocal&&a.gaiaProgress
   state.textContent=s.title+' · '+levels[s.meta.q]+(progress?.error?t(' · Χωρίς φωνή',' · No voice'):progress?.n?' · AI '+progress.done+'/'+progress.n:'')
   if(a.playing||!info.textContent){
    info.textContent=clock(elapsed)+' / '+clock(s.length)+' · '+t(section[f.section],f.section)+' · '+f.plan[elapsed-f.offset>=f.plan[0].duration?1:0].bpm.toFixed(1)+' BPM · '+s.groups.join('+')+' · '+(f.lyric&&!s.clips?.[f.line]?t('Οργανική συνοδεία','Instrumental'):(f.lyric||''))

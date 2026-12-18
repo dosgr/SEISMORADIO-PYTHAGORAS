@@ -1,9 +1,9 @@
 # SEISMORADIO PYTHAGORAS ∞
-## GAIA GENESIS v5.0.0 · The Infinite Orchestra — The Next Generation
+## GAIA GENESIS v5.0.1 · The Infinite Orchestra — The Next Generation
 
-**Infinite Music. One Planet.**
+**Infinite Music. One Planet. ∞**
 
-[Ελληνικά](https://pythagoras.dos.gr/) · [English](https://pythagoras.dos.gr/en/) · [Release v5.0.0](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v5.0.0) · [Οδηγός / Guide](docs/GENESIS-v5.md) · [QA](QA/genesis/Release.md) · [Changelog](CHANGELOG.md)
+[Ελληνικά](https://pythagoras.dos.gr/) · [English](https://pythagoras.dos.gr/en/) · [Release v5.0.1](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v5.0.1) · [Οδηγός / Guide](docs/GENESIS-v5.0.1.md) · [QA](QA/genesis/v5.0.1/GENESIS-v5.0.1-QA.md) · [Changelog](CHANGELOG.md)
 
 [Ελληνική έκδοση](README.el.md)
 
@@ -13,6 +13,12 @@ Listen to a seismic recording become rhythm and geometry. Press RANDOM on the sa
 
 Free and open source, with no advertising, subscriptions or mandatory registration. Music and voice run locally without a mandatory external AI API.
 
+### Performance, Navigation & AI Voice Optimization Update
+
+Search stations or expand an alphabetical category, then press the larger PLAY. Voices default to OFF. Switch ON to prepare the selected voice while music plays. Across three local desktop starts of Christmas AI Songs the median time to sound fell from 4.396 to 0.783 s, including the change in defaults.
+
+[genesis-501-turbo1 · Release notes](docs/RELEASE-v5.0.1.md) · [v5.0.0](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v5.0.0)
+
 ### Listen and create
 
 - **132 channels, three engines.** Classic Engine offers five. Compare Atlas Infinite Orchestra arrangements and GAIA HARMONIA ∞ long forms on the same 127 additional channels. Follow live geometry in Auto Pilot.
@@ -20,7 +26,7 @@ Free and open source, with no advertising, subscriptions or mandatory registrati
 - Fresh profiles start at full volume with **BOOST +20%**, musical Tempo +4 and AI Voice Tempo 0. Reduce voice tempo to allow more articulation time in the next available phrase while the music holds its pace.
 - **GAIA CHRISTMAS ∞** · Traditional Christmas, Christmas Symphony, Christmas Jazz, Christmas Ambient and Christmas AI Songs with **GAIA CHRISTMAS TREE ∞ — The Earth Lights Up Christmas.**
 - **MY GAIA** saves locally. Export WAV, MP3, FLAC, Ogg FLAC, MIDI, MusicXML, JSON or lyrics where supported. Prepare the PWA and voice assets before going offline. Try educational games or embed widgets with the SDK.
-- **Install** from Final-cPanel-Install.tar.gz. Final-Source.tar.gz includes the large acoustic model omitted from automatic GitHub downloads. Check SHA256SUMS. RC2 and PreControls media come from earlier candidates.
+- **Install** from GAIA-GENESIS-v5.0.1-cPanel.tar.gz. GAIA-GENESIS-v5.0.1-Source.tar.gz includes the large acoustic model omitted from automatic GitHub downloads. Check SHA256SUMS.
 
 ### 14 επιλογές / 14 choices
 
@@ -34,7 +40,7 @@ Vocal: CHiAKi (DiffSinger) 1.8 · Suzukaze Chiaki / Chiaki.C. Iris adapted from 
 
 [Concept DOI](https://doi.org/10.5281/zenodo.24962170) · [CITATION.cff](CITATION.cff) · [Previous references / Προηγούμενες αναφορές](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/blob/5722fb89476f6829ee25ea9bcf98f1036d915930/README.md)
 
-Για την v5.0.0 χρησιμοποίησε το GitHub tag. Τα ακόλουθα DOI αφορούν προηγούμενες αρχειακές παραλλαγές. Cite v5.0.0 by its GitHub release. The following DOIs identify earlier archival variants.
+Για την v5.0.1 χρησιμοποίησε το GitHub tag. Τα ακόλουθα DOI αφορούν προηγούμενες αρχειακές παραλλαγές. Cite v5.0.1 by its GitHub release. The following DOIs identify earlier archival variants.
 
 - [v1.0.0](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v1.0.0) · [v1.0.0-archive.1 — 10.5281/zenodo.24962171](https://doi.org/10.5281/zenodo.24962171)
 - [v1.0.1](https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v1.0.1) · [v1.0.1-archive.1 — 10.5281/zenodo.24962251](https://doi.org/10.5281/zenodo.24962251)

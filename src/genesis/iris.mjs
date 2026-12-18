@@ -7,9 +7,13 @@ async function load(id){
  if(!/^[fm][12]$/.test(id))throw Error('voice')
  manifest??=await (await fetch(new URL('models.json',root),{cache:'no-cache'})).json()
  if(!banks.has(id)){
-  const buf=await (await fetch(new URL(id+'.bin',root))).arrayBuffer()
+  const url=new URL(id+'.bin',root)
+  const cache=await globalThis.caches?.open('iris-1:'+root.href).catch(()=>null)
+  const hit=await cache?.match(url)
+  const buf=await (hit||await fetch(url)).arrayBuffer()
   const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf)),x=>x.toString(16).padStart(2,'0')).join('')
-  if(digest!==manifest[id].sha256||buf.byteLength!==6048)throw Error('SHA256 '+id)
+  if(digest!==manifest[id].sha256||buf.byteLength!==6048){await cache?.delete(url);throw Error('SHA256 '+id)}
+  if(!hit&&cache)await cache.put(url,new Response(buf)).catch(()=>{})
   banks.set(id,new Float32Array(buf))
  }
  return banks.get(id)

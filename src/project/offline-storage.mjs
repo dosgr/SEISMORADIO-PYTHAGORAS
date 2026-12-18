@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 const root=new URL('../../',import.meta.url);
-const build='genesis-500-controls1';
+const build='genesis-501-turbo1';
 const prefix='atlas-offline:'+encodeURIComponent(root.href)+':';
 const marker=new URL('offline-active',root);
 const labels={
@@ -82,6 +82,8 @@ export function mountOfflineStorage(){
       if(estimate&&estimate.quota-estimate.usage<manifest.bytes)throw Error('offline quota');
       cacheName=prefix+'data:'+build+':'+Date.now()+':'+(++serial);
       const cache=await caches.open(cacheName);
+      const before=await pointer()
+      const prior=before?.cache?.startsWith(prefix+'data:')?await caches.open(before.cache):null
       let cursor=0,done=0;
       const size=new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:1}).format(manifest.bytes/1048576);
       const progress=()=>{display.textContent=strings().progress+' '+done+'/'+manifest.files.length+' · '+strings().space+' '+size+' MiB';};
@@ -91,6 +93,10 @@ export function mountOfflineStorage(){
           const entry=manifest.files[cursor++];
           const url=new URL(entry.path,root);
           if(url.origin!==root.origin||!url.pathname.startsWith(root.pathname))throw Error('offline scope');
+          const old=await prior?.match(url)
+          if(old&&hex(await crypto.subtle.digest('SHA-256',await old.clone().arrayBuffer()))===entry.sha256){
+            await cache.put(url,old);done++;progress();continue
+          }
           const response=await getNetwork(entry.path,signal);
           const bytes=await response.arrayBuffer();
           if(bytes.byteLength!==entry.bytes||hex(await crypto.subtle.digest('SHA-256',bytes))!==entry.sha256)throw Error('offline integrity: '+entry.path);

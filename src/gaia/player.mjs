@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import {EarthAudio as Original} from '../audio.js?v=2.0.2'
 // Engine selection and playback stay in the shared player. A private score queue is used only in GAIA.
+import {silence} from '../genesis/optional.mjs'
 import {adjust,speed} from '../genesis/select.mjs'
 export class EarthAudio extends Original{
  async loadBank(channel,signal){
@@ -41,7 +42,7 @@ export class EarthAudio extends Original{
    if(cycle===false)break
    const phrase=adjust(this.gaiaScore.compose(profile,inputs,before.phrase,this.initialSeed,this.program,cycle),speed())
    const end=start+phrase.duration,after={...before,phrase:before.phrase+1}
-   this.queue.push({before,after,start,end,phrase,inputs,records:this.rows,algorithm:'gaia-3',clips:cycle?.clips[phrase.line]})
+   this.queue.push({before,after,start,end,phrase,inputs,records:this.rows,algorithm:'gaia-3',clips:cycle?.clips[phrase.line],cycleClips:cycle?.clips})
    before=after;start=end
   }
  }
@@ -63,7 +64,7 @@ export class EarthAudio extends Original{
   if(state?.gaia)this.gaiaPositions.set('gaia:'+state.gaia,state)
   super.resetOdyssey(seed,state?.gaia?null:state,history)
  }
- pause(fade){this.stopSinging();super.pause(fade)}
+ pause(fade){silence(this);this.stopSinging();super.pause(fade)}
  stopSinging(){
   this.gaiaProgress=null
   if(!this.director)return
@@ -72,7 +73,7 @@ export class EarthAudio extends Original{
  }
  async start(channel=this.channel,align=false){
   const profile=this.gaiaChoice?.()
-  if(this.singingId!==profile?.id)this.stopSinging()
+  silence(this);this.stopSinging()
   await super.start(channel,align)
   await this.startSinging(profile)
  }
@@ -81,12 +82,12 @@ export class EarthAudio extends Original{
   if(rows.length&&this.playing&&this.layer?.gaia&&!this.director)this.startSinging(this.layer.gaia)
  }
  async startSinging(profile){
-  if(!this.rows.length||this.layer?.gaia!==profile||!profile||!this.playing||this.director)return
+  if(!this.aiEnabled||!this.rows.length||this.layer?.gaia!==profile||!profile||!this.playing||this.director)return
   if(profile.group==='songs'||(profile.group==='grand'&&this.enableAI)){
    const layer=this.layer
    try{
    const mod=await import('./director.mjs')
-   if(this.layer!==layer||!this.playing||this.director||this.gaiaChoice?.()!==profile)return
+   if(!this.aiEnabled||this.layer!==layer||!this.playing||this.director||this.gaiaChoice?.()!==profile)return
    this.singingId=profile.id;this.sing=mod.sing
    const seed=(this.initialSeed^parseInt(this.rows[0]?.sha256?.slice(0,8)||'0',16))>>>0
    const language=profile.language||(this.nativeSolo?'el':'en')

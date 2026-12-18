@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+import {gate} from '../genesis/optional.mjs'
+import {arrange} from '../genesis/overlay.mjs'
 import {lease} from '../genesis/pool.mjs'
 import {normalize} from '../genesis/master.mjs'
 import {phraseVoice} from '../genesis/articulation.mjs'
@@ -8,6 +10,24 @@ import {field} from '../gaia/score.mjs'
 import * as ensemble from '../gaia/ensemble.mjs'
 import {resonators} from '../orchestra/orchestra-catalog.mjs'
 import {plan} from './score.mjs'
+const decoded=new Map()
+let used=0
+async function sample(c,url,signal){
+ const key=c.sampleRate+':'+url.href
+ if(decoded.has(key))return decoded.get(key)
+ const r=await fetch(url,{signal})
+ if(!r.ok)throw Error(url.pathname)
+ const b=await c.decodeAudioData(await r.arrayBuffer())
+ signal.throwIfAborted()
+ if(!decoded.has(key)){
+  decoded.set(key,b);used+=b.length*b.numberOfChannels*4
+  while(used>24*1024*1024){
+   const [k,v]=decoded.entries().next().value
+   decoded.delete(k);used-=v.length*v.numberOfChannels*4
+  }
+ }
+ return b
+}
 export async function samples(c,s,signal){
  const banks=await Promise.all(['lab-bank','bank'].map(async name=>{
   const root=new URL('../../assets/'+name+'/',import.meta.url)
@@ -20,25 +40,23 @@ export async function samples(c,s,signal){
   const list=index[name].filter((x,i,a)=>s.meta.q||!a.slice(0,i).some(y=>y.root===x.root)).map(x=>({...x}))
   out.set(name,list)
   for(const entry of list)jobs.push(async()=>{
-   const r=await fetch(new URL(entry.file,root),{signal})
-   if(!r.ok)throw Error(entry.file)
-   entry.buffer=await c.decodeAudioData(await r.arrayBuffer())
+   entry.buffer=await sample(c,new URL(entry.file,root),signal)
   })
  }
  async function load(){while(jobs.length){signal.throwIfAborted();await jobs.pop()()}}
- await Promise.all([load(),load(),load(),s.p&&ensemble.prepare(c,s.p,field[s.p.id])])
+ await Promise.all([load(),load(),load(),load(),load(),s.p&&ensemble.prepare(c,s.p,field[s.p.id])])
  return out
 }
 import {isIris,get,cast} from '../genesis/select.mjs'
 export async function voices(c,s,signal,progress=()=>{}){
  if(!s.vocal)return
  signal.throwIfAborted()
- const singer=get('singer')
+ const singer=s.meta.singer??get('singer')
  const worker=lease(new URL(singer==='chiaki'?'../genesis/chiaki.mjs':isIris(singer)?'../genesis/worker.mjs':s.meta.edition===4||/^h[fm]/.test(singer)?'./phoni.mjs':'../gaia/neural/singer.mjs',import.meta.url))
  let fail
  const cancel=()=>{worker.terminate();fail?.(Error('Cancelled'))}
  signal.addEventListener('abort',cancel,{once:true})
- const order=[...new Set(s.frames.map(f=>f.line).filter(i=>i>=0))]
+ const order=[...new Set(s.frames.slice(s.voiceAt||0).map(f=>f.line).filter(i=>i>=0))]
  s.clips={}
  try{
   let done=0
@@ -91,7 +109,6 @@ export function playNote(audio,n,start,mix){
 }
 export async function extra(audio,s,frame,mix,valid){
  const {phrase,start}=frame,c=audio.context,layer=audio.layer
- if(!s.p)return
  const clips=s.clips?.[phrase.line]||[]
  for(const [i,raw] of clips.entries()){
   const buffer=phraseVoice(c,raw,s.meta.speed||1,phrase.duration-.14)
@@ -102,18 +119,18 @@ export async function extra(audio,s,frame,mix,valid){
   gain.gain.linearRampToValueAtTime(.94/Math.sqrt(clips.length),t+.024)
   gain.gain.setTargetAtTime(.00001,t+len-.09,.019)
   pan.pan.value=clips.length===1?0:(i/(clips.length-1)-.5)*.81
-  source.connect(gain).connect(pan).connect(mix.bus('songs'))
+  source.connect(gain).connect(pan).connect(audio.offline?mix.bus('songs'):gate(audio,mix.bus('songs')))
   layer.nodes.add(source);source.onended=()=>{layer.nodes.delete(source);pan.disconnect()}
   source.start(t);source.stop(t+len)
  }
- if(s.p.group!=='songs')await ensemble.play(audio,frame,s.p,mix,valid)
+ if(s.p&&s.p.group!=='songs')await ensemble.play(audio,frame,s.p,mix,valid)
 }
 export function frame(s,f,start){
  return {algorithm:'harmonia-4',before:{phrase:f.index,channel:f.genre},after:{phrase:f.index+1,channel:f.genre},start,end:start+f.duration,inputs:s.meta.rows,records:s.meta.rows,phrase:f}
 }
 export async function render(meta,signal,report=()=>{},legacy=false){
  const s=plan(meta),rate=meta.q>2?44100:24000,c=new OfflineAudioContext(2,Math.round(rate*s.length),rate)
- const audio=new EarthAudio(()=>{});audio.context=c;audio.initialSeed=meta.seed
+ const audio=new EarthAudio(()=>{});audio.context=c;audio.offline=true;audio.initialSeed=meta.seed
  audio.input=c.createGain();audio.input.gain.value=.86
  const high=c.createBiquadFilter();high.type='highpass';high.frequency.value=26;high.Q.value=.7
  audio.input.connect(high).connect(c.destination)
@@ -132,7 +149,11 @@ export async function render(meta,signal,report=()=>{},legacy=false){
   }
  }else{
   audio.bank=await samples(c,s,signal)
-  await voices(c,s,signal,report)
+  if(meta.aiEnabled===true){
+   s.meta.singer=meta.singer
+   if(!s.vocal)arrange(s,meta.overlayLang||'el')
+   await voices(c,s,signal,report)
+  }
  }
  let result,edge=18
  for(const f of s.frames){

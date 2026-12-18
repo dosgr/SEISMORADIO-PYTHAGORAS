@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+import {arrange} from '../genesis/overlay.mjs'
+import {silence} from '../genesis/optional.mjs'
 import {arrangeProgram} from '../genesis/performance.mjs'
 import {retime} from '../genesis/time.mjs'
 import {trim} from '../genesis/gain.mjs'
@@ -43,18 +45,28 @@ export function session(a,signal){
   const score=use?plan({...resume.meta,speed:speed()}):fresh({...meta,edition:4,theme:o.theme??-1,custom:sung&&o.personal?.lang===sung?o.personal:undefined})
   score.newSong=!use
   score.seek=use?resume.index:0
-  const since=performance.now()
-  let release
-  score.buffered=new Promise(resolve=>release=resolve)
-  score.loading=voices(c,score,signal,info=>{if(valid()&&(!active||active===score))a.gaiaProgress=info;score.progress=info
-   const elapsed=(performance.now()-since)/1000
-   const window=score.length/(score.meta.speed===2?1:1.5)
-   const delay=elapsed/info.done
-   if(info.ready||!heavy&&!o.waitVoice&&!score.seek&&info.done>=3&&delay*info.n*1.6<window)release()}).catch(e=>{
-   score.error=String(e);if(valid()&&(!active||active===score))a.gaiaProgress={error:score.error}
-  })
-  score.loading.then(()=>{score.complete=true;release()})
+  score.complete=true
+  score.meta.aiEnabled=!!a.aiEnabled
   return score
+ }
+ let vocalJob
+ function refreshVoice(){
+  vocalJob?.abort();silence(a)
+  if(!active)return
+  const s=active
+  s.meta.aiEnabled=!!a.aiEnabled;s.meta.singer=get('singer')
+  s.meta.overlayLang=document.documentElement.lang
+  s.clips={};s.timing=[];s.voiceAt=index
+  if(!a.aiEnabled||!valid())return
+  if(!s.vocal)arrange(s,s.meta.overlayLang)
+  if(!s.vocal||!s.frames.slice(index).some(f=>f.line>=0))return
+  const job=vocalJob=new AbortController()
+  const cancel=()=>job.abort()
+  signal.addEventListener('abort',cancel,{once:true})
+  a.gaiaProgress={done:0,n:s.vocal.lines.length}
+  voices(c,s,job.signal,p=>{if(!job.signal.aborted)a.gaiaProgress=p}).catch(e=>{
+   if(!job.signal.aborted)a.gaiaProgress={error:String(e)}
+  }).finally(()=>signal.removeEventListener('abort',cancel))
  }
  function activate(s,time){
   if(s.newSong&&remember(s)===false)a.hHistoryError=true
@@ -62,7 +74,7 @@ export function session(a,signal){
   a.hBegin=begin;a.generation++;a.activeEngine='harmonia';a.activeChannel=a.channel
   a.quality='samples';a.loadedChannel=null
   a.gaiaProgress=s.error?{error:s.error}:s.progress||null
-  a.onChange('playing')
+  a.onChange('playing');refreshVoice()
  }
  async function start(){
   busy=true
@@ -70,13 +82,7 @@ export function session(a,signal){
   const bank=s.seek>=0&&!s.newSong&&resume.bank?.size?resume.bank:await samples(c,s,signal)
   if(!valid())return
   if(o.q<0&&performance.now()-started>4500)a.hBudget=Math.max(0,s.meta.q-1)
-  if(s.vocal){
-   a.hPreparing=s
-   await s.buffered
-   if(a.hPreparing===s)a.hPreparing=null
-  }
   if(!valid())return
-  if(s.error)throw Error(s.error)
   a.bank=bank
   a.hStartMs=performance.now()-started
   layer=a.layer={dry:c.createGain(),wet:c.createGain(),nodes:new Set()}
@@ -110,7 +116,7 @@ export function session(a,signal){
   retime(active,rate,index);if(upcoming)retime(upcoming,rate,0)
   const now=c.currentTime,end=begin+active.length
   if(active.error){fail(active.error);return}
-  if(o.continuous&&!upcoming&&active.complete&&end-now<(active.vocal?(heavy?active.length:Math.min(active.length*.9,185)):35)&&a.rows.length){
+  if(o.continuous&&!upcoming&&active.complete&&end-now<(35)&&a.rows.length){
    const next=upcoming=create()
    if(next.parts.join()===active.parts.join()&&next.meta.q===active.meta.q)next.bank=a.bank
    else samples(c,next,signal).then(bank=>{next.bank=bank}).catch(fail)
@@ -128,8 +134,8 @@ export function session(a,signal){
    if(row.end<now){a.lateTicks=(a.lateTicks||0)+1;continue}
    row.generation=a.generation;row.before.gaia=active.p?.id;row.before.resume={meta:active.meta,index:f.index}
    a.produced.push(row);if(a.produced.length>a.savedWindow)a.produced.shift()
-   if(f.line>=0&&!active.clips?.[f.line]){a.missingClips=(a.missingClips||0)+1;row.phrase={...f,lyric:'',pendingVoice:true}}
-   extra(a,active,row,mix,valid).catch(fail)
+   if(f.line>=0&&!active.clips?.[f.line]){if(a.aiEnabled)a.missingClips=(a.missingClips||0)+1;row.phrase={...f,lyric:'',pendingVoice:true}}
+   extra(a,o.waitVoice&&!a.gaiaProgress?.ready?{...active,clips:{}}:active,row,mix,valid).catch(fail)
    for(const n of f.notes)if(!n.cue)a.pending.push({note:n,time:row.start+n.time})
   }
   a.pending.sort((x,y)=>x.time-y.time)
@@ -145,5 +151,5 @@ export function session(a,signal){
   return {meta:active.meta,index:Math.max(0,active.frames.findLastIndex(f=>f.offset<=c.currentTime-begin))}
  }
  function adjust(){if(mix)for(const k of Object.keys(mix.buses))mix.bus(k)}
- return {tick,position,adjust}
+ return {tick,position,adjust,refreshVoice}
 }

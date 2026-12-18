@@ -1,5 +1,5 @@
 {
-  "name": "SEISMORADIO PYTHAGORAS ∞ — GAIA GENESIS v5.0.0",
+  "name": "SEISMORADIO PYTHAGORAS ∞ — GAIA GENESIS v5.0.1",
   "short_name": "SEISMORADIO PYTHAGORAS ∞",
   "scope": "./",
   "start_url": "./",
@@ -24,6 +24,6 @@
       "type": "image/png"
     }
   ],
-  "description": "GAIA GENESIS v5.0.0 — The Infinite Orchestra",
-  "version": "5.0.0"
+  "description": "GAIA GENESIS v5.0.1 — The Infinite Orchestra",
+  "version": "5.0.1"
 }

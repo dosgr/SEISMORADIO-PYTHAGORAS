@@ -71,3 +71,30 @@ body p a[href$="lyk.gr/"]{text-decoration:underline;text-underline-offset:.2em}
 #inline-information :is(a,td,th,code){overflow-wrap:anywhere;white-space:normal}
 #inline-information pre{white-space:pre-wrap;overflow-wrap:anywhere}
 #inline-information table{max-width:100%;width:100%;table-layout:fixed}
+
+/* GENESIS 5.0.1 · transport */
+#play{--diam:68px;width:var(--diam);height:var(--diam);min-width:var(--diam);flex:0 0 var(--diam);padding:0;touch-action:manipulation}
+#play:active{transform:scale(.95);box-shadow:0 0 0 4px #a4f5ff66}
+#play #play-icon{border-width:14px 0 14px 22px;transform:translateX(3px)}
+#play[data-playing=true] #play-icon{width:21px;height:26px;border-width:0 7px;transform:none}
+#play[aria-busy=true] #play-icon{width:30px;height:30px;border:4px solid currentColor;border-right-color:transparent;border-radius:50%;transform:none;animation:preparing .95s linear infinite}
+@keyframes preparing{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#play[aria-busy=true] #play-icon{animation:none}#play:active{transform:none}}
+@media(max-width:760px),(pointer:coarse){#play{--diam:76px}.controls .transport .listen-state{flex:1 1 124px;min-width:0;overflow-wrap:anywhere}.controls #volume{min-width:70px}}
+@media(max-width:350px){#play{--diam:72px}}
+.selects>label{min-width:0}
+#stationButton,#aiToggle,#stationPanel input{font:inherit;border:1px solid #456677;background:#0b2132;color:#edfaff;border-radius:9px;padding:8px 11px;min-height:44px}
+#stationButton{width:100%;text-align:left;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;cursor:pointer;font-size:1rem}
+#stationButton:before{content:'▾';float:right;margin-left:6px;color:#8cecff}
+#stationPanel:not([hidden]){display:flex;flex-direction:column;position:fixed;z-index:9999;background:#091d2d;border:1px solid #437086;border-radius:12px;padding:9px;box-shadow:0 12px 40px #0009;color:#edfaff;box-sizing:border-box}
+#stationPanel>div{overflow:auto;overscroll-behavior:contain;padding:5px}
+#stationPanel summary,#stationPanel button{display:block;color:inherit;text-align:left;width:100%;background:none;border:none;min-height:44px;font:inherit;cursor:pointer;padding:11px 6px;line-height:1.35}
+#stationPanel summary::-webkit-details-marker{display:none}
+#stationPanel summary:before{content:'▸';margin-right:9px}
+#stationPanel details[open]>summary:before{content:'▾'}
+#stationPanel details details{margin-left:12px}
+#stationPanel button{padding-left:22px}
+#stationPanel .chosen>summary,#stationPanel button[aria-current],#stationPanel button:hover,#aiToggle[aria-checked=true]{background:#153b48;color:#99f5ff;border-radius:7px}
+#stationPanel button[aria-current]:before{content:'✓ '}
+#aiToggle{cursor:pointer;font-weight:650;font-size:.86rem}
+#aiProgress{color:#a4f5ff;font-size:.82rem}

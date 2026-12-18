@@ -1,8 +1,24 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Only this dispatch shim is loaded before opt-in. The legacy classes are unchanged.
+import {overlay} from '../genesis/overlay.mjs'
+import {sing} from '../gaia/director.mjs'
 import {EarthAudio as Base} from '../gaia/player.mjs'
 export class EarthAudio extends Base{
+ primeOverlay(){
+  if(!this.playing||!this.layer||this.hRun||!this.aiEnabled)return
+  this.fill()
+  overlay(this).catch(e=>console.warn(e))
+ }
+ optionalFrame(f){
+  if(!this.aiEnabled||!this.layer)return
+  if(f.aiClip&&!f.aiJob.signal.aborted){
+   f.phrase={...f.phrase,lyric:f.aiLine}
+   sing(this,{...f,clips:f.aiClip},{bus:()=>this.layer.dry})
+  }
+  if(!this.queue.some(x=>x.aiClip))overlay(this).catch(e=>console.warn(e))
+ }
  async start(channel=this.channel,align=false){
+  this.cancelPreview?.()
   if(this.engine!=='harmonia'){
    if(this.hRun)this.pause(.18)
    return super.start(channel,align)
