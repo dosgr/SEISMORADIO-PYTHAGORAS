@@ -1,0 +1,24 @@
+<!doctype html><html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GAIA GENESIS v5.0.2 · Installation / Εγκατάσταση</title>
+<style>body{margin:auto;max-width:760px;padding:2rem 6%;background:#081927;color:#e3f6fa;font:17px/1.65 system-ui}h1,h2{color:#ffdf9c;line-height:1.2}a,b{color:#78e3d2}code{overflow-wrap:anywhere}li{margin:1em 0}section,footer{border-top:1px solid #456677;margin:2em 0}small{color:#aecbd8}</style>
+<main><small>SEISMORADIO PYTHAGORAS ∞ · The Infinite Orchestra — The Next Generation</small>
+<h1>GAIA GENESIS v5.0.2</h1><p>Widget Hotfix &amp; Stability Update · <code>genesis-502-widget1</code></p>
+<a href="#en">English ↓</a>
+<h2>Εγκατάσταση σε cPanel</h2>
+<p><b>Διατήρησε το υπάρχον .htaccess.</b> Το αντίγραφο στο πακέτο είναι ίδιο με της επίσημης v5.0.1. Δεν χρειάζονται νέες ρυθμίσεις Apache ή PHP.</p>
+<ol>
+<li>Κατέβασε το <code>GAIA-GENESIS-v5.0.2-cPanel.tar.gz</code> και το SHA256SUMS. Αν χρησιμοποιείς τμήματα, ακολούθησε το Join-502.txt. Στο PowerShell σύγκρινε το <code>Get-FileHash .\GAIA-GENESIS-v5.0.2-cPanel.tar.gz -Algorithm SHA256</code> με την αντίστοιχη γραμμή. Σταμάτησε αν διαφέρουν.</li>
+<li>Κράτησε αντίγραφο της v5.0.1 με τα κρυφά αρχεία, τις ρυθμίσεις του λογαριασμού και τα ιδιωτικά δεδομένα. Ενεργοποίησε την προβολή κρυφών αρχείων στον File Manager.</li>
+<li>Αποσυμπίεσε το cPanel TAR.GZ σε προσωρινό φάκελο εκτός δημόσιας ρίζας. Μετέφερε το περιεχόμενο στη ρίζα της εφαρμογής, εξαιρώντας το υπάρχον .htaccess της ρίζας. Διατήρησε τις ρυθμίσεις φιλοξενίας και όλους τους φακέλους .pythagoras-*. Μην διαγράψεις αρχεία χρηστών. Φάκελοι 0755 και αρχεία 0644. Το Source, οι αναφορές και τα αντίγραφα ασφαλείας μένουν εκτός δημόσιου χώρου.</li>
+<li>Επιβεβαίωσε το build.json, τις σελίδες / και /en/, το PLAY και το /widgets/examples.html. Στο /widgets/radio.html?widget=seismic περίμενε λίστα σταθμών χωρίς πάτημα. Η ένδειξη historical σημαίνει αρχειακά δεδομένα. Η ένδειξη delayed δηλώνει καθυστέρηση.</li>
+<li>Η PWA αλλάζει cache όταν ολοκληρωθεί ο έλεγχος και κλείσουν οι παλιές καρτέλες. Άνοιξε ξανά με δίκτυο και έλεγξε την offline αποθήκευση. Δεν χρειάζεται γενική διαγραφή δεδομένων. Σε πρόβλημα επανάφερε το πλήρες προηγούμενο σύνολο αρχείων μαζί με τις ρυθμίσεις του και έλεγξε το build.</li>
+</ol>
+<h2>Widgets και SDK</h2>
+<p>Διατήρησε τα υπάρχοντα iframe και <code>&lt;gaia-radio&gt;</code>. Ο δημιουργός βρίσκεται στο /widgets/. Η μουσική ξεκινά με πάτημα. Οι AI φωνές είναι OFF σε νέο προφίλ. Το ελαφρύ Radio διαβάζει την αποθηκευμένη προτίμηση της εγκατάστασης κατά την έναρξη. Ο browser μπορεί να απομονώνει την αποθήκευση μεταξύ διαφορετικών ιστοσελίδων. Το Seismic δεν χρειάζεται ήχο. Για το πλήρες widget χρησιμοποίησε HTTPS και το υπάρχον PHP endpoint.</p>
+<section id="en" lang="en"><h2>Installation and rollback</h2>
+<ol><li>Download the cPanel archive. Verify its SHA-256 against SHA256SUMS before extracting. Use Join-502.txt only if downloading split files. Stop on mismatch.</li>
+<li>Back up the complete previous site, private data and account settings. Enable hidden files in File Manager. Extract the installer outside the public directory. Copy its contents to the application root, preserving the existing root .htaccess with its host settings and all .pythagoras-* directories. Keep permissions at 0755 for directories and 0644 for files. Keep Source, reports and backups private. No new Apache, PHP or model installation is required.</li>
+<li>Check build.json, both language pages, PLAY, /widgets/examples.html and /widgets/radio.html?widget=seismic. Seismic should list stations without a click. Historical records and delayed observations are identified separately.</li>
+<li>Close old tabs after the update, reopen online and check offline storage. Avoid clearing site data. To roll back, restore the previous complete file set and settings and verify the build again.</li></ol>
+<h2>Widgets and SDK</h2><p>Keep existing embed markup and URLs. Use /widgets/ to generate an iframe or Web Component. Playback requires interaction. New profiles start with AI Voices OFF. The light player checks the saved preference on start. Browser storage partitioning may prevent sharing it across sites. Seismic has no audio dependency. Full embeds require HTTPS and the existing PHP endpoint. No external AI API or Git LFS is needed.</p>
+<p>The Source package contains historical notes and pre-existing archived metadata. Use build.json for the installed version, dev/v502 for the new tests and qa/v502 for evidence. Keep all third-party licenses and notices, including the terms for embedded CHiAKi.</p></section>
+<footer>Infinite Music. One Planet. ∞<br>Λυκούργος Κεκεμπάνος (Λυκ) · Lykourgos Kekempanos (Λυκ)<br>Developed in Greece — Powered by dOs.Gr<br>(ↄ) Copyleft 2026–2027 · AGPL v3 · CC BY-SA 4.0</footer></main></html>

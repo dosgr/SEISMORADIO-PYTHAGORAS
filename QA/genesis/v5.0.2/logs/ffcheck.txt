@@ -1,0 +1,3 @@
+{} [0, 'suspended']
+{'media.cubeb.backend': 'dummy'} [0, 'suspended']
+{'media.cubeb.backend': 'alsa'} [0, 'suspended']

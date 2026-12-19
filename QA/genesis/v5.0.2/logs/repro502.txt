@@ -1,0 +1,4 @@
+mini&channel=gaia-cats&lock=1 [] ['Cats', False, 0]
+voices&group=voices&channel=gaia-choir&lang=el [] ['Μικτή χορωδία', False, 0]
+songs&lang=el&channel=gaia-song-laiko [] ['EL · Λαϊκό', False, 0]
+seismic [] ['Seismic', True, 7]

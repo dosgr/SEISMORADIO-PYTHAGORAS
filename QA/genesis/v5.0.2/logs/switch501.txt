@@ -1,0 +1,10 @@
+classic shortcut classic ambient
+signal classic ambient [7.692700000000012, True, {'done': 3, 'n': 3, 'ready': True}]
+after [True, True, False, False, None]
+signal atlas gaia-song-rock [14.455200000000012, True, {'done': 12, 'n': 12, 'ready': True, 'next': True}]
+after [True, True, False, False, None]
+signal harmonia gaia-christmas-songs [21.414, True, {'done': 20, 'n': 20, 'ready': True}]
+after [True, True, False, False, None]
+signal harmonia ambient [5.6865, True, {'done': 12, 'n': 12, 'ready': True}]
+after [True, True, False, False, None]
+random [True, 5, 'ambient', '']

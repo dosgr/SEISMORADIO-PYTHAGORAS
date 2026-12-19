@@ -1,0 +1,10 @@
+{
+  "ref": "refs/tags/v5.0.1",
+  "node_id": "REF_kwDOWJS60bByZWZzL3RhZ3MvdjUuMC4x",
+  "url": "https://api.github.com/repos/dosgr/SEISMORADIO-PYTHAGORAS/git/refs/tags/v5.0.1",
+  "object": {
+    "sha": "adf3ebf9b40c12b15726336e8143de8d881dbed6",
+    "type": "commit",
+    "url": "https://api.github.com/repos/dosgr/SEISMORADIO-PYTHAGORAS/git/commits/adf3ebf9b40c12b15726336e8143de8d881dbed6"
+  }
+}

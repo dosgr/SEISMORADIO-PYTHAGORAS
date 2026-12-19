@@ -20,7 +20,7 @@ for(const id of choices){
 if(!list.length)list.add(new Option('Ambient','ambient'))
 if([...list.options].some(o=>o.value===params.get('channel')))list.value=params.get('channel')
 list.hidden=seismic||type==='mini'||params.get('lock')==='1'
-let audio,worker,ready=false
+let audio,worker,ready=false,loading=false
 const show=()=>displaySong(audio,catalog[list.value],lang,by('song-state'))
 let timer
 function title(){
@@ -49,13 +49,19 @@ function begin(){
  worker.postMessage({name:'begin',mode:'priority',archiveOnly:!navigator.onLine,online:navigator.onLine,seed:crypto.getRandomValues(new Uint32Array(1))[0]})
 }
 async function start(){
+ if(seismic||loading)return
  try{
   if(!audio){
-   const {EarthAudio}=await import('../src/harmonia/bridge.mjs')
+   // The engine is lazy. Repeated taps during import must not create two workers.
+   loading=true
+   const {EarthAudio}=await import('../src/harmonia/bridge.mjs').finally(()=>{loading=false})
    audio=new EarthAudio(render);audio.engine=classic?'classic':harmonia?'harmonia':'atlas';audio.bufferSeconds=120;audio.hId=()=>list.value;audio.hOptions={continuous:true}
    audio.setVolume(+by('volume').value,false)
    attach(audio,()=>catalog[list.value],()=>state.textContent=t('Σφάλμα πηγής','Source error'));begin()
   }
+  // Read the existing installation preference only on user-initiated playback.
+  audio.aiEnabled=false
+  try{audio.aiEnabled=localStorage.getItem('genesis.ai501:'+new URL('../',import.meta.url).pathname)==='1'}catch{}
   await audio.start(catalog[list.value]?.base??list.value,true);render()
  }catch{audio?.pause();state.textContent=t('Δοκίμασε ξανά','Try again')}
 }

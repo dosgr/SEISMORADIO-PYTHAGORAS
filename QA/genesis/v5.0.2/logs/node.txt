@@ -1,0 +1,46 @@
+✔ score-derived copy, completion and melody solve across channels and difficulty (74.365115ms)
+✔ Infinity changes forward branching, reachability state, gate structure and segment counts (462.436174ms)
+✔ Atlas advanced melody and Infinity keep their scale-specific solutions (48.048414ms)
+✔ each relaxation profile yields gradeable Odyssey and advanced Infinity puzzles (316.639157ms)
+✔ strict validated archives, all modes and at least five international streams (1.236428ms)
+✔ partial coverage is rejected and stale inputs retain honest status (1.066656ms)
+✔ quiet and elevated Samos observations affect controlled musical outputs (57.579365ms)
+✔ evidence verifies raw bytes, feature values and rule-based notes (43.464836ms)
+✔ SeedLink framing retains only the original miniSEED bytes (0.488682ms)
+✔ 24h virtual musical clock, retained and recovered frames — ambient (319.228368ms)
+✔ 24h virtual musical clock, retained and recovered frames — symphony (411.209195ms)
+✔ 24h virtual musical clock, retained and recovered frames — space (934.702614ms)
+Geometry QA: 27000 copy, complete and melody challenges; archival >30-cent melody; 75 Infinity routes
+✔ frequency-accurate melody display keeps a unique integer answer for each visible cue (3325.644483ms)
+✔ Geometry and audition share the stored score, with deterministic and sensitive seeds (37.192934ms)
+✔ Every puzzle is solvable and invalid guesses fail across channels and archive selections (31.102963ms)
+✔ BigInt levels grow structurally, with bounded segments and validated page IDs (3.447238ms)
+✔ Agent checkpoint replay regrades answers, advances segments and rejects duplicate submissions (3.017636ms)
+ambient 24h section range 199.5 266.9 s; score gap 0.000 s
+symphony 24h section range 200.7 266.3 s; score gap 0.000 s
+space 24h section range 203.5 266.5 s; score gap 0.000 s
+traditional 24h section range 204.4 270.4 s; score gap 0.003 s
+bouzouki 24h section range 201.4 263.7 s; score gap 0.000 s
+✔ ambient keeps a lead, meter and theme through complete sections and seismic updates (467.962594ms)
+✔ symphony keeps a lead, meter and theme through complete sections and seismic updates (420.752094ms)
+✔ space keeps a lead, meter and theme through complete sections and seismic updates (550.353583ms)
+✔ traditional keeps a lead, meter and theme through complete sections and seismic updates (492.205428ms)
+✔ bouzouki keeps a lead, meter and theme through complete sections and seismic updates (439.447182ms)
+✔ updated measurements change performance details without changing the active form (2.443145ms)
+✔ measurement refresh keeps the committed timeline and does not extend late notes (11.619018ms)
+✔ current, 2.0.1 and 2.0.0 phrase evidence still verify from original miniSEED (75.121613ms)
+✔ orchestra sound events verify from original miniSEED and reject a changed event (35.394508ms)
+✔ ensemble evidence reconstructs both extended tuning and counterline from original miniSEED (40.050885ms)
+✔ Atlas proof validates a Universal Orchestra transition from original miniSEED (43.000633ms)
+✔ production donations preserve enabled methods and keep PayPal hidden (11.944964ms)
+✔ one switch enables the existing production PayPal destination and QR (0.811623ms)
+✔ malformed or unexpected donation targets and remote QR sources are excluded (0.691147ms)
+✔ an outage retains actual last data and a new valid relay window recovers automatically (310.981879ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3497.872872

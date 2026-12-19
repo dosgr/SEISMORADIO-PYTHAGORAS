@@ -1,3 +1,11 @@
+# SEISMORADIO PYTHAGORAS ∞ — GAIA GENESIS v5.0.2
+
+Widget Hotfix & Stability Update · The Infinite Orchestra — The Next Generation
+
+Εγκατάσταση με το πλήρες GAIA-GENESIS-v5.0.2-cPanel.tar.gz. Ο κώδικας ενσωμάτωσης μένει ίδιος. Η μουσική απαιτεί πάτημα. Το Seismic ξεκινά μόνο τον worker δεδομένων. Οι AI Φωνές παραμένουν OFF στην πρώτη χρήση. Κλείσε τις παλιές καρτέλες και άνοιξε ξανά μετά την αναβάθμιση. Ακολουθούν ιστορικές σημειώσεις.
+
+---
+
 # SEISMORADIO PYTHAGORAS ∞ — GAIA HARMONIA v4.0.0
 
 [Εγκατάσταση, ακρόαση και επαναφορά](docs/HARMONIA-el.html) · [EL](docs/HARMONIA-el.html) · [EN](docs/HARMONIA-en.html)

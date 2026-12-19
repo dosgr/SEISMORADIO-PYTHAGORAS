@@ -1,3 +1,11 @@
+# SEISMORADIO PYTHAGORAS ∞ — GAIA GENESIS v5.0.2
+
+Widget Hotfix & Stability Update · The Infinite Orchestra — The Next Generation
+
+2026-12-19 · genesis-502-widget1 · Safe display before audio creation, single lazy import and saved AI opt-in in radio widgets. Εμφάνιση χωρίς πρόωρη πρόσβαση στον ήχο, αποφυγή διπλής αρχικοποίησης και ανάγνωση της αποθηκευμένης επιλογής AI. Τα μουσικά δεδομένα παραμένουν ίδια.
+
+---
+
 ## 4.0.0 · 2026-12-13 · Private distribution
 
 GAIA HARMONIA v4.0.0 · Continuous five-minute default after Play, local duration preference, six EL/EN help panels, unified credits, version metadata and refreshed offline cache. Composition, lyric and voice code unchanged from the private v4 build.

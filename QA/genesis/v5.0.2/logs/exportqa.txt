@@ -1,0 +1,13 @@
+saved False
+False JSON 347497 b'{"format'
+False MIDI 8727 b'MThd\x00\x00\x00\x06'
+False MusicXML 34480 b'<?xml ve'
+False TXT 957 b'\xce\x86\xcf\x83\xcf\x84\xcf\x81'
+False LRC 1168 b'[ti:\xce\x86\xcf\x83'
+False WAV 12218848 b'RIFF\xd8q\xba\x00'
+False MP3 2037504 b'\xff\xf3\xc4\x04\x00\x00\x00\x01'
+False FLAC 7604750 b'fLaC\x00\x00\x00"'
+False Ogg FLAC 7655147 b'OggS\x00\x02\x00\x00'
+saved True
+True JSON 347496 b'{"format'
+True WAV 12218848 b'RIFF\xd8q\xba\x00'

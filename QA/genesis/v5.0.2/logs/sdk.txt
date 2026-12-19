@@ -1,0 +1,23 @@
+examples 0 3 ['Cats', 'EL · Λαϊκό', 'Μικτή χορωδία']
+simultaneous [{'hits': 22, 'peak': 0.45471930503845215, 'contexts': 1}, {'hits': 20, 'peak': 0.066980741918087, 'contexts': 1}, {'hits': 6, 'peak': 0.18359871208667755, 'contexts': 1}]
+reattached 1 [] []
+examples 1 3 ['Cats', 'EL · Λαϊκό', 'Μικτή χορωδία']
+simultaneous [{'hits': 25, 'peak': 0.4053722620010376, 'contexts': 1}, {'hits': 19, 'peak': 0.06746755540370941, 'contexts': 1}, {'hits': 6, 'peak': 0.20580565929412842, 'contexts': 1}]
+reattached 1 [] []
+SDK [] [] []
+matrix {'data': {'sticker': 17, 'mini': 152, 'radio': 154, 'geometry': 140, 'earth': 140, 'seismic': 14, 'voices': 34, 'fauna': 32, 'nature': 36, 'songs': 46, 'player': 140, 'full': 138}, 'errors': []}
+reload mini {'hits': 0, 'peak': 0, 'contexts': 0} [] []
+reload radio {'hits': 6, 'peak': 0.05127885192632675, 'contexts': 1} [] []
+reload seismic {'hits': 0, 'peak': 0, 'contexts': 0} [] []
+reload voices {'hits': 0, 'peak': 0, 'contexts': 0} [] []
+reload fauna {'hits': 0, 'peak': 0, 'contexts': 0} [] []
+reload nature {'hits': 0, 'peak': 0, 'contexts': 0} [] []
+opt-in AI Songs ∞ · Experimental / Έτοιμο · αναμονή μουσικής φράσης ['https://127.0.0.1:9460/src/genesis/voices/1/f1.bin']
+reload songs {'hits': 53, 'peak': 0.07200160622596741, 'contexts': 1} [] []
+motion geometry 340735 340517 True
+reload geometry {'hits': 59, 'peak': 0.21614399552345276, 'contexts': 1} [] []
+motion earth 487159 488187 True
+reload earth {'hits': 60, 'peak': 0.6067565679550171, 'contexts': 1} [] []
+motion player 486573 487394 True
+reload player {'hits': 62, 'peak': 0.31621408462524414, 'contexts': 1} [] []
+reload full {'hits': 0, 'peak': 0, 'contexts': 0} [] []

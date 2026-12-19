@@ -1,0 +1,16 @@
+500 SEISMORADIO PYTHAGORAS ∞ — GAIA GENESIS v5.0.0
+old ['atlas-offline:http%3A%2F%2F127.0.0.1%3A43539%2FmigrationB%2F:control', 'atlas-offline:http%3A%2F%2F127.0.0.1%3A43539%2FmigrationB%2F:data:genesis-500-controls1:1797636533755:1']
+stored [('gaia.3:/migrationB/recent', 33), ('my.gaia.4:/migrationB/', 4451), ('genesis.tempo', 3), ('gaia.3:/migrationB/stars', 33), ('genesis.plus20', 1), ('genesis.singer', 2)]
+upgrade SEISMORADIO PYTHAGORAS ∞ — GAIA GENESIS v5.0.2 ['atlas-offline:http%3A%2F%2F127.0.0.1%3A43539%2FmigrationB%2F:control', 'harmonia-voices-4:http://127.0.0.1:43539/migrationB/', 'atlas-offline:http%3A%2F%2F127.0.0.1%3A43539%2FmigrationB%2F:data:genesis-502-widget1:1797636588680']
+changed []
+offline SEISMORADIO PYTHAGORAS ∞ — GAIA GENESIS v5.0.2 ['false', '2.5', 'AI Φωνές · OFF']
+offline playing
+PASS 500 7
+501 SEISMORADIO PYTHAGORAS ∞ — GAIA GENESIS v5.0.1
+old ['atlas-offline:http%3A%2F%2F127.0.0.1%3A43539%2FmigrationB%2F:control', 'atlas-offline:http%3A%2F%2F127.0.0.1%3A43539%2FmigrationB%2F:data:genesis-501-turbo1:1797636605607:1']
+stored [('gaia.3:/migrationB/recent', 33), ('my.gaia.4:/migrationB/', 4491), ('genesis.ai501:/migrationB/', 1), ('genesis.tempo', 3), ('gaia.3:/migrationB/stars', 33), ('genesis.plus20', 1), ('genesis.singer', 2)]
+upgrade SEISMORADIO PYTHAGORAS ∞ — GAIA GENESIS v5.0.2 ['atlas-offline:http%3A%2F%2F127.0.0.1%3A43539%2FmigrationB%2F:control', 'harmonia-voices-4:http://127.0.0.1:43539/migrationB/', 'atlas-offline:http%3A%2F%2F127.0.0.1%3A43539%2FmigrationB%2F:data:genesis-502-widget1:1797636625083']
+changed []
+offline SEISMORADIO PYTHAGORAS ∞ — GAIA GENESIS v5.0.2 ['false', '2.5', 'AI Φωνές · ON']
+offline playing
+PASS 501 7

@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "Cite the GitHub v5.0.1 release. Το κοινό DOI αφορά τη σειρά και δεν είναι DOI της v5.0.1."
+message: "Cite the GitHub v5.0.2 release. Το κοινό DOI αφορά τη σειρά και δεν είναι DOI της v5.0.2."
 type: software
 title: "SEISMORADIO PYTHAGORAS ∞ — GAIA GENESIS — The Infinite Orchestra — The Next Generation"
-version: "5.0.1"
-date-released: "2026-12-18"
+version: "5.0.2"
+date-released: "2026-12-19"
 authors:
   - family-names: Kekempanos
     given-names: Lykourgos
@@ -12,8 +12,8 @@ repository-code: https://github.com/dosgr/SEISMORADIO-PYTHAGORAS
 url: https://pythagoras.dos.gr/
 identifiers:
   - type: url
-    value: "https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v5.0.1"
-    description: "GitHub v5.0.1"
+    value: "https://github.com/dosgr/SEISMORADIO-PYTHAGORAS/releases/tag/v5.0.2"
+    description: "GitHub v5.0.2"
   - type: doi
     value: "10.5281/zenodo.24962170"
     description: "Concept DOI for the archived series only / Κοινό DOI της σειράς"

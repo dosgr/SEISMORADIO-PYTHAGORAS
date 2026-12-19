@@ -1,0 +1,50 @@
+import os,sys,time,serve,hashlib
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+s=Path('migrationB')
+site=f'http://127.0.0.1:{serve.sv.server_port}/migrationB/'
+def switch(path):
+ t=Path('nextroot');t.unlink(missing_ok=True);t.symlink_to(path);t.replace(s)
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ['CHROME'],args=['--no-sandbox'])
+ for version in sys.argv[1:]:
+  switch('baseline' if version=='501' else os.environ['W']+'/controls/app')
+  c=b.new_context();c.set_default_timeout(100000)
+  c.on('page',lambda p:p.on('pageerror',lambda e:print('ERR',e)))
+  p=c.new_page();p.goto(site+'?recordings=archive&engine=harmonia&channel=gaia-christmas-songs',wait_until='domcontentloaded')
+  p.wait_for_function('document.querySelector("[data-prepare]")&&!document.querySelector("[data-prepare]").disabled')
+  print(version,p.title())
+  p.evaluate('document.querySelector("[data-prepare]").click()')
+  p.wait_for_function('document.querySelector("[data-offline-storage] output").textContent.includes("MiB")&&!document.querySelector("[data-prepare]").disabled')
+  print('old',p.evaluate('caches.keys()'))
+  p.evaluate('''()=>{document.querySelector('#boost20').click();document.querySelector('#g-star').click();localStorage.setItem('genesis.tempo','2.5');localStorage.setItem('genesis.singer','f1')}''')
+  p.click('#play');p.wait_for_function('play.dataset.playing==="true"&&play.ariaBusy!=="true"')
+  p.wait_for_function('Object.keys(localStorage).some(k=>k.endsWith("recent"))',timeout=20000)
+  p.locator('#harmonia button').filter(has_text='Αποθήκευση').first.evaluate('b=>b.click()')
+  p.click('#play')
+  if version=='501':p.click('#aiToggle')
+  p.evaluate("""async()=>{const u=new URL('src/gaia/neural/af_heart.bin',location.href);const r=await fetch(u);const cache=await caches.open('harmonia-voices-4:'+new URL('./',location.href).href);await cache.put(u,r)}""")
+  old=p.evaluate(r'Object.entries(localStorage).filter(([k])=>/stars|recent|my.gaia|genesis\./.test(k))')
+  print('stored',[(k,len(v)) for k,v in old])
+  switch('app')
+  p.evaluate('async()=>{const r=await navigator.serviceWorker.ready;await r.update()}')
+  p.wait_for_function('async()=>!!(await navigator.serviceWorker.getRegistration()).waiting')
+  p.close();time.sleep(4)
+  p=c.new_page();p.goto(site+'?recordings=archive&engine=harmonia&channel=gaia-christmas-songs',wait_until='domcontentloaded');p.wait_for_selector('#aiToggle')
+  print('upgrade',p.title(),p.evaluate('caches.keys()'))
+  assert '5.0.2' in p.title()
+  print('changed',p.evaluate('old=>old.filter(([k,v])=>localStorage.getItem(k)!==v).map(x=>x[0])',old))
+  assert p.evaluate('old=>old.every(([k,v])=>localStorage.getItem(k)===v)',old)
+  c.set_offline(True)
+  p.reload(wait_until='domcontentloaded')
+  p.wait_for_selector('#aiToggle')
+  print('offline',p.title(),p.evaluate('[boost20.ariaPressed,gTempo.value,aiToggle.innerText]'))
+  for k in ['src/gaia/now.mjs','widgets/radio.mjs','src/app.js','src/gaia/neural/af_heart.bin']:
+   digest=p.evaluate("""async k=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await(await fetch(k)).arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('')""",k)
+   assert digest==hashlib.sha256(Path('app',k).read_bytes()).hexdigest(),k
+  if p.get_attribute('#aiToggle','aria-checked')=='true':p.click('#aiToggle')
+  p.click('#play');p.wait_for_function('play.dataset.playing==="true"&&play.ariaBusy!=="true"')
+  print('offline playing')
+  p.goto(site+'widgets/radio.html?widget=seismic',wait_until='domcontentloaded')
+  p.wait_for_selector('#stations p',timeout=20000);print('PASS',version,p.locator('#stations p').count())
+  c.close()

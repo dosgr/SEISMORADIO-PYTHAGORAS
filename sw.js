@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-const BUILD='genesis-501-turbo1';
+const BUILD='genesis-502-widget1';
 const scope=new URL(self.registration.scope);
 const prefix='atlas-offline:'+encodeURIComponent(scope.href)+':';
 const marker=new URL('offline-active',scope);

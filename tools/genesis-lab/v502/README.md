@@ -1,0 +1,15 @@
+# Widget regression · 5.0.2
+
+Εκτέλεση μόνο σε ξεχωριστό τοπικό αντίγραφο. Το app/ περιέχει την εφαρμογή. Το qa/v502 περιέχει τα αποτελέσματα της διόρθωσης. Άλλα αποτελέσματα στο αρχείο είναι ιστορικά. Οι δοκιμές χρησιμοποιούν αυτόματη αναπαραγωγή μόνο όπου αναφέρεται ρητά στα εργαλεία μέτρησης. Τα widget δοκιμάζονται με χειρισμό.
+
+Use a disposable local directory. Run from the extracted Source root. Use Python 3.12 with Playwright, psutil, Node, Chromium, Firefox, WebKit and PHP CLI. No test tooling is required for visitors. Extract the official 5.0.1 cPanel archive directly into baseline/. Keep app/ in place. Copy the v502 scripts into this test directory and create empty shots, host, results, listen and out directories (move historical results/out elsewhere first). Write a minimal HTML page to host/index.html. Set CHROME to Chromium's absolute executable path. Provide a local TLS test certificate and private key named cert and key, never deploy them. The test servers bind loopback ports 9459–9461. Firefox requires a functioning audio output such as a PulseAudio null sink.
+
+1. Run python repro.py baseline then python repro.py app. The former expects the original errors. Run node --test tests/*.test.mjs inside app/.
+2. Run python suite.py chromium en then repeat for el, firefox and webkit. Run one suite per process. Check every JSON row for status, network and errors. The test injects a signal meter and navigator.onLine=false for reproducible archived seismic data. For a live attempt use python online.py. Run python sdk.py matrix and python stress.py stress. These use two HTTPS origins with different ports. PHP serves the real embed endpoint via a local forwarding handler. Use python cleancheck.py with the 5.0.2 installer under out/.
+3. Run python routes.py classic atlas harmonia, python switch501.py, python uiqa.py and python exportqa.py. For comparisons use python bench.py baseline general, python bench.py app general voices and python paired502.py app general. Browser instrumentation exposes the audio object in the test session only.
+4. For seeds run node oldseed.mjs and node seeds.mjs from a parent containing Source/qa/rows.json as well as app/ and baseline/ (a symlink Source pointing to the extracted root also works). Compare the two outputs. Run python render_check.py for PCM metrics.
+5. For migrations set W to a directory with a 5.0.0 Controls copy at controls/app. Run python upgrade.py 500 501. The temporary migrationB link must be unused. These routines create and replace test symlinks. Keep them outside any server installation.
+
+Software AGPL v3 · Documentation CC BY-SA 4.0
+
+Initial Firefox diagnostics without a working audio output are retained in firefox-el.txt and ffcheck.txt. The final runs with a virtual sink are pulse-el.jsonl and pulse-en.jsonl. The online.py probe without proxy fell back to the archive. The onlineproxy.py diagnostic used the environment HTTPS proxy with browser certificate verification disabled for that diagnostic only. See livecheck.txt for delayed station data. The older 5.0.0 fixture predates aria-busy. The final migration script handles both versions.

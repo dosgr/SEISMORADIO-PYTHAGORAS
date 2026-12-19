@@ -1,0 +1,8 @@
+rows 7
+['SEISMORADIO PYTHAGORAS ∞ — GAIA GENESIS v5.0.2', 'el', 68, 'true', '4', '0', 14, 'false']
+signal {'hits': 9, 'peak': 0.08814562857151031, 'contexts': 1}
+['SEISMORADIO PYTHAGORAS ∞ — GAIA GENESIS v5.0.2', 'en', 68, 'true', '4', '0', 14, 'false']
+signal {'hits': 9, 'peak': 0.09181012213230133, 'contexts': 1}
+classic 0 {'hits': 7, 'peak': 0.032021619379520416, 'contexts': 1}
+classic 1 {'hits': 7, 'peak': 0.04556042701005936, 'contexts': 1}
+seismic [1, 7, 0]

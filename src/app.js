@@ -21,7 +21,7 @@ const root=new URL('../',import.meta.url);
 const preferencesKey=`pythagoras.1.0.1:${root.pathname}:preferences`;
 const randomSeeds=()=>[...crypto.getRandomValues(new Uint32Array(2))];
 let sessionSeeds=randomSeeds(), voyageUI, mode='radio', modeRequest=0;
-const words=await fetch(new URL('words.json?v=5.0.1',import.meta.url)).then(response=>response.json());
+const words=await fetch(new URL('words.json?v=5.0.2',import.meta.url)).then(response=>response.json());
 const by=id=>document.getElementById(id);
 let lang=document.documentElement.lang==='en'?'en':'el';
 const word=key=>words[key]?.[lang==='en'?1:0]||key;
